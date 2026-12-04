@@ -1,24 +1,24 @@
 {
   "stats": {
     "suites": 1,
-    "tests": 3,
-    "passes": 2,
-    "pending": 0,
+    "tests": 2,
+    "passes": 0,
+    "pending": 1,
     "failures": 1,
-    "start": "2026-11-25T14:33:25.291Z",
-    "end": "2026-11-25T14:36:46.374Z",
-    "duration": 201083,
+    "start": "2026-12-04T18:19:47.540Z",
+    "end": "2026-12-04T18:23:00.360Z",
+    "duration": 192820,
     "testsRegistered": 3,
-    "passPercent": 66.66666666666666,
-    "pendingPercent": 0,
+    "passPercent": 0,
+    "pendingPercent": 33.33333333333333,
     "other": 0,
     "hasOther": false,
-    "skipped": 0,
-    "hasSkipped": false
+    "skipped": 1,
+    "hasSkipped": true
   },
   "results": [
     {
-      "uuid": "c9608460-ea72-4dc4-80a6-e6ccc10f2606",
+      "uuid": "23d3a3bb-6344-48be-8a85-15c52cdd8604",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/00_admin.cy.js",
       "file": "build/testing/avalian/specs/smoke/00_admin.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+          "uuid": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
           "title": "Precondición tener Parametria (Esquema de valuación y gastos)",
           "fullFile": "",
           "file": "",
@@ -38,17 +38,21 @@
               "title": "Agregar Esquema de valuación",
               "fullTitle": "Precondición tener Parametria (Esquema de valuación y gastos) Agregar Esquema de valuación",
               "timedOut": null,
-              "duration": 14852,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 188447,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "cy.ValidarIngresoAdmin();\n// Navega a Esquemas de Valuación y espera la tabla (ver L022). La descripción con la marca\n// CYPRESS es la que usa el cleaner para reconocer qué esquemas borrar.\ncy.guardarEsquemasValuacion();\n// Se crea un único esquema, con el nombre de Constants.VALUATION_SCHEME (el que eligen\n// limites y resultado): si un target se desalinea, el alta y la validación lo usan igual.\ncy.altaEsquemaValuacion(\n  _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME,\n  'Valuacion en pesos con cotizaciones en USD al t/c BNA CYPRESS.',\n  'Valuacion BYMA ARS + Instrumentos No Liquidos - USD BNA',\n  'Esquema ARS - USD BNA C'\n);\ncy.validarEsquemaValuacionCreado(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);",
-              "err": {},
-              "uuid": "efe3323a-83d1-42ca-ba16-3484b7b8a2dc",
-              "parentUUID": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 180000ms: Expected to find content: 'Alta de esquema de valuación' but never did.",
+                "estack": "AssertionError: Timed out retrying after 180000ms: Expected to find content: 'Alta de esquema de valuación' but never did.\n    at Context.eval (webpack://cypress/./cypress/support/commands/admin.commands.js:30:0)\n    at getRet (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:122690:20)\n    at tryCatcher (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:122701:66)\n    at Context.then (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:122952:21)\n    at wrapped (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:146050:19)",
+                "diff": null
+              },
+              "uuid": "96b4d9da-02b1-411f-88e4-094be47d1edd",
+              "parentUUID": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
               "isHook": false,
               "skipped": false
             },
@@ -56,17 +60,17 @@
               "title": "Agregar Gastos",
               "fullTitle": "Precondición tener Parametria (Esquema de valuación y gastos) Agregar Gastos",
               "timedOut": null,
-              "duration": 606,
-              "state": "passed",
-              "speed": "fast",
-              "pass": true,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
               "fail": false,
-              "pending": false,
+              "pending": true,
               "context": null,
               "code": "// Navega a Definiciones de Gastos y espera la tabla. El cleaner no borra gastos: se crean solo si faltan.\ncy.guardarGastos();\ncy.altaGasto('Comisión', 'Comisión del Broker');\ncy.altaGasto('Comisión', 'Comisión del Mercado');\ncy.altaGasto('Impuesto', 'IVA');\ncy.validarGastoCreado('Comisión del Broker');\ncy.validarGastoCreado('Comisión del Mercado');\ncy.validarGastoCreado('IVA');",
               "err": {},
-              "uuid": "c62b2465-335d-4989-aea6-882ffc2f7402",
-              "parentUUID": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+              "uuid": "6f35bece-41da-4afa-ae9e-0963c6dbc22d",
+              "parentUUID": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
               "isHook": false,
               "skipped": false
             },
@@ -74,36 +78,33 @@
               "title": "Mapear cargos de Balanz",
               "fullTitle": "Precondición tener Parametria (Esquema de valuación y gastos) Mapear cargos de Balanz",
               "timedOut": null,
-              "duration": 180642,
-              "state": "failed",
+              "duration": 0,
+              "state": "skipped",
               "speed": null,
               "pass": false,
-              "fail": true,
+              "fail": false,
               "pending": false,
               "context": null,
               "code": "cy.irAMapeoDeCargos();\ncy.mapearCargosBroker('Balanz', { 'Arancel': 'Comisión del Broker', 'Costos Mercado': 'Comisión del Mercado' });",
-              "err": {
-                "message": "AssertionError: Timed out retrying after 180000ms: Expected <div.sk-circle-fade> not to exist in the DOM, but it was continuously found.",
-                "estack": "AssertionError: Timed out retrying after 180000ms: Expected <div.sk-circle-fade> not to exist in the DOM, but it was continuously found.\n    at Context.eval (webpack://cypress/./cypress/support/commands/admin.commands.js:124:0)\n    at wrapped (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:146042:43)",
-                "diff": null
-              },
-              "uuid": "f62eb7ea-325d-4cad-8d8f-489ce460c20b",
-              "parentUUID": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+              "err": {},
+              "uuid": "48a84f32-b292-4e54-8f59-91fa60e26257",
+              "parentUUID": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
               "isHook": false,
-              "skipped": false
+              "skipped": true
             }
           ],
           "suites": [],
-          "passes": [
-            "efe3323a-83d1-42ca-ba16-3484b7b8a2dc",
-            "c62b2465-335d-4989-aea6-882ffc2f7402"
-          ],
+          "passes": [],
           "failures": [
-            "f62eb7ea-325d-4cad-8d8f-489ce460c20b"
+            "96b4d9da-02b1-411f-88e4-094be47d1edd"
           ],
-          "pending": [],
-          "skipped": [],
-          "duration": 196100,
+          "pending": [
+            "6f35bece-41da-4afa-ae9e-0963c6dbc22d"
+          ],
+          "skipped": [
+            "48a84f32-b292-4e54-8f59-91fa60e26257"
+          ],
+          "duration": 188447,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000

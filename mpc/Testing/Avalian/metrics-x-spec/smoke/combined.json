@@ -2,23 +2,23 @@
   "stats": {
     "suites": 11,
     "tests": 69,
-    "passes": 12,
-    "pending": 0,
+    "passes": 10,
+    "pending": 1,
     "failures": 1,
     "testsRegistered": 69,
-    "passPercent": 17.391304347826086,
-    "pendingPercent": 0,
+    "passPercent": 14.492753623188406,
+    "pendingPercent": 1.4492753623188406,
     "other": 0,
     "hasOther": false,
-    "skipped": 56,
+    "skipped": 57,
     "hasSkipped": true,
-    "start": "2026-11-25T14:33:25.291Z",
-    "end": "2026-11-25T14:37:07.511Z",
-    "duration": 222220
+    "start": "2026-12-04T18:19:47.540Z",
+    "end": "2026-12-04T18:23:19.844Z",
+    "duration": 212304
   },
   "results": [
     {
-      "uuid": "c9608460-ea72-4dc4-80a6-e6ccc10f2606",
+      "uuid": "23d3a3bb-6344-48be-8a85-15c52cdd8604",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/00_admin.cy.js",
       "file": "build/testing/avalian/specs/smoke/00_admin.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+          "uuid": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
           "title": "Precondición tener Parametria (Esquema de valuación y gastos)",
           "fullFile": "",
           "file": "",
@@ -38,17 +38,21 @@
               "title": "Agregar Esquema de valuación",
               "fullTitle": "Precondición tener Parametria (Esquema de valuación y gastos) Agregar Esquema de valuación",
               "timedOut": null,
-              "duration": 14852,
-              "state": "passed",
-              "speed": "slow",
-              "pass": true,
-              "fail": false,
+              "duration": 188447,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
               "pending": false,
               "context": null,
               "code": "cy.ValidarIngresoAdmin();\n// Navega a Esquemas de Valuación y espera la tabla (ver L022). La descripción con la marca\n// CYPRESS es la que usa el cleaner para reconocer qué esquemas borrar.\ncy.guardarEsquemasValuacion();\n// Se crea un único esquema, con el nombre de Constants.VALUATION_SCHEME (el que eligen\n// limites y resultado): si un target se desalinea, el alta y la validación lo usan igual.\ncy.altaEsquemaValuacion(\n  _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME,\n  'Valuacion en pesos con cotizaciones en USD al t/c BNA CYPRESS.',\n  'Valuacion BYMA ARS + Instrumentos No Liquidos - USD BNA',\n  'Esquema ARS - USD BNA C'\n);\ncy.validarEsquemaValuacionCreado(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);",
-              "err": {},
-              "uuid": "efe3323a-83d1-42ca-ba16-3484b7b8a2dc",
-              "parentUUID": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 180000ms: Expected to find content: 'Alta de esquema de valuación' but never did.",
+                "estack": "AssertionError: Timed out retrying after 180000ms: Expected to find content: 'Alta de esquema de valuación' but never did.\n    at Context.eval (webpack://cypress/./cypress/support/commands/admin.commands.js:30:0)\n    at getRet (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:122690:20)\n    at tryCatcher (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:122701:66)\n    at Context.then (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:122952:21)\n    at wrapped (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:146050:19)",
+                "diff": null
+              },
+              "uuid": "96b4d9da-02b1-411f-88e4-094be47d1edd",
+              "parentUUID": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
               "isHook": false,
               "skipped": false
             },
@@ -56,17 +60,17 @@
               "title": "Agregar Gastos",
               "fullTitle": "Precondición tener Parametria (Esquema de valuación y gastos) Agregar Gastos",
               "timedOut": null,
-              "duration": 606,
-              "state": "passed",
-              "speed": "fast",
-              "pass": true,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
               "fail": false,
-              "pending": false,
+              "pending": true,
               "context": null,
               "code": "// Navega a Definiciones de Gastos y espera la tabla. El cleaner no borra gastos: se crean solo si faltan.\ncy.guardarGastos();\ncy.altaGasto('Comisión', 'Comisión del Broker');\ncy.altaGasto('Comisión', 'Comisión del Mercado');\ncy.altaGasto('Impuesto', 'IVA');\ncy.validarGastoCreado('Comisión del Broker');\ncy.validarGastoCreado('Comisión del Mercado');\ncy.validarGastoCreado('IVA');",
               "err": {},
-              "uuid": "c62b2465-335d-4989-aea6-882ffc2f7402",
-              "parentUUID": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+              "uuid": "6f35bece-41da-4afa-ae9e-0963c6dbc22d",
+              "parentUUID": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
               "isHook": false,
               "skipped": false
             },
@@ -74,36 +78,33 @@
               "title": "Mapear cargos de Balanz",
               "fullTitle": "Precondición tener Parametria (Esquema de valuación y gastos) Mapear cargos de Balanz",
               "timedOut": null,
-              "duration": 180642,
-              "state": "failed",
+              "duration": 0,
+              "state": "skipped",
               "speed": null,
               "pass": false,
-              "fail": true,
+              "fail": false,
               "pending": false,
               "context": null,
               "code": "cy.irAMapeoDeCargos();\ncy.mapearCargosBroker('Balanz', { 'Arancel': 'Comisión del Broker', 'Costos Mercado': 'Comisión del Mercado' });",
-              "err": {
-                "message": "AssertionError: Timed out retrying after 180000ms: Expected <div.sk-circle-fade> not to exist in the DOM, but it was continuously found.",
-                "estack": "AssertionError: Timed out retrying after 180000ms: Expected <div.sk-circle-fade> not to exist in the DOM, but it was continuously found.\n    at Context.eval (webpack://cypress/./cypress/support/commands/admin.commands.js:124:0)\n    at wrapped (https://mercap-staging-1.us.auth0.com/__cypress/runner/cypress_runner.js:146042:43)",
-                "diff": null
-              },
-              "uuid": "f62eb7ea-325d-4cad-8d8f-489ce460c20b",
-              "parentUUID": "30e3dffc-64ab-41b4-826c-f01efd4440ae",
+              "err": {},
+              "uuid": "48a84f32-b292-4e54-8f59-91fa60e26257",
+              "parentUUID": "2d3f0929-5508-47ce-a92d-0c11fcb2e04c",
               "isHook": false,
-              "skipped": false
+              "skipped": true
             }
           ],
           "suites": [],
-          "passes": [
-            "efe3323a-83d1-42ca-ba16-3484b7b8a2dc",
-            "c62b2465-335d-4989-aea6-882ffc2f7402"
-          ],
+          "passes": [],
           "failures": [
-            "f62eb7ea-325d-4cad-8d8f-489ce460c20b"
+            "96b4d9da-02b1-411f-88e4-094be47d1edd"
           ],
-          "pending": [],
-          "skipped": [],
-          "duration": 196100,
+          "pending": [
+            "6f35bece-41da-4afa-ae9e-0963c6dbc22d"
+          ],
+          "skipped": [
+            "48a84f32-b292-4e54-8f59-91fa60e26257"
+          ],
+          "duration": 188447,
           "root": false,
           "rootEmpty": false,
           "_timeout": 2000
@@ -119,7 +120,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "613aef70-9e55-4540-9507-fb8038d1d713",
+      "uuid": "7e3db736-d99d-4996-8c2a-33af4eb1cb35",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/01_home.cy.js",
       "file": "build/testing/avalian/specs/smoke/01_home.cy.js",
@@ -128,7 +129,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "f906330a-7cd9-4e2f-8960-93add2197c68",
+          "uuid": "beacf5ed-e90b-49c9-a187-74827cf63407",
           "title": "Precondición tener un Portfolio y Depositario",
           "fullFile": "",
           "file": "",
@@ -148,8 +149,8 @@
               "context": null,
               "code": "cy.irAlHome();\ncy.validacionHome();\ncy.validarContenidoHomeSiExistePortfolio();",
               "err": {},
-              "uuid": "0cd7e1db-121e-4f23-b319-081a7e3ba1ed",
-              "parentUUID": "f906330a-7cd9-4e2f-8960-93add2197c68",
+              "uuid": "603d37e4-71d8-4791-a5bc-f4a7ec045abd",
+              "parentUUID": "beacf5ed-e90b-49c9-a187-74827cf63407",
               "isHook": false,
               "skipped": false
             },
@@ -166,8 +167,8 @@
               "context": null,
               "code": "cy.irAMisDepositarios();\ncy.validarIngresoMisDepositarios();\ncy.crearDepositarioSiNoExiste();",
               "err": {},
-              "uuid": "d603d998-4eb2-49d4-9241-364e1733fcdd",
-              "parentUUID": "f906330a-7cd9-4e2f-8960-93add2197c68",
+              "uuid": "290b2409-c832-4ae9-8f46-55678d7e5b83",
+              "parentUUID": "beacf5ed-e90b-49c9-a187-74827cf63407",
               "isHook": false,
               "skipped": true
             },
@@ -184,21 +185,21 @@
               "context": null,
               "code": "cy.irAMisPortfolios();\ncy.validarIngresoMisPortfolios();\ncy.crearPortfolioSiNoExiste();\ncy.validarCards('Portfolio CYPRESS');\ncy.ValidarCorrectaCreacionPorfolio();",
               "err": {},
-              "uuid": "9935aaa8-158d-41d6-a9a8-5795c55ec0c1",
-              "parentUUID": "f906330a-7cd9-4e2f-8960-93add2197c68",
+              "uuid": "87008441-da73-4787-89e8-cf74cedb38dc",
+              "parentUUID": "beacf5ed-e90b-49c9-a187-74827cf63407",
               "isHook": false,
               "skipped": true
             }
           ],
           "suites": [],
           "passes": [
-            "0cd7e1db-121e-4f23-b319-081a7e3ba1ed"
+            "603d37e4-71d8-4791-a5bc-f4a7ec045abd"
           ],
           "failures": [],
           "pending": [],
           "skipped": [
-            "d603d998-4eb2-49d4-9241-364e1733fcdd",
-            "9935aaa8-158d-41d6-a9a8-5795c55ec0c1"
+            "290b2409-c832-4ae9-8f46-55678d7e5b83",
+            "87008441-da73-4787-89e8-cf74cedb38dc"
           ],
           "duration": 0,
           "root": false,
@@ -216,7 +217,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "41ebf9ee-89d9-4673-9570-ae0ad85e8007",
+      "uuid": "552f046e-cd89-4b4d-8913-17f7ab2c1e1d",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/02_agregar_operaciones.cy.js",
       "file": "build/testing/avalian/specs/smoke/02_agregar_operaciones.cy.js",
@@ -225,7 +226,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "48502ed7-3b77-4746-8c41-a475fad9b0a2",
+          "uuid": "7d7e2371-bf14-434c-979c-a8063fa64be4",
           "title": "Agregar operaciones",
           "fullFile": "",
           "file": "",
@@ -234,7 +235,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "6177cb23-f474-4ddc-b4df-835b56d03fa9",
+              "uuid": "2d04d1e6-8980-4fb4-b000-777c60075139",
               "title": "Depósito monetario",
               "fullFile": "",
               "file": "",
@@ -254,8 +255,8 @@
                   "context": null,
                   "code": "cy.irAMisOperaciones();\n        cy.RegistrarMovimientosMonetarios('Depósito / Extracción', 'Depósito');\n        cy.IngresoIdExterno('operación', 'ARS-D-0001');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.fechaMovMonetario('02/01/2026');\n        cy.seleccionarMonedaCheque('ARS');\n        cy.ingresarCantidad('10000000');\n        cy.ingresarNotaDeposito('Ingreso de ARS');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('10000000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"02/01/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Depósito', 'ARS', '10000000', 'ARS-D-0001');",
                   "err": {},
-                  "uuid": "24e48137-b636-4c01-a216-575fc8bcd4f9",
-                  "parentUUID": "6177cb23-f474-4ddc-b4df-835b56d03fa9",
+                  "uuid": "959d141a-1ca7-4885-a77a-055ce45bd715",
+                  "parentUUID": "2d04d1e6-8980-4fb4-b000-777c60075139",
                   "isHook": false,
                   "skipped": false
                 },
@@ -272,8 +273,8 @@
                   "context": null,
                   "code": "cy.irAMisOperaciones();\ncy.RegistrarMovimientosMonetarios('Depósito / Extracción', 'Depósito');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.fechaMovMonetario('02/01/2026');\ncy.seleccionarMonedaCheque('ARS');\ncy.ingresarCantidad('10000000');\ncy.ingresarNotaDeposito('Ingreso de ARS');\ncy.avanzarOperacion();\ncy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "a284f42c-5f79-42f8-aa74-ffd8e30b63c1",
-                  "parentUUID": "6177cb23-f474-4ddc-b4df-835b56d03fa9",
+                  "uuid": "bb22174d-95ad-42a2-8e06-12791486d46b",
+                  "parentUUID": "2d04d1e6-8980-4fb4-b000-777c60075139",
                   "isHook": false,
                   "skipped": true
                 },
@@ -290,8 +291,8 @@
                   "context": null,
                   "code": "cy.irAMisOperaciones();\n        cy.RegistrarMovimientosMonetarios('Depósito / Extracción', 'Depósito');\n        cy.IngresoIdExterno('operación', 'USD-D-0001');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.fechaMovMonetario('03/02/2026');\n        cy.seleccionarMonedaCheque('USD');\n        cy.ingresarCantidad('1000000');\n        cy.ingresarNotaDeposito('Ingreso de USD');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('1000000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"03/02/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Depósito', 'USD', '1000000', 'USD-D-0001');",
                   "err": {},
-                  "uuid": "f568ef4a-3dbf-4fc8-8f1b-d56e2879ae50",
-                  "parentUUID": "6177cb23-f474-4ddc-b4df-835b56d03fa9",
+                  "uuid": "04e38feb-b788-413b-a9b6-227190969d1b",
+                  "parentUUID": "2d04d1e6-8980-4fb4-b000-777c60075139",
                   "isHook": false,
                   "skipped": true
                 },
@@ -308,8 +309,8 @@
                   "context": null,
                   "code": "cy.irAMisOperaciones();\ncy.RegistrarMovimientosMonetarios('Depósito / Extracción', 'Depósito');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.fechaMovMonetario('03/02/2026');\ncy.seleccionarMonedaCheque('USD');\ncy.ingresarCantidad('1000000');\ncy.ingresarNotaDeposito('Ingreso de USD');\ncy.avanzarOperacion();\ncy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "ed2cd65b-e841-4ad7-b581-a9a8c4112781",
-                  "parentUUID": "6177cb23-f474-4ddc-b4df-835b56d03fa9",
+                  "uuid": "a359528b-b08a-4c38-992d-68d01bc94b91",
+                  "parentUUID": "2d04d1e6-8980-4fb4-b000-777c60075139",
                   "isHook": false,
                   "skipped": true
                 },
@@ -324,25 +325,25 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"03/02/2026\");\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarSaldoMoneda('ARS', '10.000.000');\n        cy.validarSaldoMoneda('USD', '1.000.000');\n        cy.obtenerSaldoMoneda('ARS').then((saldo) => {saldoARS = saldo;});",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"03/02/2026\");\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarSaldoMoneda('ARS', '10.000.000');\n        cy.validarSaldoMoneda('USD', '1.000.000');",
                   "err": {},
-                  "uuid": "c7237806-5eb8-4338-b458-21ee5810062f",
-                  "parentUUID": "6177cb23-f474-4ddc-b4df-835b56d03fa9",
+                  "uuid": "fd664f8f-1dae-426b-80ae-f988836dd29b",
+                  "parentUUID": "2d04d1e6-8980-4fb4-b000-777c60075139",
                   "isHook": false,
                   "skipped": true
                 }
               ],
               "suites": [],
               "passes": [
-                "24e48137-b636-4c01-a216-575fc8bcd4f9"
+                "959d141a-1ca7-4885-a77a-055ce45bd715"
               ],
               "failures": [],
               "pending": [],
               "skipped": [
-                "a284f42c-5f79-42f8-aa74-ffd8e30b63c1",
-                "f568ef4a-3dbf-4fc8-8f1b-d56e2879ae50",
-                "ed2cd65b-e841-4ad7-b581-a9a8c4112781",
-                "c7237806-5eb8-4338-b458-21ee5810062f"
+                "bb22174d-95ad-42a2-8e06-12791486d46b",
+                "04e38feb-b788-413b-a9b6-227190969d1b",
+                "a359528b-b08a-4c38-992d-68d01bc94b91",
+                "fd664f8f-1dae-426b-80ae-f988836dd29b"
               ],
               "duration": 0,
               "root": false,
@@ -350,7 +351,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "0b4b7feb-c65c-4f3e-a7ab-4148de6aa1be",
+              "uuid": "78d05f25-4cde-47ec-8dd1-a5a79714eb03",
               "title": "Bonos",
               "fullFile": "",
               "file": "",
@@ -368,9 +369,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'BON-C-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('02/01/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('1000', '50000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('1000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"02/01/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Compra', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '50000', 'BON-C-0001');\n        //Validación de la operación de bono.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"02/01/2026\");\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'disminucion').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '1.000');\n        // Límites evalúa la participación del bono: sin valuación la regla da 0 % y falla allá.\n        cy.validarInstrumentoValuado(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.bono.compra).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'BON-C-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.bono.compra);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('1000', '50000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('1000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.bono.compra);\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Compra', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '50000', 'BON-C-0001');\n        //Validación de la operación de bono.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.bono.compra);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion'));\n        cy.abrirYValidarInstrumento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '1.000');\n        // Límites evalúa la participación del bono: sin valuación la regla da 0 % y falla allá.\n        cy.validarInstrumentoValuado(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);",
                   "err": {},
-                  "uuid": "1e720823-2551-4031-a989-092d2333510d",
+                  "uuid": "c476cb45-572f-49a7-bd81-3c0e330727d4",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -386,9 +387,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('02/01/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('1000', '50000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.bono.compra);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('1000', '50000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "5dec2eed-2219-4122-aef1-83689f852783",
+                  "uuid": "81c689e5-b1bd-4730-bcbb-eb28dcb58490",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -404,9 +405,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'BON-V-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('10/03/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('500', '55000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('500');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"10/03/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Venta', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '500', 'BON-V-0001');\n        //Validación de la operación de bono.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"10/03/2026\");\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'aumento').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '500');",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.bono.venta).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'BON-V-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.bono.venta);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('500', '55000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('500');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.bono.venta);\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Venta', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '500', 'BON-V-0001');\n        //Validación de la operación de bono.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.bono.venta);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento'));\n        cy.abrirYValidarInstrumento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '500');",
                   "err": {},
-                  "uuid": "60a52927-bb6e-4748-ad9a-8c06b9ecc4e7",
+                  "uuid": "6449c5d7-12a0-48b0-8ce9-9ed399e6f001",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -422,9 +423,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('10/03/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('500', '55000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Bonos', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.bono.venta);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n        cy.cargarMontoOperacion('500', '55000');\n        cy.agregarComision('ARS', '50000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "b86e01ee-bd4d-4a4b-b4af-4c55b88539b7",
+                  "uuid": "13964608-7362-44da-bcee-52449ba8a126",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -435,10 +436,10 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "1e720823-2551-4031-a989-092d2333510d",
-                "5dec2eed-2219-4122-aef1-83689f852783",
-                "60a52927-bb6e-4748-ad9a-8c06b9ecc4e7",
-                "b86e01ee-bd4d-4a4b-b4af-4c55b88539b7"
+                "c476cb45-572f-49a7-bd81-3c0e330727d4",
+                "81c689e5-b1bd-4730-bcbb-eb28dcb58490",
+                "6449c5d7-12a0-48b0-8ce9-9ed399e6f001",
+                "13964608-7362-44da-bcee-52449ba8a126"
               ],
               "duration": 0,
               "root": false,
@@ -446,7 +447,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "c187306b-006f-4895-8f40-95926838cdc4",
+              "uuid": "1be73a66-af8d-4cda-80ca-f148ae233d9b",
               "title": "Acciones",
               "fullFile": "",
               "file": "",
@@ -464,9 +465,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'ACC-C-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('03/02/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('1000', '500');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('1000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"03/02/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Compra', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '1000', 'ACC-C-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('03/02/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'disminucion').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '1.000');",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.accion.compra).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'ACC-C-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.accion.compra);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('1000', '500');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('1000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.accion.compra);\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Compra', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '1000', 'ACC-C-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.accion.compra);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion'));\n        cy.abrirYValidarInstrumento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '1.000');",
                   "err": {},
-                  "uuid": "31c187c5-c79e-4800-be12-3d640a0dff4e",
+                  "uuid": "27715a65-32c9-4ce5-942e-4fa0090ec12b",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -482,9 +483,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('03/02/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('1000', '500');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Compra');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.accion.compra);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('1000', '500');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "0fec3902-4f16-4f86-957e-5c5ecf44f0f1",
+                  "uuid": "de10543a-3ffc-4889-a135-ec73e42abd8c",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -500,9 +501,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'ACC-V-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('09/03/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('500', '600');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('500');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"09/03/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Venta', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '500', 'ACC-V-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('09/03/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'aumento').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '500'); // valor en cfi Testing: '434.250,00'",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.accion.venta).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.IngresoIdExterno('boleto', 'ACC-V-0001');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.accion.venta);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('500', '600');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('500');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.accion.venta);\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Venta', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '500', 'ACC-V-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.accion.venta);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento'));\n        cy.abrirYValidarInstrumento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '500'); // valor en cfi Testing: '434.250,00'",
                   "err": {},
-                  "uuid": "05777a8e-f9b6-460b-ada6-269c867edcef",
+                  "uuid": "805581b0-a801-45aa-91be-c7c71122d04d",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -518,9 +519,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('09/03/2026');\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('500', '600');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Acciones', 'Venta');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('BYMA');\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.accion.venta);\n        cy.checkAndChangeCurrency(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n        cy.cargarMontoOperacion('500', '600');\n        cy.agregarComision('ARS', '2000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "d5770595-52c3-413f-a5bd-3eb7b7c909f7",
+                  "uuid": "f7b5e00f-9480-42e5-94da-b89a4bbf8d93",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -531,10 +532,10 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "31c187c5-c79e-4800-be12-3d640a0dff4e",
-                "0fec3902-4f16-4f86-957e-5c5ecf44f0f1",
-                "05777a8e-f9b6-460b-ada6-269c867edcef",
-                "d5770595-52c3-413f-a5bd-3eb7b7c909f7"
+                "27715a65-32c9-4ce5-942e-4fa0090ec12b",
+                "de10543a-3ffc-4889-a135-ec73e42abd8c",
+                "805581b0-a801-45aa-91be-c7c71122d04d",
+                "f7b5e00f-9480-42e5-94da-b89a4bbf8d93"
               ],
               "duration": 0,
               "root": false,
@@ -542,7 +543,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "cd9cb93e-9594-4e3d-9969-ebc32f1d12f0",
+              "uuid": "04a000bb-acb8-404e-abe8-091db3b988cd",
               "title": "Fondos",
               "fullFile": "",
               "file": "",
@@ -560,9 +561,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Fondos', 'Suscripción');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('Mercado de Fondos');\n        cy.IngresoIdExterno('operación', 'FON-S-0001');\n        cy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('04/02/2026');\n        cy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\n        cy.cargarMontoOperacion('1000', '2700');\n        cy.agregarComision('ARS', '5000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('1000');\n        //Verificar que la operación se encuentra en la grilla de Mis Operaciones\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"04/02/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Suscripción', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '1000', 'FON-S-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('04/02/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'disminucion').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '1.000'); // valor en cfi Testing: '434.250,00'",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.fondo.suscripcion).then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.registrarOperacion('De Fondos', 'Suscripción');\n          cy.seleccionarDepositario('depositario CYPRESS');\n          cy.seleccionarMercado('Mercado de Fondos');\n          cy.IngresoIdExterno('operación', 'FON-S-0001');\n          cy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n          cy.seleccionarPlazoT();\n          cy.seleccionarFecha(fechas.fondo.suscripcion);\n          cy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n          cy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\n          cy.cargarMontoOperacion('1000', '2700');\n          cy.agregarComision('ARS', '5000');\n          cy.asegurarPrecioOperacion('2700');\n          cy.avanzarOperacion();\n          cy.asignarPortfolio('1000');\n          //Verificar que la operación se encuentra en la grilla de Mis Operaciones\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.fondo.suscripcion);\n          cy.validacionGrillaOperaciones();\n          cy.validarFilaOperacion('Suscripción', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '1000', 'FON-S-0001');\n          //Validación de la operación de Fondo.\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.fondo.suscripcion);\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion');\n          cy.abrirYValidarInstrumento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '1.000');\n        });",
                   "err": {},
-                  "uuid": "c5ad0da2-ec23-4d69-abb5-4bd6d0e8957b",
+                  "uuid": "488ac59f-827f-49e5-9e6a-59e393e308da",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -578,9 +579,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\ncy.registrarOperacion('De Fondos', 'Suscripción');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.seleccionarMercado('Mercado de Fondos');\ncy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.seleccionarPlazoT();\ncy.seleccionarFecha('04/02/2026');\ncy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\ncy.cargarMontoOperacion('1000', '2700');\ncy.agregarComision('ARS', '5000');\ncy.avanzarOperacion();\ncy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\ncy.registrarOperacion('De Fondos', 'Suscripción');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.seleccionarMercado('Mercado de Fondos');\ncy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.seleccionarPlazoT();\ncy.seleccionarFecha(fechas.fondo.suscripcion);\ncy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\ncy.cargarMontoOperacion('1000', '2700');\ncy.agregarComision('ARS', '5000');\ncy.asegurarPrecioOperacion('2700');\ncy.avanzarOperacion();\ncy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "ef973250-d958-4ac3-b621-68f663dd6bcc",
+                  "uuid": "c66d8bd2-f1bf-409c-9da2-b62c384a88fe",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -596,9 +597,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Fondos', 'Rescate');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('Mercado de Fondos');\n        cy.IngresoIdExterno('operación', 'FON-R-0001');\n        cy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('11/03/2026');\n        cy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\n        cy.cargarMontoOperacion('500', '2800');\n        cy.agregarComision('ARS', '5000');\n        cy.avanzarOperacion();\n        cy.asignarPortfolio('500');\n        //Verificar que la operación se encuentra en la grilla de Mis Operaciones\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"11/03/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Rescate', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '500', 'FON-R-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('11/03/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'aumento').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '500');",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.fondo.rescate).then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.registrarOperacion('De Fondos', 'Rescate');\n          cy.seleccionarDepositario('depositario CYPRESS');\n          cy.seleccionarMercado('Mercado de Fondos');\n          cy.IngresoIdExterno('operación', 'FON-R-0001');\n          cy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n          cy.seleccionarPlazoT();\n          cy.seleccionarFecha(fechas.fondo.rescate);\n          cy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n          cy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\n          cy.cargarMontoOperacion('500', '2800');\n          // Comisión menor al bruto (500 × 2,80 = 1.400): con 5.000 el neto del rescate daba -3.600 y el\n          // saldo bajaba en vez de subir (run 46485419651). Antes no se notaba porque se comparaba contra\n          // el saldo de la suscripción, meses atrás, y en el medio entraban las ventas de bono y acción.\n          cy.agregarComision('ARS', '500');\n          cy.asegurarPrecioOperacion('2800');\n          cy.avanzarOperacion();\n          cy.asignarPortfolio('500');\n          //Verificar que la operación se encuentra en la grilla de Mis Operaciones\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.fondo.rescate);\n          cy.validacionGrillaOperaciones();\n          cy.validarFilaOperacion('Rescate', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '500', 'FON-R-0001');\n          //Validación de la operación de Fondo.\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.fondo.rescate);\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n          cy.abrirYValidarInstrumento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '500');\n        });",
                   "err": {},
-                  "uuid": "4adec0bc-3bbd-4038-8fff-07c0c5a649a5",
+                  "uuid": "c9f38fa3-a4c6-4ca8-9692-684d2d850f0d",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -614,9 +615,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Fondos', 'Rescate');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('Mercado de Fondos');\n        cy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha('11/03/2026');\n        cy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\n        cy.cargarMontoOperacion('500', '2800');\n        cy.agregarComision('ARS', '5000');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Fondos', 'Rescate');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarMercado('Mercado de Fondos');\n        cy.seleccionarFondo(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarPlazoT();\n        cy.seleccionarFecha(fechas.fondo.rescate);\n        cy.cerrarDropdownSiVisible(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n        cy.seleccionarEspecieConRetry(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDOESPECIE);\n        cy.cargarMontoOperacion('500', '2800');\n        cy.agregarComision('ARS', '500');\n        cy.asegurarPrecioOperacion('2800');\n        cy.avanzarOperacion();\n        cy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "3076f9e3-b634-4cf1-87ae-a1946fd02503",
+                  "uuid": "395c05cb-61eb-40b9-9ffa-8f2fb8c83114",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -627,10 +628,10 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "c5ad0da2-ec23-4d69-abb5-4bd6d0e8957b",
-                "ef973250-d958-4ac3-b621-68f663dd6bcc",
-                "4adec0bc-3bbd-4038-8fff-07c0c5a649a5",
-                "3076f9e3-b634-4cf1-87ae-a1946fd02503"
+                "488ac59f-827f-49e5-9e6a-59e393e308da",
+                "c66d8bd2-f1bf-409c-9da2-b62c384a88fe",
+                "c9f38fa3-a4c6-4ca8-9692-684d2d850f0d",
+                "395c05cb-61eb-40b9-9ffa-8f2fb8c83114"
               ],
               "duration": 0,
               "root": false,
@@ -638,7 +639,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "144c2c75-c921-4ff6-ba16-07b2461951ca",
+              "uuid": "8a6b5fd8-4cce-476a-970b-1a10e3c131fe",
               "title": "Depósitos a plazo",
               "fullFile": "",
               "file": "",
@@ -656,9 +657,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Depósitos a plazo', 'Plazo fijo');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento('05/02/2026', '05/03/2026');\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.ingresarCertificado('Plazo fijo aut N° 1');\n        cy.IngresoIdExterno('operación', 'PF-C-0001');\n        cy.ingresarCapital('50000');\n        cy.seleccionarMoneda('ARS');\n        cy.ingresarTNA('50');\n        cy.guardarOperacion();\n        cy.asignarPortfolio('50000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"05/02/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarOpAPlazo('Concertación', 'Plazo fijo aut N° 1', '50000', 'PF-C-0001');\n        //Validación de la operación Plazo fijo.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('05/02/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'disminucion').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Plazos fijos', 'Plazo fijo - Plazo fijo aut N° 1', '50.000');",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.plazoFijo.concertacion).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Depósitos a plazo', 'Plazo fijo');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento(fechas.plazoFijo.concertacion, fechas.plazoFijo.vencimiento);\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.ingresarCertificado('Plazo fijo aut N° 1');\n        cy.IngresoIdExterno('operación', 'PF-C-0001');\n        cy.ingresarCapital('50000');\n        cy.seleccionarMoneda('ARS');\n        cy.ingresarTNA('50');\n        cy.guardarOperacion();\n        cy.asignarPortfolio('50000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.plazoFijo.concertacion);\n        cy.validacionGrillaOperaciones();\n        cy.validarOpAPlazo('Concertación', 'Plazo fijo aut N° 1', '50000', 'PF-C-0001');\n        //Validación de la operación Plazo fijo.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.plazoFijo.concertacion);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion'));\n        cy.abrirYValidarInstrumento('Plazos fijos', 'Plazo fijo - Plazo fijo aut N° 1', '50.000');",
                   "err": {},
-                  "uuid": "8532ed4a-797e-46ca-b579-addfb1be6eb7",
+                  "uuid": "4f43673a-dfcc-4595-85fd-4b31088c2528",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -674,9 +675,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Depósitos a plazo', 'Plazo fijo');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento('05/02/2026', '05/03/2026');\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.ingresarCertificado('Plazo fijo aut N° 1');\n        cy.ingresarCapital('50000');\n        cy.seleccionarMoneda('ARS');\n        cy.ingresarTNA('50');\n        cy.guardarOperacion();\n        cy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Depósitos a plazo', 'Plazo fijo');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento(fechas.plazoFijo.concertacion, fechas.plazoFijo.vencimiento);\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.ingresarCertificado('Plazo fijo aut N° 1');\n        cy.ingresarCapital('50000');\n        cy.seleccionarMoneda('ARS');\n        cy.ingresarTNA('50');\n        cy.guardarOperacion();\n        cy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "54e49b2d-c5ea-485a-a4b5-d7c5bfbcb52b",
+                  "uuid": "c97fa17d-c246-42c2-9907-648b5b7d024d",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -692,9 +693,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\n        cy.registrarOperacion('De Depósitos a plazo', 'Caución');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento('06/02/2026', '06/03/2026');\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.ingresarCertificado('Caución aut N° 1');\n        cy.ingresarCapital('50000');\n        cy.seleccionarMoneda('ARS');\n        cy.ingresarTNA('50');\n        cy.guardarOperacion();\n        cy.asignarPortfolio('50000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(\"05/02/2026\");\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Concertación', 'Caución aut N° 1', '50000');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('06/02/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.validarImpactoSaldoMoneda('ARS', saldoARS, 'disminucion').then((saldo) => {saldoARS = saldo;});\n        cy.abrirYValidarInstrumento('Cauciones', 'Caución - Caución aut N° 1', '50.000');",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.caucion.concertacion).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Depósitos a plazo', 'Caución');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento(fechas.caucion.concertacion, fechas.caucion.vencimiento);\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.ingresarCertificado('Caución aut N° 1');\n        cy.ingresarCapital('50000');\n        cy.seleccionarMoneda('ARS');\n        cy.ingresarTNA('50');\n        cy.guardarOperacion();\n        cy.asignarPortfolio('50000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.plazoFijo.concertacion);\n        cy.validacionGrillaOperaciones();\n        cy.validarFilaOperacion('Concertación', 'Caución aut N° 1', '50000');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.caucion.concertacion);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion'));\n        cy.abrirYValidarInstrumento('Cauciones', 'Caución - Caución aut N° 1', '50.000');",
                   "err": {},
-                  "uuid": "3614c702-ba00-4f1d-8435-c8223b879216",
+                  "uuid": "f23f31da-abd8-4d5b-ad4f-bd950b422f38",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -705,9 +706,9 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "8532ed4a-797e-46ca-b579-addfb1be6eb7",
-                "54e49b2d-c5ea-485a-a4b5-d7c5bfbcb52b",
-                "3614c702-ba00-4f1d-8435-c8223b879216"
+                "4f43673a-dfcc-4595-85fd-4b31088c2528",
+                "c97fa17d-c246-42c2-9907-648b5b7d024d",
+                "f23f31da-abd8-4d5b-ad4f-bd950b422f38"
               ],
               "duration": 0,
               "root": false,
@@ -715,7 +716,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "80e43783-32de-45ec-b0ab-e69c6451e09d",
+              "uuid": "f205d06a-b562-4392-8dd7-d3c67cb43203",
               "title": "Operaciones a descuento",
               "fullFile": "",
               "file": "",
@@ -733,9 +734,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\ncy.registrarOperacion('De Operaciones a descuento', 'Cheque');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.seleccionarConcertacionYVencimiento('09/02/2026', '09/03/2026');\ncy.fechaLiquidacion('09/02/2026');\ncy.seleccionarPortfolio('Portfolio CYPRESS');\ncy.IngresoIdExterno('operación', 'CH-C-0001');\ncy.ingresarCertificado('Cheque aut N° 1');\ncy.ingresarCosto('50000');\ncy.ingresarMontoACobrar('52000');\ncy.seleccionarMonedaCheque('ARS');\ncy.guardarOperacion();\ncy.asignarPortfolio('50000');\ncy.irAMisOperaciones();\ncy.filtrarFecha(\"09/02/2026\");\ncy.validacionGrillaOperaciones();\ncy.validarOpADescuento('Compra', 'Cheque aut N° 1', '50000', 'CH-C-0001');\n//Validación de la operación de Acción.\ncy.irAMisPortfolios();\ncy.abrirPortfolio('Portfolio CYPRESS');\ncy.filtrarFechaPosicionValuada('09/02/2026');\ncy.mostrarPPC();\ncy.validarTablaPortfolios();\ncy.abrirMonedas();\ncy.validarImpactoSaldoMoneda('ARS', saldoARS, 'disminucion').then((saldo) => {saldoARS = saldo;});\ncy.abrirYValidarInstrumento('Cheques', 'Cheque - Cheque aut N° 1', '50.000');",
+                  "code": "cy.obtenerSaldoMonedaALaFecha('ARS', fechas.cheque.concertacion).as('saldoARSAntes');\n        cy.irAMisOperaciones();\n        cy.registrarOperacion('De Operaciones a descuento', 'Cheque');\n        cy.seleccionarDepositario('depositario CYPRESS');\n        cy.seleccionarConcertacionYVencimiento(fechas.cheque.concertacion, fechas.cheque.vencimiento);\n        cy.fechaLiquidacion(fechas.cheque.concertacion);\n        cy.seleccionarPortfolio('Portfolio CYPRESS');\n        cy.IngresoIdExterno('operación', 'CH-C-0001');\n        cy.ingresarCertificado('Cheque aut N° 1');\n        cy.ingresarCosto('50000');\n        cy.ingresarMontoACobrar('52000');\n        cy.seleccionarMonedaCheque('ARS');\n        cy.guardarOperacion();\n        cy.asignarPortfolio('50000');\n        cy.irAMisOperaciones();\n        cy.filtrarFecha(fechas.cheque.concertacion);\n        cy.validacionGrillaOperaciones();\n        cy.validarOpADescuento('Compra', 'Cheque aut N° 1', '50000', 'CH-C-0001');\n        //Validación de la operación de Acción.\n        cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.cheque.concertacion);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.get('@saldoARSAntes').then((saldoAntes) => cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion'));\n        cy.abrirYValidarInstrumento('Cheques', 'Cheque - Cheque aut N° 1', '50.000');",
                   "err": {},
-                  "uuid": "9d15b9da-d498-4d05-be68-565821c099a7",
+                  "uuid": "8879d2a8-c564-4535-a7fa-339326f61295",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -751,9 +752,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisOperaciones();\ncy.registrarOperacion('De Operaciones a descuento', 'Cheque');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.seleccionarConcertacionYVencimiento('09/02/2026', '09/03/2026');\ncy.fechaLiquidacion('09/02/2026');\ncy.seleccionarPortfolio('Portfolio CYPRESS');\ncy.ingresarCertificado('Cheque aut N° 1');\ncy.ingresarCosto('50000');\ncy.ingresarMontoACobrar('52000');\ncy.seleccionarMonedaCheque('ARS');\ncy.guardarOperacion();\ncy.validarOperacionDuplicada();",
+                  "code": "cy.irAMisOperaciones();\ncy.registrarOperacion('De Operaciones a descuento', 'Cheque');\ncy.seleccionarDepositario('depositario CYPRESS');\ncy.seleccionarConcertacionYVencimiento(fechas.cheque.concertacion, fechas.cheque.vencimiento);\ncy.fechaLiquidacion(fechas.cheque.concertacion);\ncy.seleccionarPortfolio('Portfolio CYPRESS');\ncy.ingresarCertificado('Cheque aut N° 1');\ncy.ingresarCosto('50000');\ncy.ingresarMontoACobrar('52000');\ncy.seleccionarMonedaCheque('ARS');\ncy.guardarOperacion();\ncy.validarOperacionDuplicada();",
                   "err": {},
-                  "uuid": "6e376648-f02c-4ba4-9a41-61957d788726",
+                  "uuid": "9ffe7810-32fd-4f81-89cd-4c8025fe54a7",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -764,8 +765,8 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "9d15b9da-d498-4d05-be68-565821c099a7",
-                "6e376648-f02c-4ba4-9a41-61957d788726"
+                "8879d2a8-c564-4535-a7fa-339326f61295",
+                "9ffe7810-32fd-4f81-89cd-4c8025fe54a7"
               ],
               "duration": 0,
               "root": false,
@@ -793,7 +794,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "1ff6edd8-2785-44d5-86a3-89ba58fac58e",
+      "uuid": "837c1777-36a4-46e3-96e4-e9986119e5a8",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/03_modificar_operaciones.cy.js",
       "file": "build/testing/avalian/specs/smoke/03_modificar_operaciones.cy.js",
@@ -802,7 +803,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "709f436b-d661-472e-af59-250007565a98",
+          "uuid": "29261696-9450-49cd-a51f-0320f673c3a6",
           "title": "Modificar operaciones",
           "fullFile": "",
           "file": "",
@@ -811,7 +812,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "19382a33-6e08-473f-9f72-c4332749d6d1",
+              "uuid": "0a89fc2a-8651-4d0e-ad68-7be6e5d76dfe",
               "title": "Modificar Bonos",
               "fullFile": "",
               "file": "",
@@ -829,17 +830,17 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"13/03/2026\");\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"02/01/2026\");\n          cy.clickearBotonEditar('Venta', 'Bono', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n          cy.modificarOperación('56000', 'ARS', '2000');\n          cy.asignarPortfolio('500');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"13/03/2026\");\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nueva venta con mejor precio (56000 vs 55000 original) y menor comisión (2000 vs\n          // 50000 original) -- ambos cambios aumentan el neto cobrado por la venta.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n          cy.abrirYValidarInstrumento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '500');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.bono.compra);\n          cy.clickearBotonEditar('Venta', 'Bono', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\n          cy.modificarOperación('56000', 'ARS', '2000');\n          cy.asignarPortfolio('500');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nueva venta con mejor precio (56000 vs 55000 original) y menor comisión (2000 vs\n          // 50000 original) -- ambos cambios aumentan el neto cobrado por la venta.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n          cy.abrirYValidarInstrumento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, '500');\n        });",
                   "err": {},
-                  "uuid": "480b56d9-385e-4fea-9837-6dee5a0e6d8d",
-                  "parentUUID": "19382a33-6e08-473f-9f72-c4332749d6d1",
+                  "uuid": "a62e1044-02c7-419b-981b-ff49f8b3a46d",
+                  "parentUUID": "0a89fc2a-8651-4d0e-ad68-7be6e5d76dfe",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "480b56d9-385e-4fea-9837-6dee5a0e6d8d"
+                "a62e1044-02c7-419b-981b-ff49f8b3a46d"
               ],
               "failures": [],
               "pending": [],
@@ -850,7 +851,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "64cd213f-65c5-4a22-8a28-df306dda88ca",
+              "uuid": "d9e37f3d-7670-4fb4-a4aa-af42df7793da",
               "title": "Modificar Acciones",
               "fullFile": "",
               "file": "",
@@ -868,9 +869,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"12/03/2026\");\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"03/02/2026\");\n          cy.clickearBotonEditar('Compra', 'Acción', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n          cy.modificarOperación('400', 'ARS', '2000');\n          cy.asignarPortfolio('1000');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"12/03/2026\");\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nuevo precio de compra más bajo (400 vs 500 original), misma comisión -- la compra\n          // pasa a costar menos, el saldo disponible aumenta respecto a la versión anterior.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n          cy.abrirYValidarInstrumento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '500');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.accion.compra);\n          cy.clickearBotonEditar('Compra', 'Acción', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\n          cy.modificarOperación('400', 'ARS', '2000');\n          cy.asignarPortfolio('1000');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nuevo precio de compra más bajo (400 vs 500 original), misma comisión -- la compra\n          // pasa a costar menos, el saldo disponible aumenta respecto a la versión anterior.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n          cy.abrirYValidarInstrumento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, '500');\n        });",
                   "err": {},
-                  "uuid": "26e86962-ef6b-4ee2-9219-8759ac512946",
+                  "uuid": "5dc4d532-5e10-407c-b0db-6f32c5729331",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -881,7 +882,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "26e86962-ef6b-4ee2-9219-8759ac512946"
+                "5dc4d532-5e10-407c-b0db-6f32c5729331"
               ],
               "duration": 0,
               "root": false,
@@ -889,7 +890,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "02f8cb36-7c7b-4f97-8b99-5b7918571f25",
+              "uuid": "8dcb751d-729c-4945-a1f8-fa81dde46648",
               "title": "Modificar Fondos",
               "fullFile": "",
               "file": "",
@@ -907,9 +908,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"13/03/2026\");\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"04/02/2026\");\n          cy.clickearBotonEditar('Suscripción', 'Fondo', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n          cy.modificarOperación('2600', 'ARS', '2000');\n          cy.asignarPortfolio('1000');\n          // Tras editar, el backend puede tardar unos segundos en recalcular la valuación del\n          // portfolio: una relectura inmediata del saldo (re-navegando una sola vez, como hacía\n          // este test antes) a veces llega ANTES de que ese recálculo termine y lee el valor\n          // viejo -- confirmado en vivo: misma sesión sin re-navegar no lo actualiza ni esperando\n          // unos segundos, pero SÍ lo actualiza una segunda re-navegación un poco más tarde. Este\n          // reintento acotado (re-navegar + releer, no un cy.wait a ciegas) le da a ese recálculo\n          // el margen que necesita antes de la aserción final.\n          const releerSaldoFondo = (intentosRestantes) => {\n            cy.irAMisPortfolios();\n            cy.abrirPortfolio('Portfolio CYPRESS');\n            cy.filtrarFechaPosicionValuada(\"13/03/2026\");\n            cy.abrirMonedas();\n            return cy.obtenerSaldoMoneda('ARS').then((saldoActual) => {\n              if (saldoActual === saldoAntes && intentosRestantes > 0) {\n                // eslint-disable-next-line cypress/no-unnecessary-waiting -- intervalo real de polling del retry acotado (backend recalculando), no una espera de estabilización\n                cy.wait(2000);\n                return releerSaldoFondo(intentosRestantes - 1);\n              }\n              return saldoActual;\n            });\n          };\n          // Nuevo precio de suscripción (2600 vs 2700) y un cargo de comisión adicional (2000) --\n          // a diferencia de Bonos/Acciones, acá el efecto neto resultó ser una disminución\n          // (verificado contra LH: 9.410.700 -> 9.408.800), no el aumento que se esperaba por el\n          // precio más bajo -- agregarComision() probablemente suma un cargo nuevo en vez de\n          // reemplazar el original, y el pricing de Fondos no escala linealmente con\n          // cantidad×precio como Bonos/Acciones. Sin certeza del efecto neto exacto, se usa\n          // 'cambio' en vez de asumir una dirección.\n          releerSaldoFondo(4).then(() => {\n            cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n          });\n          cy.abrirYValidarInstrumento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '500');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.fondo.fin);\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.fondo.suscripcion);\n          cy.clickearBotonEditar('Suscripción', 'Fondo', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\n          cy.modificarOperación('2600', 'ARS', '2000');\n          cy.asignarPortfolio('1000');\n          // Tras editar, el backend puede tardar unos segundos en recalcular la valuación del\n          // portfolio: una relectura inmediata del saldo (re-navegando una sola vez, como hacía\n          // este test antes) a veces llega ANTES de que ese recálculo termine y lee el valor\n          // viejo -- confirmado en vivo: misma sesión sin re-navegar no lo actualiza ni esperando\n          // unos segundos, pero SÍ lo actualiza una segunda re-navegación un poco más tarde. Este\n          // reintento acotado (re-navegar + releer, no un cy.wait a ciegas) le da a ese recálculo\n          // el margen que necesita antes de la aserción final.\n          const releerSaldoFondo = (intentosRestantes) => {\n            cy.irAMisPortfolios();\n            cy.abrirPortfolio('Portfolio CYPRESS');\n            cy.filtrarFechaPosicionValuada(fechas.fondo.fin);\n            cy.abrirMonedas();\n            return cy.obtenerSaldoMoneda('ARS').then((saldoActual) => {\n              if (saldoActual === saldoAntes && intentosRestantes > 0) {\n                // eslint-disable-next-line cypress/no-unnecessary-waiting -- intervalo real de polling del retry acotado (backend recalculando), no una espera de estabilización\n                cy.wait(2000);\n                return releerSaldoFondo(intentosRestantes - 1);\n              }\n              return saldoActual;\n            });\n          };\n          // Nuevo precio de suscripción (2600 vs 2700) y un cargo de comisión adicional (2000) --\n          // a diferencia de Bonos/Acciones, acá el efecto neto resultó ser una disminución\n          // (verificado contra LH: 9.410.700 -> 9.408.800), no el aumento que se esperaba por el\n          // precio más bajo -- agregarComision() probablemente suma un cargo nuevo en vez de\n          // reemplazar el original, y el pricing de Fondos no escala linealmente con\n          // cantidad×precio como Bonos/Acciones. Sin certeza del efecto neto exacto, se usa\n          // 'cambio' en vez de asumir una dirección.\n          releerSaldoFondo(4).then(() => {\n            cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n          });\n          cy.abrirYValidarInstrumento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, '500');\n        });",
                   "err": {},
-                  "uuid": "3b6ebe0f-d395-49a0-b345-93b8360280c5",
+                  "uuid": "48b42190-ed10-4747-8ba6-ed0d72c5e242",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -920,7 +921,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "3b6ebe0f-d395-49a0-b345-93b8360280c5"
+                "48b42190-ed10-4747-8ba6-ed0d72c5e242"
               ],
               "duration": 0,
               "root": false,
@@ -928,7 +929,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "10d1eca0-408e-4ee7-9cb2-80ace9b046ac",
+              "uuid": "0277bc0e-4312-4476-86f3-d8ec4dd89d04",
               "title": "Modificar Depósitos a plazo",
               "fullFile": "",
               "file": "",
@@ -946,9 +947,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('05/02/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"02/01/2026\");\n          cy.clickearBotonEditar('Concertación', 'Plazo fijo', 'Plazo fijo - Plazo fijo aut N° 1', '50.000');\n          cy.contains('.modal-title', 'Concertación') // Busca el modal que contenga ese texto\n          .should('be.visible');\n          cy.ingresarCapital('60000');\n          cy.ingresarTNA('55');\n          cy.aceptarOperacion();\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"05/02/2026\");\n          cy.validacionGrillaOperaciones();\n          cy.validarFilaOperacion('Plazo fijo', 'Plazo fijo - Plazo fijo aut N° 1', '60000');\n          //Validación de la operación Plazo fijo.\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada('05/02/2026');\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nuevo capital más alto (60000 vs 50000 original) -- más capital queda inmovilizado,\n          // el saldo disponible disminuye.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion');\n          cy.abrirYValidarInstrumento('Plazos fijos', 'Plazo fijo - Plazo fijo aut N° 1', '60.000');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.plazoFijo.concertacion);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.plazoFijo.concertacion);\n          cy.clickearBotonEditar('Concertación', 'Plazo fijo', 'Plazo fijo - Plazo fijo aut N° 1', '50.000');\n          cy.contains('.modal-title', 'Concertación') // Busca el modal que contenga ese texto\n          .should('be.visible');\n          cy.ingresarCapital('60000');\n          cy.ingresarTNA('55');\n          cy.aceptarOperacion();\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.plazoFijo.concertacion);\n          cy.validacionGrillaOperaciones();\n          cy.validarFilaOperacion('Plazo fijo', 'Plazo fijo - Plazo fijo aut N° 1', '60000');\n          //Validación de la operación Plazo fijo.\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.plazoFijo.concertacion);\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nuevo capital más alto (60000 vs 50000 original) -- más capital queda inmovilizado,\n          // el saldo disponible disminuye.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion');\n          cy.abrirYValidarInstrumento('Plazos fijos', 'Plazo fijo - Plazo fijo aut N° 1', '60.000');\n        });",
                   "err": {},
-                  "uuid": "1c8c8b94-15cd-4f3f-b712-ddc83727ce7b",
+                  "uuid": "716013df-0c42-4bcb-b62b-c5e634c7caeb",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -959,7 +960,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "1c8c8b94-15cd-4f3f-b712-ddc83727ce7b"
+                "716013df-0c42-4bcb-b62b-c5e634c7caeb"
               ],
               "duration": 0,
               "root": false,
@@ -967,7 +968,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "a15ef691-4dfb-4502-873f-ede8725685ab",
+              "uuid": "a3ae48ca-5534-4ea8-bb34-5957c80a580d",
               "title": "Modificar Operaciones a descuento",
               "fullFile": "",
               "file": "",
@@ -985,9 +986,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada('09/02/2026');\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"02/02/2026\");\n          cy.clickearBotonEditar('Compra', 'Cheque', 'Cheque - Cheque aut N° 1', '52.000,00');\n          cy.contains('.modal-title', 'Compra') // Busca el modal que contenga ese texto\n          .should('be.visible');\n          // El cheque ya existía (Costo 50.000 / Monto 52.000). Si cargamos el Costo primero, con el\n          // Monto viejo (52.000) la TNA se da vuelta a negativa y al cargar el nuevo Monto (85.000) la\n          // app recalcula el Costo a 130.769,23 (TNA -456%). Cargando el Monto a cobrar PRIMERO y el\n          // Costo ÚLTIMO, el Costo queda en 80.000 y la TNA se deriva positiva (~81%): Interés 5.000.\n          cy.ingresarMontoACobrar('85000');\n          cy.ingresarCosto('80000');\n          cy.aceptarOperacion();\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"09/02/2026\");\n          cy.validacionGrillaOperaciones();\n          cy.validarFilaOperacion('Compra', 'Cheque - Cheque aut N° 1', '85000');\n          //Validación de la operación CHeque.\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada('09/02/2026');\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nuevo costo más alto (80000 vs 50000 original) -- la compra pasa a costar más, el\n          // saldo disponible disminuye.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion');\n          cy.abrirYValidarInstrumento('Cheques', 'Cheque - Cheque aut N° 1', '80.000');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.cheque.concertacion);\n        cy.mostrarPPC();\n        cy.validarTablaPortfolios();\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.cheque.concertacion);\n          cy.clickearBotonEditar('Compra', 'Cheque', 'Cheque - Cheque aut N° 1', '52.000,00');\n          cy.contains('.modal-title', 'Compra') // Busca el modal que contenga ese texto\n          .should('be.visible');\n          // El cheque ya existía (Costo 50.000 / Monto 52.000). Si cargamos el Costo primero, con el\n          // Monto viejo (52.000) la TNA se da vuelta a negativa y al cargar el nuevo Monto (85.000) la\n          // app recalcula el Costo a 130.769,23 (TNA -456%). Cargando el Monto a cobrar PRIMERO y el\n          // Costo ÚLTIMO, el Costo queda en 80.000 y la TNA se deriva positiva (~81%): Interés 5.000.\n          cy.ingresarMontoACobrar('85000');\n          cy.ingresarCosto('80000');\n          cy.aceptarOperacion();\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.cheque.concertacion);\n          cy.validacionGrillaOperaciones();\n          cy.validarFilaOperacion('Compra', 'Cheque - Cheque aut N° 1', '85000');\n          //Validación de la operación CHeque.\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.cheque.concertacion);\n          cy.mostrarPPC();\n          cy.validarTablaPortfolios();\n          cy.abrirMonedas();\n          // Nuevo costo más alto (80000 vs 50000 original) -- la compra pasa a costar más, el\n          // saldo disponible disminuye.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'disminucion');\n          cy.abrirYValidarInstrumento('Cheques', 'Cheque - Cheque aut N° 1', '80.000');\n        });",
                   "err": {},
-                  "uuid": "3a61e49c-eb9c-4e96-adb3-8627fe6bfdf7",
+                  "uuid": "54d9f0cb-9949-46db-a659-790a4e6dfbb8",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -998,7 +999,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "3a61e49c-eb9c-4e96-adb3-8627fe6bfdf7"
+                "54d9f0cb-9949-46db-a659-790a4e6dfbb8"
               ],
               "duration": 0,
               "root": false,
@@ -1026,7 +1027,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "482636d4-7bf7-44c8-a97c-fa1ced287957",
+      "uuid": "b176bea9-4ea9-459e-8475-c1465ecd9c59",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/04_agenda.cy.js",
       "file": "build/testing/avalian/specs/smoke/04_agenda.cy.js",
@@ -1035,7 +1036,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "136db43c-2db2-44a1-9e29-cc49d2849276",
+          "uuid": "c6d2b68e-8046-4208-ad2c-92dda6f68652",
           "title": "Agenda",
           "fullFile": "",
           "file": "",
@@ -1044,7 +1045,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "d2e974bf-16e2-44d5-a17a-b50aed49d0b3",
+              "uuid": "fa10174e-9523-43fd-94f8-7f3ceb14b1ea",
               "title": "Corte de cupón",
               "fullFile": "",
               "file": "",
@@ -1062,10 +1063,10 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "// El cupón vigente se calcula contra la fecha real de hoy (ver\n// cy.obtenerCuponVigente('AL30'), agenda.commands.js) en vez de hardcodear\n// uno: un cupón fijo se aleja del \"Fecha desde\" con el correr de los\n// meses hasta superar el límite de 6 meses que impone el backend.\ncy.obtenerCuponVigente('AL30').then(({ label, fechaDesde }) => {\n  cy.irAAgenda();\n  cy.seleccionarTab('Bonos');\n  cy.filtrarPendientesPorFecha('Pendiente', fechaDesde, 'Fecha desde');\n  cy.buscarDepositario('depositario CYPRESS');\n  cy.cobrarInstrumento(label);\n  cy.cobrarCupon();\n  cy.validarInstrumentoCobrado('depositario CYPRESS', label, fechaDesde);\n});",
+                  "code": "// El último cupón pagado a la fecha de referencia, no uno hardcodeado: un cupón fijo se aleja\n// del \"Fecha desde\" con el correr de los meses hasta superar el límite de 6 meses del backend.\nconst { label, fechaDesde } = fechas.cupon;\ncy.irAAgenda();\ncy.seleccionarTab('Bonos');\ncy.filtrarPendientesPorFecha('Pendiente', fechaDesde, 'Fecha desde');\ncy.buscarDepositario('depositario CYPRESS');\ncy.cobrarInstrumento(label);\ncy.cobrarCupon();\ncy.validarInstrumentoCobrado('depositario CYPRESS', label, fechaDesde);",
                   "err": {},
-                  "uuid": "c5982c98-0f25-4206-8cc7-3c3ab9c97d3e",
-                  "parentUUID": "d2e974bf-16e2-44d5-a17a-b50aed49d0b3",
+                  "uuid": "38c2e818-6214-4e87-a74b-5715b1f46061",
+                  "parentUUID": "fa10174e-9523-43fd-94f8-7f3ceb14b1ea",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1080,22 +1081,22 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.obtenerCuponVigente('AL30').then(({ label, fechaDesde }) => {\n  cy.irAAgenda();\n  cy.seleccionarTab('Bonos');\n  cy.filtrarCobradosConceptoPorFecha('Pendiente', fechaDesde);\n  cy.buscarDepositario('depositario CYPRESS');\n  cy.eliminarCobro(label);\n  // Verificar que se muestre el cupón en pendiente.\n  cy.seleccionarTab('Bonos');\n  cy.filtrarPendientesPorFecha('Cobrado', fechaDesde, 'Fecha desde');\n  cy.buscarDepositario('depositario CYPRESS');\n  cy.validarInstrumentoPendiente(label);\n});",
+                  "code": "const { label, fechaDesde } = fechas.cupon;\ncy.irAAgenda();\ncy.seleccionarTab('Bonos');\ncy.filtrarCobradosConceptoPorFecha('Pendiente', fechaDesde);\ncy.buscarDepositario('depositario CYPRESS');\ncy.eliminarCobro(label);\n// Verificar que se muestre el cupón en pendiente.\ncy.seleccionarTab('Bonos');\ncy.filtrarPendientesPorFecha('Cobrado', fechaDesde, 'Fecha desde');\ncy.buscarDepositario('depositario CYPRESS');\ncy.validarInstrumentoPendiente(label);",
                   "err": {},
-                  "uuid": "264ee411-8195-46a1-9de8-884b80ebe7b1",
-                  "parentUUID": "d2e974bf-16e2-44d5-a17a-b50aed49d0b3",
+                  "uuid": "44ab5ba3-94ef-451e-9437-9e5effd8c3b5",
+                  "parentUUID": "fa10174e-9523-43fd-94f8-7f3ceb14b1ea",
                   "isHook": false,
                   "skipped": true
                 }
               ],
               "suites": [],
               "passes": [
-                "c5982c98-0f25-4206-8cc7-3c3ab9c97d3e"
+                "38c2e818-6214-4e87-a74b-5715b1f46061"
               ],
               "failures": [],
               "pending": [],
               "skipped": [
-                "264ee411-8195-46a1-9de8-884b80ebe7b1"
+                "44ab5ba3-94ef-451e-9437-9e5effd8c3b5"
               ],
               "duration": 0,
               "root": false,
@@ -1103,7 +1104,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "e4b3e57e-5b14-4ffe-b05f-f8a1b62e044e",
+              "uuid": "c857e54b-d86b-40fd-9230-6f0b6356f78f",
               "title": "Operaciones a Plazo",
               "fullFile": "",
               "file": "",
@@ -1121,9 +1122,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', '05/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.cobrarInstrumento('Plazo fijo - Plazo fijo aut N° 1');\n        cy.cargarVencimiento('Plazo fijo - Plazo fijo aut N° 1', 'PF-C-0001');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', '05/03/2026', 'Vencimiento');",
+                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.cobrarInstrumento('Plazo fijo - Plazo fijo aut N° 1');\n        cy.cargarVencimiento('Plazo fijo - Plazo fijo aut N° 1', 'PF-C-0001');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento, 'Vencimiento');",
                   "err": {},
-                  "uuid": "663fe8d3-5697-4105-a859-2c783aedb555",
+                  "uuid": "940745aa-bf1c-448b-91a2-e3dcd7e6fa86",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1139,9 +1140,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', '05/03/2026', 'Vencimiento');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', '05/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
+                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Vencimiento');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
                   "err": {},
-                  "uuid": "4ffd104b-57bc-4106-ba06-d88de7f5570e",
+                  "uuid": "3b4f0b3f-ac1c-42d5-ac54-87a414b0e5f5",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1157,9 +1158,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', '05/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.venderInstrumento('Plazo fijo - Plazo fijo aut N° 1', '05/03/2026');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', '05/03/2026', 'Venta');",
+                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.venderInstrumento('Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento);\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento, 'Venta');",
                   "err": {},
-                  "uuid": "0829067f-a703-40b9-adc3-4294298970f5",
+                  "uuid": "c213bf07-e5ad-4a9f-8297-4b737c3a40f8",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1175,9 +1176,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', '05/03/2026', 'Venta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', '05/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
+                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Venta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
                   "err": {},
-                  "uuid": "b079bfef-5147-40db-b57d-97763d11a468",
+                  "uuid": "e7172d8d-177d-4c03-8952-a24b34a26518",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1193,9 +1194,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', '05/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.precancelarInstrumento('Plazo fijo - Plazo fijo aut N° 1', '05/03/2026');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', '05/03/2026', 'Cancelación anticipada');",
+                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.precancelarInstrumento('Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento);\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento, 'Cancelación anticipada');",
                   "err": {},
-                  "uuid": "9eece07d-daf3-4e59-9a43-5490a87ebf0a",
+                  "uuid": "febf6aa4-a8f3-4695-bd5b-cc495e9ecf88",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1211,9 +1212,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', '05/03/2026', 'Cancelación anticipada');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', '05/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
+                  "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Cancelación anticipada');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
                   "err": {},
-                  "uuid": "7995b872-a884-4aee-852b-d6412586783c",
+                  "uuid": "17d6a01c-a77a-4f5b-a89c-252f8bcbafb0",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1224,12 +1225,12 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "663fe8d3-5697-4105-a859-2c783aedb555",
-                "4ffd104b-57bc-4106-ba06-d88de7f5570e",
-                "0829067f-a703-40b9-adc3-4294298970f5",
-                "b079bfef-5147-40db-b57d-97763d11a468",
-                "9eece07d-daf3-4e59-9a43-5490a87ebf0a",
-                "7995b872-a884-4aee-852b-d6412586783c"
+                "940745aa-bf1c-448b-91a2-e3dcd7e6fa86",
+                "3b4f0b3f-ac1c-42d5-ac54-87a414b0e5f5",
+                "c213bf07-e5ad-4a9f-8297-4b737c3a40f8",
+                "e7172d8d-177d-4c03-8952-a24b34a26518",
+                "febf6aa4-a8f3-4695-bd5b-cc495e9ecf88",
+                "17d6a01c-a77a-4f5b-a89c-252f8bcbafb0"
               ],
               "duration": 0,
               "root": false,
@@ -1237,7 +1238,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "2985a474-acd2-4bee-a808-a255f1eb3f56",
+              "uuid": "0282368c-cd7d-40da-a84e-c1ca3ddbe0d4",
               "title": "Operaciones a descuento",
               "fullFile": "",
               "file": "",
@@ -1255,9 +1256,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Pendiente', '09/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.cobrarInstrumento('Cheque - Cheque aut N° 1');\n        cy.cargarVencimiento('Cheque - Cheque aut N° 1', 'PF-C-0001');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Cheque - Cheque aut N° 1', '09/03/2026', 'Vencimiento');",
+                  "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.cheque.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.cobrarInstrumento('Cheque - Cheque aut N° 1');\n        cy.cargarVencimiento('Cheque - Cheque aut N° 1', 'PF-C-0001');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Cheque - Cheque aut N° 1', fechas.cheque.vencimiento, 'Vencimiento');",
                   "err": {},
-                  "uuid": "928ddf53-3ef1-4726-9f8d-2b6f0c7e9d11",
+                  "uuid": "6eb39a98-201e-44a6-a8b1-73e367ca605f",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1273,9 +1274,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', '09/03/2026', 'Vencimiento');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Cheque - Cheque aut N° 1');\n        // Verificar que se muestre el Cheque en pendiente.\n        cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Cobrado', '09/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Cheque - Cheque aut N° 1');",
+                  "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.cheque.vencimiento, 'Vencimiento');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Cheque - Cheque aut N° 1');\n        // Verificar que se muestre el Cheque en pendiente.\n        cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.cheque.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Cheque - Cheque aut N° 1');",
                   "err": {},
-                  "uuid": "422a83d2-dd5e-4493-bf3a-13f01add56fd",
+                  "uuid": "3f7a3a21-dc4a-457d-a200-0eb25d8e1799",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1291,9 +1292,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a descuento');\ncy.filtrarPendientesPorFecha('Pendiente', '09/03/2026', 'Fecha hasta');\ncy.buscarDepositario('depositario CYPRESS');\ncy.venderInstrumento('Cheque - Cheque aut N° 1', '06/03/2026');\ncy.validarInstrumentoCobrado('depositario CYPRESS', 'Cheque - Cheque aut N° 1', '06/03/2026', 'Venta');",
+                  "code": "cy.seleccionarTab('Operaciones a descuento');\ncy.filtrarPendientesPorFecha('Pendiente', fechas.cheque.vencimiento, 'Fecha hasta');\ncy.buscarDepositario('depositario CYPRESS');\ncy.venderInstrumento('Cheque - Cheque aut N° 1', fechas.cheque.venta);\ncy.validarInstrumentoCobrado('depositario CYPRESS', 'Cheque - Cheque aut N° 1', fechas.cheque.venta, 'Venta');",
                   "err": {},
-                  "uuid": "6f61d263-b9d2-46cd-a8ed-0be483ca7f24",
+                  "uuid": "58c84e26-870e-459d-a4f0-bfadc25baf18",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1309,9 +1310,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', '06/03/2026', 'Venta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Cheque - Cheque aut N° 1');\n        // Verificar que se muestre el Cheque en pendiente.\n        cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Cobrado', '09/03/2026', 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Cheque - Cheque aut N° 1');",
+                  "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.cheque.venta, 'Venta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Cheque - Cheque aut N° 1');\n        // Verificar que se muestre el Cheque en pendiente.\n        cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.cheque.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Cheque - Cheque aut N° 1');",
                   "err": {},
-                  "uuid": "e6c056af-33e2-49b8-8587-a5ef9a160248",
+                  "uuid": "29a96d05-05a4-4bd3-892d-b0ab20e8f851",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1322,10 +1323,10 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "928ddf53-3ef1-4726-9f8d-2b6f0c7e9d11",
-                "422a83d2-dd5e-4493-bf3a-13f01add56fd",
-                "6f61d263-b9d2-46cd-a8ed-0be483ca7f24",
-                "e6c056af-33e2-49b8-8587-a5ef9a160248"
+                "6eb39a98-201e-44a6-a8b1-73e367ca605f",
+                "3f7a3a21-dc4a-457d-a200-0eb25d8e1799",
+                "58c84e26-870e-459d-a4f0-bfadc25baf18",
+                "29a96d05-05a4-4bd3-892d-b0ab20e8f851"
               ],
               "duration": 0,
               "root": false,
@@ -1353,7 +1354,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "5f1b6794-a022-4f50-8f86-089418153c86",
+      "uuid": "a5d46b81-51f2-4af4-b24a-5ccaa2f9d6b0",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/05_mis_depositarios.cy.js",
       "file": "build/testing/avalian/specs/smoke/05_mis_depositarios.cy.js",
@@ -1362,7 +1363,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "a62349d2-5c71-4823-b7f0-229c56597c51",
+          "uuid": "20c29198-f2a7-48b0-b211-f266b60c514d",
           "title": "Mis Depositarios",
           "fullFile": "",
           "file": "",
@@ -1382,8 +1383,8 @@
               "context": null,
               "code": "cy.irAMisDepositarios();\n      cy.validarAgrupamientoPorCuentaConsolidada();",
               "err": {},
-              "uuid": "51b13c1c-b2a3-433f-b9f9-a65955b4979d",
-              "parentUUID": "a62349d2-5c71-4823-b7f0-229c56597c51",
+              "uuid": "31f67a5f-6597-404f-b0c1-ba74ee97f35d",
+              "parentUUID": "20c29198-f2a7-48b0-b211-f266b60c514d",
               "isHook": false,
               "skipped": false
             },
@@ -1400,20 +1401,20 @@
               "context": null,
               "code": "cy.validarAgrupamientoPorEspecie();",
               "err": {},
-              "uuid": "9a8545f7-5f68-4e9e-b374-e07e2ab09dfb",
-              "parentUUID": "a62349d2-5c71-4823-b7f0-229c56597c51",
+              "uuid": "820f6ab7-8271-4401-9728-634c34b974a5",
+              "parentUUID": "20c29198-f2a7-48b0-b211-f266b60c514d",
               "isHook": false,
               "skipped": true
             }
           ],
           "suites": [],
           "passes": [
-            "51b13c1c-b2a3-433f-b9f9-a65955b4979d"
+            "31f67a5f-6597-404f-b0c1-ba74ee97f35d"
           ],
           "failures": [],
           "pending": [],
           "skipped": [
-            "9a8545f7-5f68-4e9e-b374-e07e2ab09dfb"
+            "820f6ab7-8271-4401-9728-634c34b974a5"
           ],
           "duration": 0,
           "root": false,
@@ -1431,7 +1432,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "47021051-3cdc-473d-af1c-6dbfc0625bbe",
+      "uuid": "2fb9dd07-3cf9-4da4-b29f-1b33d6b496bb",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/06_limites.cy.js",
       "file": "build/testing/avalian/specs/smoke/06_limites.cy.js",
@@ -1440,7 +1441,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "06935b8e-7324-4642-a5f1-4620b659748f",
+          "uuid": "fd758367-e89c-4d72-a82b-caff01af148a",
           "title": "Limites",
           "fullFile": "",
           "file": "",
@@ -1458,10 +1459,10 @@
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "cy.irALimites();\n      cy.validarPantallaLimites();\n      cy.irAConfiguracionPoliticas();\n      cy.clickNuevaPolitica();\n      cy.ingresarNombrePolitica('1-VALIDO Politica CYPRESS');\n      cy.agregarPortfolio('Portfolio CYPRESS');\n      cy.seleccionarUnEsquema(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);\n      cy.ingresarFechaDesdeLimite('02/01/2026');\n      cy.irAReglas();\n      // Regla por tipo de instrumento (Bono), no por instrumento AL30: en testing-3/cfi la regla por\n      // instrumento daba valuación 0 con AL30 valuado en la posición (ver L070).\n      cy.agregarReglaTipoInstrumento({\n        nombre: 'Regla por Tipo de Instrumento sobre Portfolio - Bono',\n        nivel1: 'Bono',\n        desde: 0.05,\n        hasta: 85.5\n      });\n      cy.guardarPolitica();\n      cy.get('.modal-content').should('not.exist');",
+              "code": "cy.irALimites();\n      cy.validarPantallaLimites();\n      cy.irAConfiguracionPoliticas();\n      cy.clickNuevaPolitica();\n      cy.ingresarNombrePolitica('1-VALIDO Politica CYPRESS');\n      cy.agregarPortfolio('Portfolio CYPRESS');\n      cy.seleccionarUnEsquema(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);\n      cy.ingresarFechaDesdeLimite(fechas.limites.desde);\n      cy.irAReglas();\n      // Regla por tipo de instrumento (Bono), no por instrumento AL30: en testing-3/cfi la regla por\n      // instrumento daba valuación 0 con AL30 valuado en la posición (ver L070).\n      cy.agregarReglaTipoInstrumento({\n        nombre: 'Regla por Tipo de Instrumento sobre Portfolio - Bono',\n        nivel1: 'Bono',\n        desde: 0.05,\n        hasta: 85.5\n      });\n      cy.guardarPolitica();\n      cy.get('.modal-content').should('not.exist');",
               "err": {},
-              "uuid": "5af2488a-cb72-43f0-b4c0-c5d3e6e70e97",
-              "parentUUID": "06935b8e-7324-4642-a5f1-4620b659748f",
+              "uuid": "31d7a649-826a-4f55-bb00-2aa4ec65bccf",
+              "parentUUID": "fd758367-e89c-4d72-a82b-caff01af148a",
               "isHook": false,
               "skipped": false
             },
@@ -1476,10 +1477,10 @@
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "cy.irALimites();\n      cy.filtrarFechaLimites('10/02/2026');\n      cy.filtrarPortfolioLimites('Portfolio CYPRESS');\n      cy.abrirLimitePortfolio();\n      cy.expandirTodasLasReglas();\n      const rules = [\n      // 'Regla por Tipo de Instrumento sobre Portfolio - Plazo fijo',\n      // 'Regla por Subtipo de Instrumento sobre Portfolio - Renta Fija',\n      // 'Regla por Subtipo de Instrumento sobre Portfolio - Título Público',\n      'Regla por Tipo de Instrumento sobre Portfolio - Bono'];\n      rules.forEach((rule) => {\n        cy.validarReglaOK(rule);\n      });",
+              "code": "cy.irALimites();\n      cy.filtrarFechaLimites(fechas.limites.validacion);\n      cy.filtrarPortfolioLimites('Portfolio CYPRESS');\n      cy.abrirLimitePortfolio();\n      cy.expandirTodasLasReglas();\n      const rules = [\n      // 'Regla por Tipo de Instrumento sobre Portfolio - Plazo fijo',\n      // 'Regla por Subtipo de Instrumento sobre Portfolio - Renta Fija',\n      // 'Regla por Subtipo de Instrumento sobre Portfolio - Título Público',\n      'Regla por Tipo de Instrumento sobre Portfolio - Bono'];\n      rules.forEach((rule) => {\n        cy.validarReglaOK(rule);\n      });",
               "err": {},
-              "uuid": "cf067351-1d0d-4d1e-81c2-ec67f003fb8b",
-              "parentUUID": "06935b8e-7324-4642-a5f1-4620b659748f",
+              "uuid": "4cd109a9-4e35-49a4-bdb1-2cae3509424b",
+              "parentUUID": "fd758367-e89c-4d72-a82b-caff01af148a",
               "isHook": false,
               "skipped": true
             },
@@ -1496,21 +1497,21 @@
               "context": null,
               "code": "cy.irALimites();\ncy.validarPantallaLimites();\ncy.irAConfiguracionPoliticas();\ncy.eliminarPolitica('1-VALIDO Politica CYPRESS');\ncy.validaEliminacionPolitica('1-VALIDO Politica CYPRESS');",
               "err": {},
-              "uuid": "12641744-3882-4c55-9bb8-c515ec4f8e0d",
-              "parentUUID": "06935b8e-7324-4642-a5f1-4620b659748f",
+              "uuid": "59c707d4-1d19-401a-a62b-abeac19c4fc0",
+              "parentUUID": "fd758367-e89c-4d72-a82b-caff01af148a",
               "isHook": false,
               "skipped": true
             }
           ],
           "suites": [],
           "passes": [
-            "5af2488a-cb72-43f0-b4c0-c5d3e6e70e97"
+            "31d7a649-826a-4f55-bb00-2aa4ec65bccf"
           ],
           "failures": [],
           "pending": [],
           "skipped": [
-            "cf067351-1d0d-4d1e-81c2-ec67f003fb8b",
-            "12641744-3882-4c55-9bb8-c515ec4f8e0d"
+            "4cd109a9-4e35-49a4-bdb1-2cae3509424b",
+            "59c707d4-1d19-401a-a62b-abeac19c4fc0"
           ],
           "duration": 0,
           "root": false,
@@ -1528,7 +1529,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "cc86f26e-46b0-4632-928e-6f38a528e67d",
+      "uuid": "192292ff-9706-457f-be6f-ca3574fe295d",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/07_resultado.cy.js",
       "file": "build/testing/avalian/specs/smoke/07_resultado.cy.js",
@@ -1537,7 +1538,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "6667ef9e-59a8-4448-9d84-174ccc105482",
+          "uuid": "ee4279ea-50ea-4ae5-8401-a85e53183608",
           "title": "Resultados",
           "fullFile": "",
           "file": "",
@@ -1555,10 +1556,10 @@
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "cy.irAResultado();\ncy.abrirPortfolioResultados('Portfolio CYPRESS');\ncy.setPeriodo('02/02/2026', '05/03/2026');\ncy.seleccionarEsquema(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);\ncy.filtrarResultados();\ncy.validarCostoPortfolio();\ncy.guardarResultadoPorcentaje();\ncy.validarAgrupamiento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\ncy.validarAgrupamiento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\ncy.validarAgrupamiento('Cauciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].CAUCION);\ncy.validarAgrupamiento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.validarAgrupamiento('Plazos fijos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].PLAZO_FIJO);",
+              "code": "cy.irAResultado();\ncy.abrirPortfolioResultados('Portfolio CYPRESS');\ncy.setPeriodo(PERIODO_DESDE, PERIODO_HASTA);\ncy.seleccionarEsquema(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);\ncy.filtrarResultados();\ncy.validarCostoPortfolio();\ncy.guardarResultadoPorcentaje();\ncy.validarAgrupamiento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\ncy.validarAgrupamiento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\ncy.validarAgrupamiento('Cauciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].CAUCION);\ncy.validarAgrupamiento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.validarAgrupamiento('Plazos fijos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].PLAZO_FIJO);",
               "err": {},
-              "uuid": "f815fee8-4a80-46d3-b341-6fe9da1c10a0",
-              "parentUUID": "6667ef9e-59a8-4448-9d84-174ccc105482",
+              "uuid": "e554f392-3ae3-4d04-8836-b7b4a1605dfd",
+              "parentUUID": "ee4279ea-50ea-4ae5-8401-a85e53183608",
               "isHook": false,
               "skipped": false
             },
@@ -1573,22 +1574,22 @@
               "fail": false,
               "pending": false,
               "context": null,
-              "code": "cy.irAResultado();\ncy.abrirPortfolioResultados('Portfolio CYPRESS');\ncy.setPeriodo('02/02/2026', '05/03/2026');\ncy.seleccionarEsquema(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);\ncy.cambiarModoHistorico();\ncy.filtrarResultados();\ncy.validarCostoPortfolio();\ncy.validarCambioResultadoPorcentaje(this.resultadoAnterior);\ncy.validarEncabezadosTablaResultados();\ncy.validarAgrupamiento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\ncy.validarAgrupamiento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\ncy.validarAgrupamiento('Cauciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].CAUCION);\ncy.validarAgrupamiento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.validarAgrupamiento('Plazos fijos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].PLAZO_FIJO);",
+              "code": "cy.irAResultado();\ncy.abrirPortfolioResultados('Portfolio CYPRESS');\ncy.setPeriodo(PERIODO_DESDE, PERIODO_HASTA);\ncy.seleccionarEsquema(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].VALUATION_SCHEME);\ncy.cambiarModoHistorico();\ncy.filtrarResultados();\ncy.validarCostoPortfolio();\ncy.validarCambioResultadoPorcentaje(this.resultadoAnterior);\ncy.validarEncabezadosTablaResultados();\ncy.validarAgrupamiento('Acciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION);\ncy.validarAgrupamiento('Bonos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO);\ncy.validarAgrupamiento('Cauciones', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].CAUCION);\ncy.validarAgrupamiento('Fondos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO);\ncy.validarAgrupamiento('Plazos fijos', _support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].PLAZO_FIJO);",
               "err": {},
-              "uuid": "d49a02c6-a600-4515-a45d-f901b719c62e",
-              "parentUUID": "6667ef9e-59a8-4448-9d84-174ccc105482",
+              "uuid": "0b5ed6db-1ddb-44d8-aa62-078b8cf966a8",
+              "parentUUID": "ee4279ea-50ea-4ae5-8401-a85e53183608",
               "isHook": false,
               "skipped": true
             }
           ],
           "suites": [],
           "passes": [
-            "f815fee8-4a80-46d3-b341-6fe9da1c10a0"
+            "e554f392-3ae3-4d04-8836-b7b4a1605dfd"
           ],
           "failures": [],
           "pending": [],
           "skipped": [
-            "d49a02c6-a600-4515-a45d-f901b719c62e"
+            "0b5ed6db-1ddb-44d8-aa62-078b8cf966a8"
           ],
           "duration": 0,
           "root": false,
@@ -1606,7 +1607,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "0978a073-c24d-4685-a2ae-5e341064e01d",
+      "uuid": "5529b82d-4f07-4220-affe-1076c973d8e6",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/08_rendimiento.cy.js",
       "file": "build/testing/avalian/specs/smoke/08_rendimiento.cy.js",
@@ -1615,7 +1616,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "3f89d9b4-d92e-47df-a050-b9865c6d239b",
+          "uuid": "2ae1a065-dbad-4e4d-8ab0-1abe17293972",
           "title": "Ingreso al menú Rendimiento | Portfolio Total | Portfolio Cypress",
           "fullFile": "",
           "file": "",
@@ -1635,15 +1636,15 @@
               "context": null,
               "code": "cy.visit(`${_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].MPC_LOCATION}/historical-performance`);\ncy.get('.alert').\nshould('be.visible').\nand('contain.text', 'Seleccione un portfolio para ver su rendimiento');\ncy.get('div.card.composite-account-composition-details-card').should('be.visible');",
               "err": {},
-              "uuid": "2e1044b4-b5bb-4c8b-8293-17501fc1da7c",
-              "parentUUID": "3f89d9b4-d92e-47df-a050-b9865c6d239b",
+              "uuid": "7ec33c28-f742-41f2-9d55-924d2ec8a4ad",
+              "parentUUID": "2ae1a065-dbad-4e4d-8ab0-1abe17293972",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [
             {
-              "uuid": "c66d79c1-ed13-47a0-a7ed-4dd45c1a40aa",
+              "uuid": "c0566756-6ac7-40ee-8fb0-1420a8d7baf0",
               "title": "Operaciones en Portfolio CYPRESS",
               "fullFile": "",
               "file": "",
@@ -1663,7 +1664,7 @@
                   "context": null,
                   "code": "cy.contains('Portfolio CYPRESS').should('be.visible').click({ force: true });\ncy.validarDashboardRendimiento(true);\ncy.get('h5.card-title').should('be.visible');",
                   "err": {},
-                  "uuid": "81080a4b-85e3-45d0-ae5e-5d728e702fbc",
+                  "uuid": "6892c25d-b8ef-43fe-9b75-102132e5af9f",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1681,7 +1682,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "99ae6d95-25bd-47a8-8956-b89b206bdaa4",
+                  "uuid": "c1114e77-0f78-44ac-9644-4dcb1962cadf",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1699,7 +1700,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "9252d43f-9c25-4161-b286-f34ac1e2e038",
+                  "uuid": "d2690038-07bc-44fd-ae88-cdb81975012a",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1717,7 +1718,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "bcbc092a-978c-4f74-b71d-4a930daf4314",
+                  "uuid": "91ab1ee5-f3d3-43ae-98e2-7b5dbec9b32f",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1735,7 +1736,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "69b9a1ad-4075-4348-a858-08584f156107",
+                  "uuid": "629eb8f7-10b5-487e-b2a4-1b938cb6e887",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1753,7 +1754,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "fdeeaa94-54ea-4184-92c2-1b5cc6ae0ebf",
+                  "uuid": "936a626a-be49-492b-95b4-12c8ee8e45bd",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1771,7 +1772,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "178e4d12-5110-45c1-989b-f55504c09372",
+                  "uuid": "305cb5f7-9487-4b39-ab56-0932da8e2e42",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1789,7 +1790,7 @@
                   "context": null,
                   "code": "cy.get(`label[data-original-title=\"${periodo.nombre}\"]`).click({ force: true });\ncy.validarDashboardRendimiento(periodo.validaLinea);",
                   "err": {},
-                  "uuid": "34517e76-92c9-45f8-bbef-c1d904ac49e6",
+                  "uuid": "67fd3de0-a9f6-49bd-b42e-d517fbefa338",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1807,7 +1808,7 @@
                   "context": null,
                   "code": "cy.contains('label', 'Personalizado').click({ force: true });\nconst fechaInicio = '01/05/2026';\nconst fechaFin = '01/06/2026';\ncy.setPeriodoPersonalizado(fechaInicio, fechaFin);\ncy.validarDashboardRendimiento(true);",
                   "err": {},
-                  "uuid": "3852416c-e39e-4e22-b16e-431d75fad6a0",
+                  "uuid": "82e8765f-c650-4ee0-85f1-b095095465fc",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -1818,15 +1819,15 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "81080a4b-85e3-45d0-ae5e-5d728e702fbc",
-                "99ae6d95-25bd-47a8-8956-b89b206bdaa4",
-                "9252d43f-9c25-4161-b286-f34ac1e2e038",
-                "bcbc092a-978c-4f74-b71d-4a930daf4314",
-                "69b9a1ad-4075-4348-a858-08584f156107",
-                "fdeeaa94-54ea-4184-92c2-1b5cc6ae0ebf",
-                "178e4d12-5110-45c1-989b-f55504c09372",
-                "34517e76-92c9-45f8-bbef-c1d904ac49e6",
-                "3852416c-e39e-4e22-b16e-431d75fad6a0"
+                "6892c25d-b8ef-43fe-9b75-102132e5af9f",
+                "c1114e77-0f78-44ac-9644-4dcb1962cadf",
+                "d2690038-07bc-44fd-ae88-cdb81975012a",
+                "91ab1ee5-f3d3-43ae-98e2-7b5dbec9b32f",
+                "629eb8f7-10b5-487e-b2a4-1b938cb6e887",
+                "936a626a-be49-492b-95b4-12c8ee8e45bd",
+                "305cb5f7-9487-4b39-ab56-0932da8e2e42",
+                "67fd3de0-a9f6-49bd-b42e-d517fbefa338",
+                "82e8765f-c650-4ee0-85f1-b095095465fc"
               ],
               "duration": 0,
               "root": false,
@@ -1835,7 +1836,7 @@
             }
           ],
           "passes": [
-            "2e1044b4-b5bb-4c8b-8293-17501fc1da7c"
+            "7ec33c28-f742-41f2-9d55-924d2ec8a4ad"
           ],
           "failures": [],
           "pending": [],
@@ -1856,7 +1857,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "c95f9b4d-290a-4a6a-af28-0ce9c82a5e47",
+      "uuid": "0b023850-edb1-4f82-a6e5-4cd957576d7a",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/09_proyeccion.cy.js",
       "file": "build/testing/avalian/specs/smoke/09_proyeccion.cy.js",
@@ -1865,7 +1866,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "9d223a31-f316-4eb8-bd49-c50239aa1e1e",
+          "uuid": "54957793-3271-410d-b29e-085aa07a3f1b",
           "title": "Proyección",
           "fullFile": "",
           "file": "",
@@ -1885,15 +1886,15 @@
               "context": null,
               "code": "cy.ingresarProyeccionPortfolio('Portfolio CYPRESS');\n      // Validar operaciones existentes - ARS\n      // cy.expandirMonedaProyeccion('ARS');\n      // cy.expandirTipoInstrumentoProyeccion('ARS', 'Plazo fijo');\n      // cy.expandirTipoInstrumentoProyeccion('ARS', 'Caución');\n      // Validar operaciones existentes - USD\n      cy.expandirMonedaProyeccion('USD');\n      cy.expandirTipoInstrumentoProyeccion('USD', 'Título Público');\n      cy.validarColumnasMesesActivos();\n      // Parámetros: Monto en la tabla, Fecha, Instrumento, Monto Modal, Moneda\n      cy.validarModalDetalleProyeccion('40,00', /* '09/01/2026', */'AL30', '40,00', 'USD');",
               "err": {},
-              "uuid": "743d945d-d220-46a2-a2e3-b6b001bacfbf",
-              "parentUUID": "9d223a31-f316-4eb8-bd49-c50239aa1e1e",
+              "uuid": "1c6ba538-c636-4707-bfc9-3981988197fa",
+              "parentUUID": "54957793-3271-410d-b29e-085aa07a3f1b",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "743d945d-d220-46a2-a2e3-b6b001bacfbf"
+            "1c6ba538-c636-4707-bfc9-3981988197fa"
           ],
           "failures": [],
           "pending": [],
@@ -1914,7 +1915,7 @@
       "_timeout": 2000
     },
     {
-      "uuid": "0b385486-c650-4dc9-9ba5-fe4b34e3086b",
+      "uuid": "32a4992a-751d-4ecf-8364-477f1af0fe70",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/11_eliminar_operaciones.cy.js",
       "file": "build/testing/avalian/specs/smoke/11_eliminar_operaciones.cy.js",
@@ -1923,7 +1924,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "c7f6cfda-0432-48d0-adc5-37dff19bd60b",
+          "uuid": "325c9539-34d0-4699-be99-153461d694a3",
           "title": "Eliminar operaciones",
           "fullFile": "",
           "file": "",
@@ -1932,7 +1933,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "2d497e09-7316-4930-a3d1-0ff2d7bc4d98",
+              "uuid": "6b94e4d7-ca9d-43a5-ac0e-3c95f5401ea0",
               "title": "Bonos",
               "fullFile": "",
               "file": "",
@@ -1950,17 +1951,17 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"02/01/2026\");\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, 'Compra');\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, 'Venta');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO).should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.bono.compra);\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, 'Compra');\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO, 'Venta');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].BONO).should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n        });",
                   "err": {},
-                  "uuid": "d06fa83e-aa50-4503-9add-e2f640953cf1",
-                  "parentUUID": "2d497e09-7316-4930-a3d1-0ff2d7bc4d98",
+                  "uuid": "27f545ab-27ae-4fae-aa81-81f33d0df485",
+                  "parentUUID": "6b94e4d7-ca9d-43a5-ac0e-3c95f5401ea0",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "d06fa83e-aa50-4503-9add-e2f640953cf1"
+                "27f545ab-27ae-4fae-aa81-81f33d0df485"
               ],
               "failures": [],
               "pending": [],
@@ -1971,7 +1972,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "4962d83a-37d4-4bc1-9e9c-e2a46ca31dc5",
+              "uuid": "ccb7eef9-0733-4d13-ba9e-845605243fac",
               "title": "Acciones",
               "fullFile": "",
               "file": "",
@@ -1989,9 +1990,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"01/02/2026\");\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, 'Compra');\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, 'Venta');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION).should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.accion.compra);\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, 'Compra');\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION, 'Venta');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].ACCION).should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n        });",
                   "err": {},
-                  "uuid": "edf83f73-1870-4120-bfe4-2d0288cfdea5",
+                  "uuid": "9a5ea30b-3fae-47b4-82ba-0699100ce97a",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -2002,7 +2003,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "edf83f73-1870-4120-bfe4-2d0288cfdea5"
+                "9a5ea30b-3fae-47b4-82ba-0699100ce97a"
               ],
               "duration": 0,
               "root": false,
@@ -2010,7 +2011,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "a072e3e8-a46d-43bd-a0df-f8d296b3d61e",
+              "uuid": "94a7e623-b8fa-4a1e-b289-20958f5d2dd3",
               "title": "Fondos",
               "fullFile": "",
               "file": "",
@@ -2028,9 +2029,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"01/02/2026\");\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, 'Suscripción');\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, 'Rescate');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO).should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.fondo.fin);\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.fondo.suscripcion);\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, 'Suscripción');\n          cy.borrarOperacion(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO, 'Rescate');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains(_support_constants__WEBPACK_IMPORTED_MODULE_0__[\"default\"].FONDO).should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.fondo.fin);\n          cy.abrirMonedas();\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'cambio');\n        });",
                   "err": {},
-                  "uuid": "315773c8-4145-449a-9ce1-29768f552114",
+                  "uuid": "9ea746f0-5e53-4c68-90c3-26c29f1d21e2",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -2041,7 +2042,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "315773c8-4145-449a-9ce1-29768f552114"
+                "9ea746f0-5e53-4c68-90c3-26c29f1d21e2"
               ],
               "duration": 0,
               "root": false,
@@ -2049,7 +2050,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "7ce8e119-89f6-4cbd-a66a-6ed153d0e966",
+              "uuid": "ec75d8d1-4ad4-424f-b44f-3fae991c86dc",
               "title": "Depósitos a plazo",
               "fullFile": "",
               "file": "",
@@ -2067,9 +2068,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"01/02/2026\");\n          cy.borrarOperacion('Plazo fijo - Plazo fijo aut N° 1', 'Concertación');\n          cy.borrarOperacion('Caución - Caución aut N° 1', 'Concertación');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains('Plazo fijo - Plazo fijo aut N° 1').should('not.exist');\n          cy.contains('Caución - Caución aut N° 1').should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n          cy.abrirMonedas();\n          // Se libera el capital inmovilizado de plazo fijo Y caución (dos operaciones que\n          // restan saldo al crearse) -- el saldo disponible aumenta.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.plazoFijo.concertacion);\n          cy.borrarOperacion('Plazo fijo - Plazo fijo aut N° 1', 'Concertación');\n          cy.borrarOperacion('Caución - Caución aut N° 1', 'Concertación');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains('Plazo fijo - Plazo fijo aut N° 1').should('not.exist');\n          cy.contains('Caución - Caución aut N° 1').should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n          cy.abrirMonedas();\n          // Se libera el capital inmovilizado de plazo fijo Y caución (dos operaciones que\n          // restan saldo al crearse) -- el saldo disponible aumenta.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n        });",
                   "err": {},
-                  "uuid": "e7748a12-8664-4854-a3ae-d71bca80975a",
+                  "uuid": "659c3c91-3f3c-45ad-b076-d0fefd1ecfe7",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -2080,7 +2081,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "e7748a12-8664-4854-a3ae-d71bca80975a"
+                "659c3c91-3f3c-45ad-b076-d0fefd1ecfe7"
               ],
               "duration": 0,
               "root": false,
@@ -2088,7 +2089,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "433feaeb-226b-4d6f-9c43-c48ddfedcd22",
+              "uuid": "66a1f999-006c-452a-9eae-a251898d9066",
               "title": "Operaciones a descuento",
               "fullFile": "",
               "file": "",
@@ -2106,9 +2107,9 @@
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(\"06/02/2026\");\n          cy.borrarOperacion('Cheque - Cheque aut N° 1', 'Compra');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains('Cheque - Cheque aut N° 1').should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(\"24/04/2026\");\n          cy.abrirMonedas();\n          // Se revierte el costo del cheque (una compra que resta saldo al crearse) -- el saldo\n          // disponible aumenta.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n        });",
+                  "code": "cy.irAMisPortfolios();\n        cy.abrirPortfolio('Portfolio CYPRESS');\n        cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n        cy.abrirMonedas();\n        cy.obtenerSaldoMoneda('ARS').then((saldoAntes) => {\n          cy.irAMisOperaciones();\n          cy.filtrarFecha(fechas.cheque.concertacion);\n          cy.borrarOperacion('Cheque - Cheque aut N° 1', 'Compra');\n          cy.validacionGrillaOperaciones();\n          //validar que no existan las operaciones de bono en la grilla\n          cy.contains('Cheque - Cheque aut N° 1').should('not.exist');\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.validarTablaPortfolios();\n          cy.irAMisPortfolios();\n          cy.abrirPortfolio('Portfolio CYPRESS');\n          cy.filtrarFechaPosicionValuada(fechas.posicionFinal);\n          cy.abrirMonedas();\n          // Se revierte el costo del cheque (una compra que resta saldo al crearse) -- el saldo\n          // disponible aumenta.\n          cy.validarImpactoSaldoMoneda('ARS', saldoAntes, 'aumento');\n        });",
                   "err": {},
-                  "uuid": "4712568d-96d5-4e16-b7ac-dae71a47a0fc",
+                  "uuid": "f9096b13-46f7-4e2b-b6f3-62cf4ed042f2",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -2119,7 +2120,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "4712568d-96d5-4e16-b7ac-dae71a47a0fc"
+                "f9096b13-46f7-4e2b-b6f3-62cf4ed042f2"
               ],
               "duration": 0,
               "root": false,
@@ -2127,7 +2128,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "a9b6d777-00a3-4735-9957-56e3361a82e2",
+              "uuid": "3342c114-341a-43c8-b5ae-5da2baa18957",
               "title": "Eliminar los depósitos Monetarios",
               "fullFile": "",
               "file": "",
@@ -2147,7 +2148,7 @@
                   "context": null,
                   "code": "cy.irAMisOperaciones();\ncy.filtrarFecha(\"02/01/2026\");\ncy.borrarOperacion('ARS', '10.000.000,00');\ncy.borrarOperacion('USD', '1.000.000,00');\ncy.validacionGrillaOperaciones();\n//validar que no existan las operaciones de bono en la grilla\ncy.contains('No hay información para mostrar').should('be.visible');",
                   "err": {},
-                  "uuid": "b30b5d3a-3c85-455e-97af-37c44b52fe04",
+                  "uuid": "9208853f-b8ca-4dd3-8911-919496f671cc",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -2158,7 +2159,7 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "b30b5d3a-3c85-455e-97af-37c44b52fe04"
+                "9208853f-b8ca-4dd3-8911-919496f671cc"
               ],
               "duration": 0,
               "root": false,
