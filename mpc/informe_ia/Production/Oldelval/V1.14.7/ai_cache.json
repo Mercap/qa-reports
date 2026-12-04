@@ -1,82 +1,69 @@
 {
-  "hash": "ce2028bc6a86f392cee3afe65032d8625f4af5063037603a6323ee849a4ab1f8",
+  "hash": "d15fede80a5d22caf19aa78c9151194c317df4e0fb5990d80465ed0af78112b5",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 presenta un estado de atención debido a saltos abruptos de rendimiento en acciones puntuales, destacándose una degradación severa en 'Mis depositarios'. A pesar de mejoras notables en 'Mis portfolios' (-14.1% en P95), existen acciones específicas que superan los umbrales de alerta con incrementos superiores al 100%.",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra un rendimiento general estable con un health score de 92, destacando mejoras significativas en 'Mis portfolios' (-14.3% en P95). Sin embargo, requiere atención por la degradación en 'Mis depositarios' (+9.4% en P95), impulsada por saltos abruptos en acciones específicas como la deselección de cuentas.",
     "escalar": {
-      "titulo": "Atender saltos abruptos críticos en Mis depositarios y Agenda",
-      "detalle": "La acción 'Deseleccionar la cuenta Banco Macro' aumentó su P95 de 5.93s a 13.77s (+132.2%) y 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' pasó de 1.17s a 2.49s (+112.8%)."
+      "titulo": "Salto abrupto de latencia en la sección Mis depositarios",
+      "detalle": "La acción 'Deseleccionar la cuenta Banco Macro' aumentó su P95 de 5.93s a 13.7s (+131.0%) en la versión V1.14.7, requiriendo revisión técnica urgente."
     },
     "investigar": {
-      "titulo": "Investigar degradación en acciones de filtrado y selección",
-      "detalle": "Acciones como el filtro de 1 mes de operaciones en Adcap (Mis operaciones) sufrieron un incremento del 101.0%, pasando de 0.98s a 1.97s en la versión V1.14.7."
+      "titulo": "Degradación puntual en filtros de Mis operaciones y Agenda",
+      "detalle": "Acciones como 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' sufrieron un incremento del 87.89% (de 1.17s a 2.19s) entre V1.14.0 y V1.14.7."
     },
     "optimizar": {
-      "titulo": "Ampliar mejoras de renderizado vistas en Mis portfolios",
-      "detalle": "La sección 'Mis portfolios' redujo su P95 global un 14.1% (de 8.89s a 7.64s), impulsada por una mejora del 31.6% en el primer ingreso al menú, sirviendo de modelo para optimizar otras vistas."
+      "titulo": "Consolidar la mejora de rendimiento en Mis portfolios",
+      "detalle": "La sección 'Mis portfolios' redujo su P95 de 8.89s a 7.62s (-14.3%), impulsada por el 'Primer ingreso al menú Mis portfolios' que mejoró un 32.18%."
     },
     "hallazgos": [
       {
-        "tipo": "degradacion",
+        "tipo": "alerta",
         "seccion": "Mis depositarios",
-        "descripcion": "Incremento severo en tiempos de deselección de cuentas de depositarios",
-        "evidencia": "P95 de la acción 'Deseleccionar la cuenta Banco Macro' empeoró de 5.93s a 13.77s (+132.2%)"
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Agenda",
-        "descripcion": "Salto abrupto en el primer ingreso con filtro de tipo de instrumento y estado",
-        "evidencia": "P95 de 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' empeoró de 1.17s a 2.49s (+112.8%)"
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Mis operaciones",
-        "descripcion": "Aumento significativo en tiempos al aplicar filtros de operaciones",
-        "evidencia": "P95 de 'Primer ingreso: Depositario Adcap filtro de 1 mes de operaciones' empeoró de 0.98s a 1.97s (+101.0%)"
+        "descripcion": "Salto abrupto crítico en la acción de deselección de cuenta.",
+        "evidencia": "P95 empeoró de 5.93s a 13.7s (+131.0%) en V1.14.7"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Optimización exitosa en el tiempo de carga inicial de la sección",
-        "evidencia": "P95 mejoró de 8.89s a 7.64s (-14.1%) y el primer ingreso al menú mejoró un 31.6%"
+        "descripcion": "Mejora general en la sección y tiempos de acceso inicial.",
+        "evidencia": "P95 general mejoró de 8.89s a 7.62s (-14.3%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Agenda",
+        "descripcion": "Incremento de latencia en filtrado de instrumentos pendientes.",
+        "evidencia": "P95 empeoró de 1.17s a 2.19s (+87.9%) en V1.14.7"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de las consultas al actualizar el estado de selección de cuentas bancarias.",
-          "Revisar si los eventos de cambio de estado en el componente de selección de depositarios están disparando peticiones redundantes al backend.",
-          "Podría existir un cuello de botella en el renderizado del listado de cuentas al interactuar con Banco Macro."
-        ]
-      },
-      {
-        "seccion": "Mis operaciones",
-        "hipotesis": [
-          "Podría estar relacionado con la indexación o filtrado de grandes volúmenes de datos transaccionales para el depositario Adcap.",
-          "Revisar la eficiencia de las consultas de filtrado temporal aplicadas en las últimas modificaciones de código."
+          "Podría deberse a un cambio en la lógica de actualización de estado al deseleccionar cuentas con múltiples dependencias.",
+          "Revisar si las consultas al backend al filtrar depositarios sufren de falta de indexación o sobrecarga en la red.",
+          "Podría existir un cuello de botella en el renderizado del DOM al actualizar la UI con el listado completo de cuentas."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar el manejo de estado y llamadas API en la acción de deselección de cuentas en Mis depositarios",
+        "accion": "Auditar y optimizar el rendimiento de la acción 'Deseleccionar la cuenta Banco Macro' en Mis depositarios",
         "seccion": "Mis depositarios",
-        "evidencia": "Salto abrupto de 132.2% en el P95 (de 5.93s a 13.77s) en la versión V1.14.7"
+        "evidencia": "El P95 saltó de 5.93s a 13.7s (+131.0%) en V1.14.7"
       },
       {
         "prioridad": "P2",
-        "accion": "Revisar la latencia en los filtros de tiempo y depositarios en Mis operaciones",
-        "seccion": "Mis operaciones",
-        "evidencia": "Incremento del 101.0% en el P95 para el filtro de 1 mes de operaciones de Adcap"
+        "accion": "Investigar el incremento de tiempos en el filtrado de instrumentos pendientes",
+        "seccion": "Agenda",
+        "evidencia": "La acción aumentó su P95 de 1.17s a 2.19s (+87.9%)"
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar las prácticas de renderizado aplicadas en Mis portfolios para replicarlas en secciones con tendencia de tiempo elevada como Home",
-        "seccion": "Mis portfolios",
-        "evidencia": "Mejora consolidada del 14.1% en la sección y de 31.6% en su primer ingreso"
+        "accion": "Analizar las nuevas acciones incorporadas en 'Mi dinero' y 'Resultado' para establecer líneas base estables",
+        "seccion": "Mi dinero",
+        "evidencia": "Nuevas acciones registradas con P95 superiores a 10s (ej. Mi dinero con 10.49s)"
       }
     ]
   }
