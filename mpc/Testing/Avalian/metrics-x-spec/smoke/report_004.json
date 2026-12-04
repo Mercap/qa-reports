@@ -5,9 +5,9 @@
     "passes": 1,
     "pending": 0,
     "failures": 0,
-    "start": "2026-12-04T18:23:08.286Z",
-    "end": "2026-12-04T18:23:08.352Z",
-    "duration": 66,
+    "start": "2026-12-04T19:22:11.651Z",
+    "end": "2026-12-04T19:22:11.774Z",
+    "duration": 123,
     "testsRegistered": 12,
     "passPercent": 8.333333333333332,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "b176bea9-4ea9-459e-8475-c1465ecd9c59",
+      "uuid": "e3745616-cbba-4f97-be7a-ebbb52927874",
       "title": "",
       "fullFile": "build/testing/avalian/specs/smoke/04_agenda.cy.js",
       "file": "build/testing/avalian/specs/smoke/04_agenda.cy.js",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "c6d2b68e-8046-4208-ad2c-92dda6f68652",
+          "uuid": "fb26f81d-78ff-4459-a3c0-ecba55c2fa2b",
           "title": "Agenda",
           "fullFile": "",
           "file": "",
@@ -36,7 +36,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "fa10174e-9523-43fd-94f8-7f3ceb14b1ea",
+              "uuid": "46190572-3154-403e-98be-c2e2985ff700",
               "title": "Corte de cupón",
               "fullFile": "",
               "file": "",
@@ -56,8 +56,8 @@
                   "context": null,
                   "code": "// El último cupón pagado a la fecha de referencia, no uno hardcodeado: un cupón fijo se aleja\n// del \"Fecha desde\" con el correr de los meses hasta superar el límite de 6 meses del backend.\nconst { label, fechaDesde } = fechas.cupon;\ncy.irAAgenda();\ncy.seleccionarTab('Bonos');\ncy.filtrarPendientesPorFecha('Pendiente', fechaDesde, 'Fecha desde');\ncy.buscarDepositario('depositario CYPRESS');\ncy.cobrarInstrumento(label);\ncy.cobrarCupon();\ncy.validarInstrumentoCobrado('depositario CYPRESS', label, fechaDesde);",
                   "err": {},
-                  "uuid": "38c2e818-6214-4e87-a74b-5715b1f46061",
-                  "parentUUID": "fa10174e-9523-43fd-94f8-7f3ceb14b1ea",
+                  "uuid": "78290a0f-d1b4-4dae-8452-d2fde7c6e68e",
+                  "parentUUID": "46190572-3154-403e-98be-c2e2985ff700",
                   "isHook": false,
                   "skipped": false
                 },
@@ -74,20 +74,20 @@
                   "context": null,
                   "code": "const { label, fechaDesde } = fechas.cupon;\ncy.irAAgenda();\ncy.seleccionarTab('Bonos');\ncy.filtrarCobradosConceptoPorFecha('Pendiente', fechaDesde);\ncy.buscarDepositario('depositario CYPRESS');\ncy.eliminarCobro(label);\n// Verificar que se muestre el cupón en pendiente.\ncy.seleccionarTab('Bonos');\ncy.filtrarPendientesPorFecha('Cobrado', fechaDesde, 'Fecha desde');\ncy.buscarDepositario('depositario CYPRESS');\ncy.validarInstrumentoPendiente(label);",
                   "err": {},
-                  "uuid": "44ab5ba3-94ef-451e-9437-9e5effd8c3b5",
-                  "parentUUID": "fa10174e-9523-43fd-94f8-7f3ceb14b1ea",
+                  "uuid": "d709cefe-9e47-490d-8775-0240ae499e73",
+                  "parentUUID": "46190572-3154-403e-98be-c2e2985ff700",
                   "isHook": false,
                   "skipped": true
                 }
               ],
               "suites": [],
               "passes": [
-                "38c2e818-6214-4e87-a74b-5715b1f46061"
+                "78290a0f-d1b4-4dae-8452-d2fde7c6e68e"
               ],
               "failures": [],
               "pending": [],
               "skipped": [
-                "44ab5ba3-94ef-451e-9437-9e5effd8c3b5"
+                "d709cefe-9e47-490d-8775-0240ae499e73"
               ],
               "duration": 0,
               "root": false,
@@ -95,7 +95,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "c857e54b-d86b-40fd-9230-6f0b6356f78f",
+              "uuid": "37db856a-6fa1-4534-8686-1f65b059ce61",
               "title": "Operaciones a Plazo",
               "fullFile": "",
               "file": "",
@@ -115,7 +115,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.cobrarInstrumento('Plazo fijo - Plazo fijo aut N° 1');\n        cy.cargarVencimiento('Plazo fijo - Plazo fijo aut N° 1', 'PF-C-0001');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento, 'Vencimiento');",
                   "err": {},
-                  "uuid": "940745aa-bf1c-448b-91a2-e3dcd7e6fa86",
+                  "uuid": "1d8697f1-7cf8-4d21-9e5d-5044e4eb117e",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -133,7 +133,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Vencimiento');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
                   "err": {},
-                  "uuid": "3b4f0b3f-ac1c-42d5-ac54-87a414b0e5f5",
+                  "uuid": "6fd03577-78b8-4f85-b854-27f07b574509",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -151,7 +151,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.venderInstrumento('Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento);\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento, 'Venta');",
                   "err": {},
-                  "uuid": "c213bf07-e5ad-4a9f-8297-4b737c3a40f8",
+                  "uuid": "88f3741c-7f7a-4aa6-8bd4-d799d362051d",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -169,7 +169,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Venta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
                   "err": {},
-                  "uuid": "e7172d8d-177d-4c03-8952-a24b34a26518",
+                  "uuid": "207aeedc-7e5a-430f-8638-25e87032dcc6",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -187,7 +187,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.precancelarInstrumento('Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento);\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Plazo fijo - Plazo fijo aut N° 1', fechas.plazoFijo.vencimiento, 'Cancelación anticipada');",
                   "err": {},
-                  "uuid": "febf6aa4-a8f3-4695-bd5b-cc495e9ecf88",
+                  "uuid": "62cb8316-b103-4dda-8102-ad05d8c48fc6",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -205,7 +205,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Cancelación anticipada');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Plazo fijo - Plazo fijo aut N° 1');\n        // Verificar que se muestre el Plazo fijo en pendiente.\n        cy.seleccionarTab('Operaciones a plazo');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.plazoFijo.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Plazo fijo - Plazo fijo aut N° 1');",
                   "err": {},
-                  "uuid": "17d6a01c-a77a-4f5b-a89c-252f8bcbafb0",
+                  "uuid": "ba0d4da0-a880-46e7-9702-dcc6164f2977",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -216,12 +216,12 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "940745aa-bf1c-448b-91a2-e3dcd7e6fa86",
-                "3b4f0b3f-ac1c-42d5-ac54-87a414b0e5f5",
-                "c213bf07-e5ad-4a9f-8297-4b737c3a40f8",
-                "e7172d8d-177d-4c03-8952-a24b34a26518",
-                "febf6aa4-a8f3-4695-bd5b-cc495e9ecf88",
-                "17d6a01c-a77a-4f5b-a89c-252f8bcbafb0"
+                "1d8697f1-7cf8-4d21-9e5d-5044e4eb117e",
+                "6fd03577-78b8-4f85-b854-27f07b574509",
+                "88f3741c-7f7a-4aa6-8bd4-d799d362051d",
+                "207aeedc-7e5a-430f-8638-25e87032dcc6",
+                "62cb8316-b103-4dda-8102-ad05d8c48fc6",
+                "ba0d4da0-a880-46e7-9702-dcc6164f2977"
               ],
               "duration": 0,
               "root": false,
@@ -229,7 +229,7 @@
               "_timeout": 2000
             },
             {
-              "uuid": "0282368c-cd7d-40da-a84e-c1ca3ddbe0d4",
+              "uuid": "debc7077-0d9e-4268-bbe4-3959464be7ad",
               "title": "Operaciones a descuento",
               "fullFile": "",
               "file": "",
@@ -249,7 +249,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Pendiente', fechas.cheque.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.cobrarInstrumento('Cheque - Cheque aut N° 1');\n        cy.cargarVencimiento('Cheque - Cheque aut N° 1', 'PF-C-0001');\n        cy.validarInstrumentoCobrado('depositario CYPRESS', 'Cheque - Cheque aut N° 1', fechas.cheque.vencimiento, 'Vencimiento');",
                   "err": {},
-                  "uuid": "6eb39a98-201e-44a6-a8b1-73e367ca605f",
+                  "uuid": "daadeb38-7538-49f8-a867-9054b3b98c4f",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -267,7 +267,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.cheque.vencimiento, 'Vencimiento');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Cheque - Cheque aut N° 1');\n        // Verificar que se muestre el Cheque en pendiente.\n        cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.cheque.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Cheque - Cheque aut N° 1');",
                   "err": {},
-                  "uuid": "3f7a3a21-dc4a-457d-a200-0eb25d8e1799",
+                  "uuid": "6fff04ef-07ea-41ef-8e55-0b71a681c372",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -285,7 +285,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a descuento');\ncy.filtrarPendientesPorFecha('Pendiente', fechas.cheque.vencimiento, 'Fecha hasta');\ncy.buscarDepositario('depositario CYPRESS');\ncy.venderInstrumento('Cheque - Cheque aut N° 1', fechas.cheque.venta);\ncy.validarInstrumentoCobrado('depositario CYPRESS', 'Cheque - Cheque aut N° 1', fechas.cheque.venta, 'Venta');",
                   "err": {},
-                  "uuid": "58c84e26-870e-459d-a4f0-bfadc25baf18",
+                  "uuid": "b1dce322-0efe-4474-84af-e0ae7189d4bb",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -303,7 +303,7 @@
                   "context": null,
                   "code": "cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarCobradosConceptoPorFecha('Cobrado', fechas.cheque.venta, 'Venta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.eliminarCobro('Cheque - Cheque aut N° 1');\n        // Verificar que se muestre el Cheque en pendiente.\n        cy.seleccionarTab('Operaciones a descuento');\n        cy.filtrarPendientesPorFecha('Cobrado', fechas.cheque.vencimiento, 'Fecha hasta');\n        cy.buscarDepositario('depositario CYPRESS');\n        cy.validarInstrumentoPendiente('Cheque - Cheque aut N° 1');",
                   "err": {},
-                  "uuid": "29a96d05-05a4-4bd3-892d-b0ab20e8f851",
+                  "uuid": "6cfd4966-9b6f-4eb1-b6cb-53cd71df29d7",
                   "parentUUID": null,
                   "isHook": false,
                   "skipped": true
@@ -314,10 +314,10 @@
               "failures": [],
               "pending": [],
               "skipped": [
-                "6eb39a98-201e-44a6-a8b1-73e367ca605f",
-                "3f7a3a21-dc4a-457d-a200-0eb25d8e1799",
-                "58c84e26-870e-459d-a4f0-bfadc25baf18",
-                "29a96d05-05a4-4bd3-892d-b0ab20e8f851"
+                "daadeb38-7538-49f8-a867-9054b3b98c4f",
+                "6fff04ef-07ea-41ef-8e55-0b71a681c372",
+                "b1dce322-0efe-4474-84af-e0ae7189d4bb",
+                "6cfd4966-9b6f-4eb1-b6cb-53cd71df29d7"
               ],
               "duration": 0,
               "root": false,
