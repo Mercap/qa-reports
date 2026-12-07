@@ -1,115 +1,113 @@
 {
-  "hash": "5a21ad5125639e9a3f8fc90a1ef9361f92719932ec68cce9a05a79c656e537a2",
+  "hash": "3935982e067c1b581ba4170b2803df0dc044edba210b27b29bdc45bf497303ff",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión v1.46.8 muestra un rendimiento general mixto con un UX health score de 66 y 1 sección sobre el umbral (Calculadora con un P95 de 82.12s). Se detectan alertas críticas en el acceso a menús principales y tendencias sostenidas de degradación en 3 secciones.",
+    "resumen_ejecutivo": "La versión v1.46.8 presenta un estado de atención con un UX Health Score de 66 y 1 sección sobre el umbral de rendimiento. Se destaca una degradación generalizada en los tiempos de acceso a los menús principales y un rendimiento crítico sostenido en la Calculadora con un P95 de 82.32s.",
     "escalar": {
-      "titulo": "Atención urgente por acción persistentemente lenta en Calculadora",
-      "detalle": "La acción Simular inversiones de la especie AL30 supera el umbral en 5 de 5 versiones medidas, alcanzando un P95 de 89.25s en la versión actual."
+      "titulo": "Rendimiento crítico persistente en la simulación de inversiones",
+      "detalle": "La acción Simular inversiones de la especie AL30 en Calculadora superó el umbral en 5 de 5 versiones medidas, alcanzando un P95 actual de 90.06s."
     },
     "investigar": {
-      "titulo": "Investigar saltos abruptos de latencia en ingresos a menús principales",
-      "detalle": "Las acciones de ingreso a los menús Comparar, Mis portafolios, Sensibilidad, Arbitraje y Graficador sufrieron degradaciones mayores al 500% respecto a la versión anterior."
+      "titulo": "Degradación abrupta en los tiempos de ingreso a los menús principales",
+      "detalle": "Se registraron saltos severos en las transiciones de menú entre v1.46.7 y v1.46.8, destacando Arbitraje (+716.53%), Comparar (+623.92%) y Mis portafolios (+616.17%)."
     },
     "optimizar": {
-      "titulo": "Optimizar el módulo de Calculadora de inversiones en bonos",
-      "detalle": "La sección Calculadora concentra el mayor impacto en el sistema con un impact score de 410.6 y un P95 actual de 82.12s que afecta la experiencia de simulación."
+      "titulo": "Optimización prioritaria en el flujo de cálculo y simulación",
+      "detalle": "La sección Calculadora concentra el mayor impacto negativo con un impact score de 411.6 y un P95 de 82.32s que afecta la experiencia de inversión."
     },
     "hallazgos": [
       {
         "tipo": "alerta",
         "seccion": "Calculadora",
-        "descripcion": "Acción persistentemente lenta detectada en la simulación de inversiones para la especie AL30.",
-        "evidencia": "Simurar inversiones de la especie AL30 registró un P95 de 89.25s y estuvo 5 de 5 versiones sobre el umbral."
+        "descripcion": "Simular inversiones de la especie AL30 se mantiene persistentemente lenta superando el umbral en todas las mediciones.",
+        "evidencia": "5 de 5 versiones sobre el umbral, P95 actual de 90.06s"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Graficador",
+        "descripcion": "Tendencia sostenida de degradación durante 3 versiones consecutivas.",
+        "evidencia": "P95 aumentó de 3.71s en v1.46.6 a 9.81s en v1.46.8"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Mis portafolios",
+        "descripcion": "Tendencia sostenida de degradación durante 3 versiones consecutivas y fuerte salto en el ingreso al menú.",
+        "evidencia": "P95 aumentó de 7.90s en v1.46.6 a 9.79s en v1.46.8; ingreso al menú empeoró +616.17%"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Screener",
+        "descripcion": "Tendencia sostenida de degradación durante 3 versiones consecutivas y salto abrupto reciente.",
+        "evidencia": "P95 subió de 3.92s en v1.46.6 a 12.75s en v1.46.8 (+171.3% vs versión anterior)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Arbitraje",
+        "descripcion": "Degradación severa en el acceso inicial al menú.",
+        "evidencia": "P95 de ingreso al menú Arbitraje empeoró de 1.34s a 10.91s (+716.53%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Comparar",
-        "descripcion": "Degradación crítica en el ingreso al menú Comparar en la transición a v1.46.8.",
-        "evidencia": "Ingresar al menú Comparar empeoró de 1.15s a 7.88s (+583.31%)."
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Mis portafolios",
-        "descripcion": "Tendencia sostenida de degradación durante 3 versiones consecutivas.",
-        "evidencia": "El P95 de la sección aumentó de 7.9s en v1.46.6 a 9.4s en v1.46.8, con un ingreso al menú que saltó un 588.74%."
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Screener",
-        "descripcion": "Tendencia sostenida y salto abrupto en el P95 de la sección.",
-        "evidencia": "El P95 subió de 3.92s en v1.46.6 a 10.84s en v1.46.8 (+130.81% vs versión anterior)."
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Graficador",
-        "descripcion": "Tendencia sostenida de degradación en 3 versiones consecutivas.",
-        "evidencia": "El P95 aumentó de 3.71s en v1.46.6 a 9.76s en v1.46.8, impulsado por el ingreso al menú Graficador (+130.2%)."
+        "descripcion": "Aumento crítico en el tiempo de carga del menú Comparar.",
+        "evidencia": "P95 de ingreso al menú Comparar empeoró de 1.15s a 8.35s (+623.92%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Curvas",
-        "descripcion": "Mejora significativa en el P95 general de la sección y en curvas internacionales.",
-        "evidencia": "El P95 mejoró de 22.35s a 17.63s (+21.1% vs anterior y 16.2% vs histórico)."
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Sensibilidad",
-        "descripcion": "Recuperación en el P95 general de la sección respecto a la versión anterior.",
-        "evidencia": "El P95 mejoró un 15.4%, pasando de 9.22s a 7.8s."
+        "descripcion": "Mejora significativa en el P95 general de la sección respecto a la versión anterior.",
+        "evidencia": "P95 mejoró de 22.35s a 17.92s (+19.9%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Calculadora",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad del motor de cálculo financiero al procesar los flujos de fondos de la especie AL30.",
-          "Revisar si existen cuellos de botella en las consultas al backend al inicializar los parámetros de simulación.",
-          "Verificar si la renderización de tablas de amortización pesadas bloquea el hilo principal del navegador."
+          "Podría deberse a un incremento en la complejidad de los modelos financieros ejecutados al simular la especie AL30.",
+          "Revisar si existen cuellos de botella en la serialización y procesamiento de respuestas pesadas del backend de valuación de bonos.",
+          "Evaluar la optimización de los estados locales de React durante la renderización de la simulación."
         ]
       },
       {
-        "seccion": "Comparar",
+        "seccion": "Graficador",
         "hipotesis": [
-          "Podría deberse a cambios en el enrutamiento o la carga inicial de componentes al ingresar por primera vez al menú.",
-          "Revisar si se introdujeron llamadas síncronas innecesarias al API al montar la vista de comparación.",
-          "Verificar si hay un incremento en el peso de los bundles de JavaScript para este módulo."
+          "Podría deberse a un aumento en la cantidad de puntos de datos renderizados por las librerías de gráficos en la UI.",
+          "Revisar si la carga asíncrona de series temporales históricas está generando bloqueos en el hilo principal del navegador."
         ]
       },
       {
-        "seccion": "Mis portafolios",
+        "seccion": "Screener",
         "hipotesis": [
-          "Podría deberse a una degradación en la consulta de listados de portafolios del usuario en la capa de datos.",
-          "Revisar si la serialización de datos de múltiples posiciones financieras afecta el tiempo de respuesta inicial.",
-          "Verificar si se agregaron validaciones o efectos secundarios en el ciclo de vida del componente de navegación."
+          "Podría deberse a cambios en las consultas de filtrado de activos financieros ejecutadas en el cliente o servidor.",
+          "Revisar si se agregaron nuevas columnas o validaciones pesadas en el renderizado inicial de la tabla de screener."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar la acción de simulación de inversiones para la especie AL30 en el módulo de Calculadora.",
+        "accion": "Optimizar el flujo de simulación de inversiones para la especie AL30 y revisar el rendimiento general de la Calculadora.",
         "seccion": "Calculadora",
-        "evidencia": "Supera el umbral en 5 de 5 versiones medidas y registra un P95 crítico de 89.25s."
+        "evidencia": "Acción persistentemente lenta en 5 de 5 versiones con P95 actual de 90.06s y P95 de sección en 82.32s."
       },
       {
         "prioridad": "P1",
-        "accion": "Investigar y corregir la regresión de rendimiento en los tiempos de carga inicial de los menús principales (Comparar, Mis portafolios, Sensibilidad, Arbitraje).",
+        "accion": "Investigar y corregir la regresión en los tiempos de carga inicial y enrutamiento de los menús principales (Arbitraje, Comparar, Mis portafolios y Sensibilidad).",
         "seccion": "General",
-        "evidencia": "Presentan saltos abruptos de degradación superiores al 500% en la versión actual."
+        "evidencia": "Saltos abruptos de degradación superiores al 500% en las acciones de ingreso a dichos menús entre v1.46.7 y v1.46.8."
       },
       {
         "prioridad": "P2",
-        "accion": "Auditar los componentes de las secciones Screener y Graficador para mitigar la tendencia sostenida de degradación durante las últimas 3 versiones.",
-        "seccion": "Screener",
-        "evidencia": "Ambas secciones acumulan 3 versiones consecutivas de incremento en su P95 (Screener con 10.84s y Graficador con 9.76s)."
+        "accion": "Auditar el rendimiento del renderizado y las consultas de datos en las secciones Graficador y Screener.",
+        "seccion": "Graficador",
+        "evidencia": "Tendencias sostenidas de degradación durante las últimas 3 versiones consecutivas."
       },
       {
         "prioridad": "P3",
-        "accion": "Documentar las optimizaciones aplicadas en el módulo de Curvas para replicar buenas prácticas en otras secciones.",
+        "accion": "Monitorear la estabilidad de los tiempos en la sección Curvas para asegurar que la mejora del 19.9% vs la versión anterior se mantenga.",
         "seccion": "Curvas",
-        "evidencia": "Demuestra una mejora sostenida del 21.1% respecto a la versión anterior y 16.2% vs histórico."
+        "evidencia": "P95 actual disminuyó a 17.92s desde los 22.35s de la versión anterior."
       }
     ]
   }
