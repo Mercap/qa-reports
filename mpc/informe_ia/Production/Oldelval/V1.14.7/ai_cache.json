@@ -1,82 +1,69 @@
 {
-  "hash": "325dbb7712ef776816aa1940480ff6c826b64dd4c3a87ed67bb38e4641b1fb5c",
+  "hash": "e69391d84c9d6dcf7092fccd655d0ea967778a983bf528143e0f386ba03b510d",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 presenta un estado general de atención debido a la degradación detectada en la sección Mis depositarios, donde el P95 aumentó un 8.8% respecto al histórico (6.64s). A pesar de mejoras significativas en Mis portfolios (-14.8%) y rendimiento general estable con un UX health score de 92, persisten alertas puntuales en acciones críticas.",
+    "resumen_ejecutivo": "La versión V1.14.7 mantiene un UX health score sólido de 92 con mejoras destacadas en Mis portfolios (-14.8%), pero requiere atención por la degradación en Mis depositarios (+8.6%) y el salto abrupto en la acción de deseleccionar la cuenta Banco Macro que trepó a 12.8s (+115.9%).",
     "escalar": {
-      "titulo": "Degradación crítica en la acción de deselección de Banco Macro",
-      "detalle": "La acción de deseleccionar la cuenta Banco Macro en Mis depositarios duplicó su tiempo, pasando de un P95 histórico de 5.93s a 13.1s (+120.9%), requiriendo revisión técnica inmediata."
+      "titulo": "Degradación crítica en acción específica de Mis depositarios",
+      "detalle": "La acción 'Deseleccionar la cuenta Banco Macro' saltó a un P95 de 12.8s, representando una degradación del 115.9% respecto a la versión V1.14.0."
     },
     "investigar": {
-      "titulo": "Salto abrupto en la acción de deselección de cuentas",
-      "detalle": "Se registró un salto abrupto reciente (V1.14.7 vs V1.14.0) en 'Deseleccionar la cuenta Banco Macro (BANCO MACRO)' con un incremento de 120.9% en su P95."
+      "titulo": "Salto abrupto de latencia en la sección Mis depositarios",
+      "detalle": "La sección muestra una degradación general del P95 a 6.63s (+8.6%), impulsada por 10 acciones degradadas, destacando la selección masiva de cuentas en Macro Securities (9.63s)."
     },
     "optimizar": {
-      "titulo": "Oportunidad de mejora en el menú Home",
-      "detalle": "El segundo ingreso al menú Home y portfolios destacados registran P95 elevados cercanos a los 10s (9.95s global de sección), afectando la experiencia inicial del usuario."
+      "titulo": "Oportunidad de consolidar tiempos de carga en el Home y Mis portfolios",
+      "detalle": "Mientras Mis portfolios mejoró notablemente su P95 a 7.58s (-14.8%), el Home se mantiene elevado con un P95 de 9.91s, afectando la experiencia inicial de navegación."
     },
     "hallazgos": [
       {
-        "tipo": "degradacion",
+        "tipo": "alerta",
         "seccion": "Mis depositarios",
-        "descripcion": "Degradación general de la sección y salto abrupto en la acción de deselección de Banco Macro.",
-        "evidencia": "P95 actual de 6.64s (+8.8% vs histórico) y acción crítica de 13.1s (+120.9%)."
+        "descripcion": "Salto abrupto de P95 en la acción de deseleccionar cuenta Banco Macro de 5.93s a 12.8s (+115.9%) en V1.14.7.",
+        "evidencia": "ej: P95 empeoró de 5.93s a 12.8s (+115.9%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Mejora significativa en el P95 general de la sección y en el primer ingreso.",
-        "evidencia": "P95 mejoró de 8.89s a 7.58s (+14.8%), con el primer ingreso pasando de 8.93s a 6.03s (-32.5%)."
+        "descripcion": "Mejora general del P95 de la sección pasando de 8.89s a 7.58s (-14.8%).",
+        "evidencia": "ej: P95 mejoró de 8.89s a 7.58s (-14.8%)"
       },
       {
-        "tipo": "degradacion",
-        "seccion": "Agenda",
-        "descripcion": "Degradación en la acción de filtro por instrumento y estado.",
-        "evidencia": "Primer ingreso con tipo de instrumento Bonos, estado: Pendiente empeoró de 1.17s a 2.15s (+84.3%)."
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Rendimiento",
-        "descripcion": "Múltiples acciones con mejoras superiores al 20% en cartas de rendimiento.",
-        "evidencia": "20 acciones mejoraron; destacando el segundo ingreso a TWR última semana con mejora de -30.83% (0.84s a 0.58s)."
+        "tipo": "alerta",
+        "seccion": "Mis depositarios",
+        "descripcion": "Degradación general de la sección con un incremento del P95 a 6.63s (+8.6%) y 10 acciones con tendencias negativas.",
+        "evidencia": "ej: P95 empeoró de 6.1s a 6.63s (+8.6%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de las consultas al filtrar o deseleccionar cuentas con alto volumen de transacciones en la base de datos.",
-          "Revisar si se agregaron validaciones síncronas adicionales en el frontend al manipular el estado de las cuentas seleccionadas.",
-          "Podría estar relacionado con un aumento en la latencia de las llamadas API al interactuar con el depositario Macro."
-        ]
-      },
-      {
-        "seccion": "Agenda",
-        "hipotesis": [
-          "Revisar si la consulta para filtrar bonos en estado pendiente carece de índices adecuados en la versión actual.",
-          "Podría deberse a un cambio en la serialización de datos para los registros pendientes de cobro."
+          "Podría deberse a un incremento en la complejidad de las consultas SQL al filtrar o deseleccionar cuentas bancarias con alto volumen de transacciones.",
+          "Revisar si existen bloqueos de renderizado en el DOM al actualizar de forma masiva los estados de selección de cuentas en Macro Securities.",
+          "Podría estar relacionado con la serialización de payloads grandes al interactuar con servicios de backend para cuentas específicas."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar el rendimiento de la acción de deselección y selección de cuentas en Mis depositarios",
+        "accion": "Auditar y optimizar la consulta y el manejo de estado al deseleccionar cuentas en la sección Mis depositarios.",
         "seccion": "Mis depositarios",
-        "evidencia": "P95 de 'Deseleccionar la cuenta Banco Macro' alcanzó 13.1s (+120.9% vs V1.14.0)."
+        "evidencia": "La acción 'Deseleccionar la cuenta Banco Macro' alcanzó 12.8s de P95 (+115.9%)."
       },
       {
         "prioridad": "P2",
-        "accion": "Investigar el incremento de tiempo en el filtro de bonos pendientes en Agenda",
-        "seccion": "Agenda",
-        "evidencia": "La acción específica aumentó su P95 en un 84.3% (de 1.17s a 2.15s)."
+        "accion": "Investigar el cuello de botella en el tiempo de renderizado de las operaciones masivas de filtrado de depositarios.",
+        "seccion": "Mis depositarios",
+        "evidencia": "La acción de seleccionar todas las cuentas de Macro Securities llegó a 9.63s de P95."
       },
       {
         "prioridad": "P3",
-        "accion": "Monitorear los tiempos de carga en el Home para optimizar el acceso inicial a portfolios",
+        "accion": "Analizar la persistencia de tiempos elevados en el Home para optimizar el primer y segundo ingreso a portfolios principales.",
         "seccion": "Home",
-        "evidencia": "P95 actual de la sección se mantiene elevado en 9.95s."
+        "evidencia": "El P95 general del Home se mantiene alto en 9.91s."
       }
     ]
   }
