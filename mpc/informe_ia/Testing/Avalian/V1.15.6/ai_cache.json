@@ -1,83 +1,115 @@
 {
-  "hash": "e59c5ee8d7aead669c00bf40e517f5d5a723b5ad6a4e0dd5df2b475751f826b8",
+  "hash": "e1bd746e52685c688ad1bf3372a997f0ee88f9ee6b3779b619827dd13a433130",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.15.6 presenta un UX Health Score de 84 con 3 secciones mejorando y 2 degradando frente al histórico. Sin embargo, persisten problemas críticos de rendimiento absoluto en secciones clave como Resultado (P95 de 56.69s) y Agenda (P95 de 53.57s).",
+    "resumen_ejecutivo": "La versión V1.15.6 presenta un rendimiento mixto con un score de 76, destacando mejoras significativas en 'Mi dinero' (-54.7%) y 'Mis portfolios' (-30.1%). Sin embargo, persisten alertas críticas de rendimiento absoluto en 'Agenda' (P95 de 59.54s) y 'Resultado' (P95 de 52.49s), las cuales acumulan tendencias de degradación sostenidas.",
     "escalar": {
-      "titulo": "Degradación crítica y tiempos elevados en la sección Resultado y Agenda",
-      "detalle": "La sección Resultado muestra un P95 de 56.69s (degradación del 39.2% vs histórico) y Agenda alcanza 53.57s con acciones individuales superando los 72 segundos."
+      "titulo": "Tiempos críticos en secciones Agenda y Resultado",
+      "detalle": "La sección Agenda registra un P95 de 59.54s impulsado por acciones pendientes de bonos que superan los 90s, mientras que Resultado alcanza un P95 de 52.49s con degradaciones sostenidas durante 4 versiones."
     },
     "investigar": {
-      "titulo": "Tendencias sostenidas de degradación en Resultado y Rendimiento",
-      "detalle": "La sección Resultado acumula 4 versiones consecutivas de degradación (subiendo de 12.14s a 56.69s desde V1.12.1), y Rendimiento suma 3 versiones de empeoramiento continuo."
+      "titulo": "Salto abrupto de latencia en la sección Rendimiento",
+      "detalle": "La acción 'Cambio de método de rentabilidad a TWR' experimentó una degradación del 107.7% entre V1.14.4 y V1.15.6, elevando su P95 de 4.37s a 9.07s."
     },
     "optimizar": {
-      "titulo": "Alto potencial de mejora en consultas de Resultados y filtros de Agenda",
-      "detalle": "Optimizar el cálculo de base de costo y esquemas de valuación en Resultados, donde acciones específicas como el primer ingreso al portfolio Estrategia demandan 72.12s."
+      "titulo": "Optimización de consultas de portfolios y cálculo de P&L",
+      "detalle": "El nuevo esquema de valuación en Resultado ('Cambio de esquema de valuación del portfolio Estrategia a ARS-USD MEP') registra un P95 elevado de 52.0s, representando una oportunidad crítica de mejora."
     },
     "hallazgos": [
       {
-        "tipo": "degradacion",
-        "seccion": "Resultado",
-        "descripcion": "El P95 de la sección aumentó a 56.69s, reflejando una degradación del 39.2% frente al histórico.",
-        "evidencia": "P95 actual de 56.69s vs histórico de 40.72s (-39.2%)"
+        "tipo": "alerta",
+        "seccion": "Agenda",
+        "descripcion": "Degradación sostenida durante 3 versiones con un P95 actual de 59.54s.",
+        "evidencia": "P95 histórico 54.58s vs P95 actual 59.54s (-9.1% en sección)"
       },
       {
-        "tipo": "degradacion",
+        "tipo": "alerta",
+        "seccion": "Resultado",
+        "descripcion": "Tendencia sostenida de degradación en 4 versiones consecutivas alcanzando 52.49s.",
+        "evidencia": "P95 histórico 40.72s vs P95 actual 52.49s (-28.9%)"
+      },
+      {
+        "tipo": "alerta",
         "seccion": "Rendimiento",
-        "descripcion": "El P95 de la sección se degradó un 21.0% en comparación con la línea base histórica.",
-        "evidencia": "P95 actual de 5.04s vs histórico de 4.17s (-21.0%)"
+        "descripcion": "Degradación en el cálculo de rentabilidad TWR reportada en la versión actual.",
+        "evidencia": "P95 actual 5.06s vs P95 histórico 4.17s (-21.4%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "Mejora sustancial en los tiempos de respuesta de la sección respecto a la versión anterior.",
-        "evidencia": "P95 mejoró de 49.53s a 23.94s (+51.7% vs anterior)"
+        "descripcion": "Mejora notable en la navegación general de la sección.",
+        "evidencia": "P95 mejoró de 49.53s a 22.45s (+54.7%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Reducción significativa del tiempo de carga en la sección de portfolios.",
-        "evidencia": "P95 mejoró de 10.22s a 7.01s (+31.4% vs anterior)"
+        "descripcion": "Optimización en el listado y detalle de portfolios.",
+        "evidencia": "P95 mejoró de 10.22s a 7.15s (+30.1%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis operaciones",
+        "descripcion": "Reducción de tiempos de respuesta en transacciones.",
+        "evidencia": "P95 mejoró de 14.63s a 12.77s (+12.7%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "Estabilidad y leve mejora en la vista principal.",
+        "evidencia": "P95 mejoró de 13.06s a 12.32s (+5.7%)"
       }
     ],
     "causa_raiz": [
       {
+        "seccion": "Agenda",
+        "hipotesis": [
+          "Podría deberse a un incremento en el volumen de operaciones pendientes consultadas para instrumentos de bonos en rangos de 1 a 3 meses.",
+          "Revisar si los índices en las tablas de eventos programados requieren optimización para consultas históricas.",
+          "Analizar la serialización de datos en el cliente al renderizar listas extensas de operaciones pendientes."
+        ]
+      },
+      {
         "seccion": "Resultado",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de los cálculos de P&L realizado y no realizado en el backend para portfolios con alta volumetría de movimientos.",
-          "Revisar si los nuevos esquemas de valuación incorporados (como ARS-USD MEP) generan consultas adicionales no cacheadas a bases de datos financieras.",
-          "Podría existir una sobrecarga en la serialización de grandes volúmenes de datos financieros al renderizar la tabla de resultados en el cliente."
+          "Podría estar relacionado con el alto costo computacional del nuevo esquema de valuación ARS-USD MEP aplicado a portfolios complejos.",
+          "Revisar si se están realizando consultas redundantes a servicios de cotización externa durante el cálculo de base de costo.",
+          "Analizar la eficiencia de los algoritmos de P&L realizado y no realizado en portfolios con múltiples movimientos."
         ]
       },
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría estar relacionado con cambios en el procesamiento de métodos de rentabilidad como TWR, donde algunas acciones puntuales duplicaron su tiempo.",
-          "Revisar si la ejecución simultánea de múltiples cálculos de métricas de retorno genera contención en los recursos del servidor.",
-          "Podría haber cuellos de botella en la renderización de componentes gráficos complejos en Cypress durante la navegación de ciertos portfolios."
+          "Podría deberse a la complejidad en el procesamiento asíncrono al cambiar dinámicamente al método TWR.",
+          "Revisar si la caché de cálculos de retornos históricos se invalida incorrectamente al alternar vistas de rendimiento.",
+          "Analizar cuellos de botella en la transferencia de datos para la carta de rendimiento por método TWR."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar las consultas y cálculos de valuación de portfolios en la sección Resultado para reducir el P95 por debajo de los 40 segundos.",
+        "accion": "Optimizar las consultas de operaciones pendientes con filtros temporales de 1 a 3 meses en la sección Agenda.",
+        "seccion": "Agenda",
+        "evidencia": "Acciones con P95 superior a 96s (ej: 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia atras')."
+      },
+      {
+        "prioridad": "P1",
+        "accion": "Auditar y optimizar el rendimiento del nuevo esquema de valuación ARS-USD MEP y el cálculo de bases de costo en Resultado.",
         "seccion": "Resultado",
-        "evidencia": "P95 actual de 56.69s y acciones superando los 72s en el primer ingreso al portfolio Estrategia."
+        "evidencia": "P95 de la sección en 52.49s y acción específica con P95 de 71.07s."
       },
       {
         "prioridad": "P2",
-        "accion": "Investigar el impacto de los filtros de fecha y estado en la sección Agenda, cuyos tiempos superan los 50 segundos en promedio.",
-        "seccion": "Agenda",
-        "evidencia": "P95 actual de 53.57s con múltiples acciones por encima de los 60s."
+        "accion": "Revisar la gestión de estado y caché al alternar métodos de rentabilidad en la sección Rendimiento.",
+        "seccion": "Rendimiento",
+        "evidencia": "Degradación del 107.6% en la acción 'Cambio de método de rentabilidad a TWR'."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar la regresión detectada en el cambio de método de rentabilidad a TWR dentro de la sección Rendimiento.",
-        "seccion": "Rendimiento",
-        "evidencia": "Acción con degradación del 103.9% (P95 subió de 4.37s a 8.91s)."
+        "accion": "Documentar las buenas prácticas implementadas en 'Mi dinero' y 'Mis portfolios' para replicar las optimizaciones de renderizado en otras secciones.",
+        "seccion": "General",
+        "evidencia": "Mejoras superiores al 30% en los P95 de dichas secciones."
       }
     ]
   }
