@@ -1,88 +1,94 @@
 {
-  "hash": "c9f2717cdb4fec259ff36164473687ed64ede315ab467c2f6dc0f3c1d993b83f",
+  "hash": "ef6738c5b159b458ec5b6a2ff0e5eb5765610fb62c8ddaab126bc7ad213e36df",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 muestra mejoras globales importantes con un UX health score de 92 y reducciones notables en Mi dinero (-69.9%) y Mis operaciones (-76.6%). Sin embargo, la sección Rendimiento presenta una tendencia sostenida de degradación en 3 versiones y picos críticos en acciones puntuales que requieren atención.",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra una mejora global destacada en secciones clave como Mi dinero (-70.2%) y Mis operaciones (-76.9%), elevando el health score a 92. Sin embargo, la sección Rendimiento acumula una tendencia negativa de 3 versiones y presenta picos críticos en acciones puntuales. Además, se detectan latencias elevadas en interacciones específicas de Mis depositarios y Home que requieren mitigación.",
     "escalar": {
-      "titulo": "Degradación extrema en carta de rendimiento de Portfolio RE Mercado",
-      "detalle": "La acción del portfolio RE Mercado aumentó su P95 a 37.55s (+3981.5% vs V1.14.0), evidenciando un cuello de botella crítico al calcular retornos."
+      "titulo": "Degradaciones críticas en acciones de Rendimiento y Mis depositarios",
+      "detalle": "La acción 'Portfolio RE Mercado: Segundo ingreso a la carta de rendimiento Desde principio de mes' saltó a 31.55s (+3329%), y 'Deseleccionar la cuenta Schroders' alcanzó 29.02s (+224%), afectando severamente la experiencia de usuario en flujos frecuentes."
     },
     "investigar": {
-      "titulo": "Salto abrupto de latencia en la deselección de Schroders RE FCI",
-      "detalle": "La acción de deseleccionar la cuenta Schroders en Mis depositarios trepó a 33.09s (+269.5% respecto a la versión V1.14.0)."
+      "titulo": "Anomalías en tiempos de respuesta de portfolios específicos",
+      "detalle": "Investigar el salto abrupto en la carta de rendimiento para portfolios específicos y las nuevas acciones de costo histórico en Resultado, donde el portfolio LH INVERSIONES SIN RE registró un P95 de 48.49s."
     },
     "optimizar": {
-      "titulo": "Oportunidad de optimización en tiempos de carga del menú Home",
-      "detalle": "Home se mantiene estable con un P95 de 18.62s, siendo una de las secciones más pesadas que afecta la primera impresión del usuario."
+      "titulo": "Optimización de consultas de rendimiento y renderizado en Home",
+      "detalle": "El menú Home mantiene un P95 elevado de 18.44s y la sección Rendimiento muestra degradación en 64 acciones, representando la mayor oportunidad para estabilizar la performance general."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "El P95 global de Mi dinero mejoró significativamente de 82.57s a 24.84s.",
-        "evidencia": "P95 mejoró de 82.57s a 24.84s (+69.9%)"
+        "descripcion": "El P95 global de la sección mejoró significativamente respecto al histórico.",
+        "evidencia": "P95 mejoró de 82.57s a 24.59s (+70.2%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 global de Mis operaciones se redujo drásticamente de 24.58s a 5.75s.",
-        "evidencia": "P95 mejoró de 24.58s a 5.75s (+76.6%)"
+        "descripcion": "Reducción sustancial en los tiempos de respuesta de la sección.",
+        "evidencia": "P95 mejoró de 24.58s a 5.67s (+76.9%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "Rendimiento registra una degradación sostenida durante 3 versiones consecutivas.",
-        "evidencia": "P95 aumentó de 3.11s histórico a 3.41s actuales (-9.9%), con tendencia sostenida desde V1.13.4"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Rendimiento",
-        "descripcion": "Salto abrupto reciente en el segundo ingreso a la carta de rendimiento de Portfolio RE Mercado.",
-        "evidencia": "P95 pasó de 0.92s a 37.55s (+3981.5%) en V1.14.7"
+        "descripcion": "Tendencia sostenida de degradación durante 3 versiones consecutivas.",
+        "evidencia": "P95 aumentó de 2.8s en V1.13.4 a 3.42s en V1.14.7"
       },
       {
         "tipo": "alerta",
         "seccion": "Mis depositarios",
-        "descripcion": "Degradación severa en la acción de deseleccionar la cuenta Schroders.",
-        "evidencia": "P95 aumentó de 8.96s a 33.09s (+269.5%) en V1.14.7"
+        "descripcion": "Salto abrupto crítico en la acción de deselección de cuenta.",
+        "evidencia": "Deseleccionar la cuenta Schroders pasó a 29.02s (+223.98% vs V1.14.0)"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Rendimiento",
+        "descripcion": "Degradación extrema en el cálculo de rendimiento para portfolios específicos.",
+        "evidencia": "Portfolio RE Mercado alcanzó un P95 de 31.55s (+3328.24% vs V1.14.0)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad del cálculo de MWR para portfolios específicos como Portfolio RE Mercado.",
-          "Revisar si la carga de datos históricos de valuación al procesar la carta de rendimiento genera contención en el cliente.",
-          "Podría existir una regresión en el manejo de estado al alternar métodos de retorno en portfolios con alta densidad de operaciones."
+          "Podría deberse a un incremento en la complejidad de los cálculos MWR/TWR para portfolios con alta cantidad de transacciones históricas.",
+          "Revisar si los métodos de agregación de datos por períodos (desde principio de mes) realizan consultas ineficientes a la base de datos.",
+          "Podría existir contención en el renderizado de gráficos cuando se procesan múltiples portfolios simultáneamente."
         ]
       },
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Revisar si la actualización de filtros y deselección de cuentas de fondos (FCI) dispara consultas síncronas pesadas al backend.",
-          "Podría deberse a un re-renderizado ineficiente de la interfaz al modificar el estado de los depositarios seleccionados."
+          "Podría deberse a bloqueos en la sincronización de estados al deseleccionar cuentas con estructuras de FCI complejas.",
+          "Revisar si la propagación de eventos de UI al deseleccionar la cuenta Schroders dispara solicitudes redundantes al backend."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Investigar y mitigar el cuello de botella en el cálculo de MWR para el portfolio RE Mercado en la sección Rendimiento.",
+        "accion": "Auditar y optimizar las consultas y el procesamiento del segundo ingreso a la carta de rendimiento MWR para portfolios RE Mercado.",
         "seccion": "Rendimiento",
-        "evidencia": "Acción con P95 actual de 37.55s y un salto del 3981.5% en V1.14.7."
+        "evidencia": "Acción con P95 de 31.55s y un incremento del 3328% respecto a la versión anterior."
+      },
+      {
+        "prioridad": "P1",
+        "accion": "Revisar la gestión de estado y llamadas de red asociadas a la deselección de cuentas depositarias complejas como Schroders.",
+        "seccion": "Mis depositarios",
+        "evidencia": "P95 elevado de 29.02s y degradación superior al 220%."
       },
       {
         "prioridad": "P2",
-        "accion": "Auditar la lógica de filtrado y deselección de cuentas en Mis depositarios para evitar latencias altas en Schroders RE FCI.",
-        "seccion": "Mis depositarios",
-        "evidencia": "Acción degradada a 33.09s (+269.5% vs versión anterior)."
+        "accion": "Analizar el rendimiento de la nueva acción de cambio a base de costo histórico para portfolios masivos.",
+        "seccion": "Resultado",
+        "evidencia": "La acción en LH INVERSIONES SIN RE registró un P95 crítico de 48.49s."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar la persistencia de tiempos elevados en el menú Home (P95 18.62s) para optimizar la carga inicial de portfolios destacados.",
+        "accion": "Investigar los factores que mantienen el P95 del menú Home por encima de los 18 segundos.",
         "seccion": "Home",
-        "evidencia": "Impact score de 391.0 con un P95 de 18.62s."
+        "evidencia": "P95 actual en 18.44s a pesar de mejoras marginales."
       }
     ]
   }
