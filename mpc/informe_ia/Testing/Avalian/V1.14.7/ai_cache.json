@@ -1,0 +1,89 @@
+{
+  "hash": "a82d88fff20cbf3a97ead6437d037445387ccca35bc77c3bbd2b62d1f2cd5a73",
+  "ai_model": "gemini-2.5-flash",
+  "conclusions": {
+    "estado_general": "atencion",
+    "resumen_ejecutivo": "La plataforma MPC mantiene un UX Health Score favorable de 92 con mejoras destacadas en secciones como Mi dinero (-60.6% vs histórico) y Mis portfolios (-34.3%). Sin embargo, la sección Resultado presenta una degradación del 19.9% en su P95 (48.84s) y Agenda continúa registrando tiempos críticos que superan los 54s, requiriendo atención en consultas complejas.",
+    "escalar": {
+      "titulo": "Degradación sostenida y tiempos críticos en Resultado y Agenda",
+      "detalle": "La sección Resultado acumula 5 versiones con tendencia al alza, alcanzando un P95 de 48.84s (+19.9% vs histórico), mientras que Agenda se mantiene en valores críticos con 54.92s."
+    },
+    "investigar": {
+      "titulo": "Salto abrupto histórico en Agenda y degradación en Resultado",
+      "detalle": "Agenda sufrió un incremento drástico en V1.14.4 (de 8.63s a 54.58s) que persiste en la versión actual V1.14.7, afectando principalmente consultas de instrumentos con estado Pendiente."
+    },
+    "optimizar": {
+      "titulo": "Optimización de consultas en la sección Resultado",
+      "detalle": "El cambio de esquema de valuación y los cálculos de P&L muestran el mayor impacto negativo en la experiencia, con acciones individuales superando los 49s en P95."
+    },
+    "hallazgos": [
+      {
+        "tipo": "degradacion",
+        "seccion": "Resultado",
+        "descripcion": "El P95 de la sección Resultado aumentó un 19.9% respecto al histórico, llegando a 48.84s.",
+        "evidencia": "P95 actual de 48.84s vs 40.72s histórico (-19.9%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mi dinero",
+        "descripcion": "Mejora significativa en el tiempo de respuesta general de la sección Mi dinero.",
+        "evidencia": "P95 mejoró de 49.53s a 19.52s (+60.6%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis portfolios",
+        "descripcion": "Reducción notable en los tiempos de acceso al listado y detalle de portfolios.",
+        "evidencia": "P95 mejoró de 10.22s a 6.71s (+34.3%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "Optimización en la carga de la vista principal y accesos directos.",
+        "evidencia": "P95 mejoró de 13.06s a 9.88s (+24.4%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis operaciones",
+        "descripcion": "Agilizaron los flujos de compra/venta y visualización de operaciones.",
+        "evidencia": "P95 mejoró de 14.63s a 11.94s (+18.4%)"
+      }
+    ],
+    "causa_raiz": [
+      {
+        "seccion": "Resultado",
+        "hipotesis": [
+          "Podría deberse a un incremento en la complejidad de los cálculos de P&L realizado y no realizado al procesar esquemas de valuación múltiples.",
+          "Revisar si la carga de datos para los nuevos esquemas de valuación (como ARS-USD MEP) genera consultas pesadas en backend.",
+          "Podría estar influenciado por la serialización de grandes volúmenes de posiciones históricas en portfolios complejos."
+        ]
+      },
+      {
+        "seccion": "Agenda",
+        "hipotesis": [
+          "Revisar si el filtrado por instrumentos con estado 'Pendiente' y rangos de fecha amplios (1 a 3 meses) carece de índices optimizados en base de datos.",
+          "Podría deberse a un volumen elevado de operaciones programadas no resueltas que saturan el renderizado de la grilla en UI."
+        ]
+      }
+    ],
+    "recomendaciones": [
+      {
+        "prioridad": "P1",
+        "accion": "Auditar y optimizar las consultas de backend asociadas a la sección Resultado, específicamente los cálculos de valuación de portfolios y P&L.",
+        "seccion": "Resultado",
+        "evidencia": "P95 actual de 48.84s y tendencia sostenida al alza en las últimas 5 versiones."
+      },
+      {
+        "prioridad": "P1",
+        "accion": "Revisar el rendimiento de la Agenda en consultas con estado 'Pendiente' y rangos de fecha extendidos para mitigar los tiempos de P95 superiores a 54s.",
+        "seccion": "Agenda",
+        "evidencia": "P95 actual en 54.92s con acciones que superan los 64s."
+      },
+      {
+        "prioridad": "P2",
+        "accion": "Analizar las causas del incremento en el tiempo de ejecución del cambio de método de rentabilidad a TWR en la sección Rendimiento.",
+        "seccion": "Rendimiento",
+        "evidencia": "La acción de cambio de método de rentabilidad a TWR se degradó un 54.6% (6.75s vs 4.37s histórico)."
+      }
+    ]
+  }
+}
