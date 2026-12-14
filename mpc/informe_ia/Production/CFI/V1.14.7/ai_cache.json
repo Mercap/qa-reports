@@ -1,83 +1,76 @@
 {
-  "hash": "326976d8e72b6f68eabe92b8a778095c46e85d005a8a910feb14864c1995966f",
+  "hash": "623e48b236f5a993d7a704142714cd29376da1f047da76ca405115606ae6b781",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La plataforma MPC opera bajo un estado de atención debido a severas degradaciones en la sección Agenda, cuyo P95 actual llegó a 57.61s frente a los 11.14s históricos (-417.3%). A esto se suma una tendencia sostenida de empeoramiento en la sección Rendimiento durante 4 versiones consecutivas y acciones con latencias críticas persistentes.",
+    "resumen_ejecutivo": "La versión V1.14.7 presenta un estado de atención debido a severas degradaciones en la sección Agenda, cuyo P95 actual llegó a 57.61s (+417.3% vs histórico), impulsada por acciones persistentemente lentas en instrumentos de bonos pendientes. Por otro lado, se observan mejoras importantes en Mis operaciones, que redujo su P95 a 7.37s (-85.6%).",
     "escalar": {
-      "titulo": "Degradación crítica en Agenda y latencias persistentes en bonos pendientes",
-      "detalle": "La sección Agenda registra un P95 de 57.61s con acciones como el primer ingreso de bonos pendientes superando los 107.77s y con 4 de 5 versiones sobre el umbral."
+      "titulo": "Degradación crítica en Agenda y acciones lentas persistentes",
+      "detalle": "La sección Agenda registra un P95 de 57.61s y acumula acciones como 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' que superan el umbral en 4 de 5 versiones medidas, alcanzando un P95 actual de 107.77s."
     },
     "investigar": {
-      "titulo": "Tendencia sostenida a la baja en Rendimiento y saltos de acciones",
-      "detalle": "Rendimiento acumula 4 versiones consecutivas de degradación estructural, pasando de un P95 inicial de 5.38s a 6.90s, con acciones específicas sufriendo saltos de más del 460%."
+      "titulo": "Incremento sostenido en la sección Rendimiento durante 4 versiones",
+      "detalle": "Rendimiento muestra una tendencia sostenida al alza a lo largo de 4 versiones, elevando su P95 de 5.38s a 7.02s y registrando 45 acciones degradadas en la última transición."
     },
     "optimizar": {
-      "titulo": "Optimización prioritaria en consultas de instrumentos en Agenda",
-      "detalle": "La sección Agenda concentra el mayor impacto de rendimiento (impact_score de 3226.2) con 56 acciones afectadas, requiriendo revisión de filtros por estado y fecha."
+      "titulo": "Optimización de consultas y renderizado en Agenda para instrumentos pendientes",
+      "detalle": "Existe una gran oportunidad de mejora en Agenda, donde el impacto de las consultas de bonos pendientes eleva el impacto score de la sección a 3226.2, afectando severamente la experiencia de usuario."
     },
     "hallazgos": [
       {
-        "tipo": "degradacion",
+        "tipo": "alerta",
         "seccion": "Agenda",
-        "descripcion": "El P95 de la sección Agenda se degradó un 417.3% respecto al histórico, alcanzando 57.61s.",
-        "evidencia": "P95 actual de 57.61s vs 11.14s histórico (-417.3%)"
+        "descripcion": "Degradación masiva en el P95 de la sección impulsada por consultas de bonos pendientes.",
+        "evidencia": "P95 actual de 57.61s vs 11.14s histórico (+417.3%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "Tendencia sostenida de degradación durante 4 versiones consecutivas en la sección Rendimiento.",
-        "evidencia": "P95 aumentó de 5.38s en V1.12.5 a 6.90s en la versión actual (-15.2% vs histórico)"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Agenda",
-        "descripcion": "Acción persistentemente lenta detectada en el filtrado de bonos pendientes.",
-        "evidencia": "La acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' acumula 4 de 5 versiones sobre el umbral con un P95 actual de 107.77s"
+        "descripcion": "Tendencia sostenida de degradación en el rendimiento de los gráficos y cartas de retorno.",
+        "evidencia": "P95 aumentó de 5.99s a 7.02s (-17.2%) en 4 versiones consecutivas"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "Mejora significativa en el P95 global de la sección Mis operaciones.",
-        "evidencia": "P95 mejoró a 7.19s frente a 51.21s histórico (+86.0%)"
+        "descripcion": "Mejora significativa en el P95 global de la sección frente al histórico.",
+        "evidencia": "P95 mejoró de 51.21s a 7.37s (+85.6%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Agenda",
         "hipotesis": [
-          "Podría deberse a una ineficiencia en las consultas de base de datos al filtrar operaciones de renta fija (Bonos) con estado pendiente y rangos de fechas amplios.",
-          "Revisar si los índices en las tablas de operaciones programadas y vencimientos están optimizados para el volume actual de datos.",
-          "Podría existir un cuello de botella en la serialización de payloads grandes al renderizar grillas con alta cantidad de registros pendientes."
+          "Podría deberse a un incremento en el volumen de operaciones con bonos en estado pendiente que satura la consulta inicial.",
+          "Revisar si los filtros de fechas amplios (1 mes o más) en instrumentos pendientes generan tiempos de respuesta excesivos en el backend.",
+          "Podría existir un cuello de botella en el renderizado de tablas grandes con múltiples estados de bonos."
         ]
       },
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría estar relacionado con el procesamiento de cálculos complejos en los métodos de retornos TWR y MWR para periodos acumulados desde principio de año.",
-          "Revisar si se introdujeron nuevas métricas o cambios en el esquema de valuación que incrementen el tiempo de cálculo del lado del cliente o del servidor.",
-          "Podría haber una falta de caché en los agregados históricos de los portfolios consultados."
+          "Revisar si los cálculos de métodos de retorno (TWR/MWR) para períodos extensos ('Desde principio de año') sobrecargan el cliente.",
+          "Podría deberse a un incremento en el peso de las respuestas JSON con series temporales históricas de los portfolios."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar las consultas backend y los índices para las vistas de Agenda con filtros de Bonos y estado Pendiente.",
+        "accion": "Optimizar las consultas y la paginación para el filtrado de bonos pendientes en Agenda.",
         "seccion": "Agenda",
-        "evidencia": "La acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' registra 107.77s de P95 y se mantiene lenta en 4 de 5 versiones."
+        "evidencia": "La acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' acumula 4 de 5 versiones sobre el umbral con un P95 actual de 107.77s."
       },
       {
         "prioridad": "P2",
-        "accion": "Revisar los tiempos de cálculo de los métodos de retorno (TWR/MWR) en vistas de rendimiento para evitar degradaciones acumuladas.",
+        "accion": "Investigar el procesamiento de cálculos para métodos de retorno anuales en la sección Rendimiento.",
         "seccion": "Rendimiento",
-        "evidencia": "Tendencia sostenida de 4 versiones consecutivas con incremento de P95 hasta 6.90s."
+        "evidencia": "Tendencia sostenida al alza durante 4 versiones y 45 acciones degradadas en la última transición."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar la implementación de paginación o virtualización de filas en las grillas de la Agenda para reducir el tiempo de renderizado de la UI.",
-        "seccion": "Agenda",
-        "evidencia": "El impacto score de la sección Agenda es el más alto de la plataforma con 3226.2 puntos y un P95 de sección de 57.61s."
+        "accion": "Monitorear el comportamiento de las nuevas acciones de 'Resultado' introducidas en esta versión.",
+        "seccion": "Resultado",
+        "evidencia": "Incorporación de nuevas métricas con P95 de hasta 49.33s en portfolios consolidados."
       }
     ]
   }
