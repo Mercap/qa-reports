@@ -1,0 +1,88 @@
+{
+  "hash": "6ac22c1473e29918f3f14cbc1721a8427d6a2253d92fdc01ea016108ef62e725",
+  "ai_model": "gemini-2.5-flash",
+  "conclusions": {
+    "estado_general": "atencion",
+    "resumen_ejecutivo": "La versión V1.15.7 muestra una mejora generalizada en el rendimiento de 6 de las 8 secciones, destacando reducciones importantes en Agenda y Mi dinero. Sin embargo, la sección Home presenta una degradación del 49.0% impulsada por un salto abrupto en la acción de primer ingreso al portfolio Estrategia, requiriendo atención focalizada.",
+    "escalar": {
+      "titulo": "Degradación crítica en la navegación del Home hacia portfolios",
+      "detalle": "La acción 'Primer ingreso al portfolio Estrategia desde el Home' sufrió un salto abrupto del 127.2% pasando de 11.38s a 25.85s entre V1.15.6 y V1.15.7."
+    },
+    "investigar": {
+      "titulo": "Tendencia sostenida de degradación en la sección Home",
+      "detalle": "La sección Home acumula 3 versiones consecutivas de aumento en su P95, subiendo desde 9.85s en V1.14.7 hasta 18.68s en la versión actual."
+    },
+    "optimizar": {
+      "titulo": "Optimización de tiempos de carga en la sección Resultado",
+      "detalle": "A pesar de una leve mejora, Resultado mantiene un P95 elevado de 44.94s, siendo la sección más lenta de la plataforma y el mayor detractor del impact score (853.9)."
+    },
+    "hallazgos": [
+      {
+        "tipo": "alerta",
+        "seccion": "Home",
+        "descripcion": "Degradación en el P95 de la sección Home y salto abrupto en el ingreso al portfolio Estrategia.",
+        "evidencia": "P95 aumentó un 49.0% (de 12.54s a 18.68s) y la acción de ingreso pasó de 11.38s a 25.85s (+127.2%) en V1.15.7."
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Home",
+        "descripcion": "Tendencia sostenida de degradación en el P95 del Home durante las últimas 3 versiones.",
+        "evidencia": "El P95 subió de 9.85s en V1.14.7 a 18.68s en V1.15.7."
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Agenda",
+        "descripcion": "Mejora significativa en el P95 general de la sección Agenda respecto al histórico y versión anterior.",
+        "evidencia": "P95 mejoró un 85.7% respecto al histórico (de 56.97s a 8.13s) y un 86.3% vs la versión anterior (59.54s)."
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mi dinero",
+        "descripcion": "Reducción notable en los tiempos de respuesta del flujo de Mi dinero.",
+        "evidencia": "P95 mejoró un 72.3% respecto al histórico (de 41.15s a 11.39s) y un 49.3% frente a la versión anterior."
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis operaciones",
+        "descripcion": "Mejora sostenida en la sección de operaciones financieras.",
+        "evidencia": "P95 mejoró un 24.9% respecto al histórico, pasando de 14.57s a 10.93s."
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis portfolios",
+        "descripcion": "Optimización en el listado y detalle de portfolios.",
+        "evidencia": "P95 mejoró un 20.6% frente al histórico, reduciéndose de 9.58s a 7.60s."
+      }
+    ],
+    "causa_raiz": [
+      {
+        "seccion": "Home",
+        "hipotesis": [
+          "Podría deberse a un incremento en la complejidad de las consultas iniciales al renderizar los accesos directos a portfolios destacados.",
+          "Revisar si se agregaron nuevos componentes o llamadas sincrónicas pesadas al cargar la vista principal desde V1.15.6.",
+          "Podría estar relacionado con tiempos de respuesta más lentos en la API de resúmenes de portfolios al ingresar por primera vez."
+        ]
+      }
+    ],
+    "recomendaciones": [
+      {
+        "prioridad": "P1",
+        "accion": "Auditar y optimizar la consulta asociada al 'Primer ingreso al portfolio Estrategia desde el Home' para mitigar el salto abrupto de latencia.",
+        "seccion": "Home",
+        "evidencia": "Salto del 127.2% en P95 de la acción (de 11.38s a 25.85s) en V1.15.7."
+      },
+      {
+        "prioridad": "P2",
+        "accion": "Investigar la tendencia sostenida de degradación en el Home durante las últimas 3 versiones para evitar que continúe afectando la UX de entrada.",
+        "seccion": "Home",
+        "evidencia": "Aumento sostenido del P95 de la sección desde 9.85s en V1.14.7 hasta 18.68s en V1.15.7."
+      },
+      {
+        "prioridad": "P3",
+        "accion": "Analizar estrategias de cacheo o paginación en la sección Resultado para reducir su P95 general que se mantiene en 44.94s.",
+        "seccion": "Resultado",
+        "evidencia": "Es la sección más lenta de la plataforma con el impact score más alto (853.9)."
+      }
+    ]
+  }
+}
