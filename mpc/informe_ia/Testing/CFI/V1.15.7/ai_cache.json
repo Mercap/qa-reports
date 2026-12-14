@@ -1,72 +1,75 @@
 {
-  "hash": "03e137ce80be4876daa74d8a7af8b4db63edfc491ba64bf21664dfbfee7f8912",
+  "hash": "fc05009975ad2aaaf488f414c566854d8a53c639e871249d4144d4cf99264b7c",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.15.7 muestra una mejora generalizada en el rendimiento de la plataforma MPC, con 6 de 7 secciones mejorando su P95 respecto al histórico y ninguna sección superando el umbral de rendimiento de 60s. El score de salud de UX se mantiene en 100, destacando reducciones importantes en secciones clave como Agenda y Resultado.",
+    "estado_general": "excelente",
+    "resumen_ejecutivo": "La versión V1.15.7 presenta un estado excelente con un UX health score de 100, registrando mejoras generalizadas en 6 de las 7 secciones del sistema en comparación con su histórico. Ninguna sección supera el umbral de rendimiento crítico de 60 segundos, destacándose recortes notables en tiempos de carga como en Agenda (12.13s, -72.2%) y Resultado (30.54s, -43.5%).",
     "escalar": {
-      "titulo": "Sin incidencias críticas de SLA ni degradaciones masivas",
-      "detalle": "No hay alertas críticas en la versión actual. Todas las secciones se encuentran dentro de los parámetros de SLA establecidos (P95 < 60s)."
+      "titulo": "No hay incidentes críticos ni degradaciones que escalen en esta versión",
+      "detalle": "El sistema no presenta secciones en SLA crítico ni degradaciones globales >15% frente a la línea base histórica."
     },
     "investigar": {
-      "titulo": "Degradación puntual en acción específica de Rendimiento",
-      "detalle": "Portfolio FPC: Segundo ingreso a la carta de rendimiento Últimos 3 meses con método TWR aumentó un 76.8% pasando de 1.08s a 1.91s respecto a la versión anterior."
+      "titulo": "Analizar la degradación puntual en Deseleccionar Nación Bursátil",
+      "detalle": "La acción 'Deseleccionar la cuenta Nación Bursátil' en Mis depositarios experimentó un salto abrupto de 150.8% en V1.15.7 (P95 de 3.06s vs 1.22s en V1.15.0)."
     },
     "optimizar": {
-      "titulo": "Optimización de tiempos de carga en la sección Resultado",
-      "detalle": "Aunque mejoró un 45.2% frente al histórico, Resultado registra un P95 de 29.61s, siendo la sección más lenta de la plataforma y la mayor oportunidad para mejorar la experiencia en la gestión de P&L."
+      "titulo": "Optimizar los tiempos de carga en el módulo de Resultados",
+      "detalle": "A pesar de su mejora del 43.5% vs histórico, 'Resultado' mantiene el P95 más alto de la plataforma (30.54s), concentrado en el primer ingreso al portfolio CFI base de costo (37.48s)."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "El P95 mejoró de 43.71s a 11.97s (-72.6%) en comparación con el histórico.",
-        "evidencia": "P95 mejoró de 43.71s a 12.0s (-72.6%)"
+        "descripcion": "El P95 de la sección mejoró un 69.4% respecto a la versión anterior, pasando de 39.63s a 12.13s.",
+        "evidencia": "P95 mejoró de 39.63s a 12.13s (+69.4% vs V1.15.0)"
       },
       {
         "tipo": "mejora",
-        "seccion": "Resultado",
-        "descripcion": "El P95 mejoró de 54.01s a 29.61s (-45.2%) en comparación con el histórico.",
-        "evidencia": "P95 mejoró de 54.01s a 29.6s (-45.2%)"
+        "seccion": "Home",
+        "descripcion": "El P95 de la sección se redujo un 16.9% frente a la versión anterior, alcanzando los 25.37s.",
+        "evidencia": "P95 mejoró de 30.54s a 25.37s (+16.9% vs V1.15.0)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "El P95 mejoró de 23.18s a 17.66s (-23.8%) en comparación con el histórico.",
-        "evidencia": "P95 mejoró de 23.18s a 17.7s (-23.8%)"
+        "descripcion": "El P95 de la sección mostró una recuperación sostenida del 32.3% en comparación con la versión anterior.",
+        "evidencia": "P95 mejoró de 26.1s a 17.66s (+32.3% vs V1.15.0)"
       },
       {
         "tipo": "mejora",
+        "seccion": "Resultado",
+        "descripcion": "Se registró una importante aceleración en el módulo, mejorando un 46.3% en relación con la versión anterior.",
+        "evidencia": "P95 mejoró de 56.87s a 30.54s (+46.3% vs V1.15.0)"
+      },
+      {
+        "tipo": "degradacion",
         "seccion": "Mis depositarios",
-        "descripcion": "El P95 mejoró de 3.29s a 2.54s (-22.8%) en comparación con el histórico.",
-        "evidencia": "P95 mejoró de 3.29s a 2.5s (-22.8%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Home",
-        "descripcion": "El P95 mejoró de 29.02s a 24.01s (-17.2%) en comparación con el histórico.",
-        "evidencia": "P95 mejoró de 29.02s a 24.0s (-17.2%)"
+        "descripcion": "Comportamiento crónico o degradación puntual en la acción de deselección de cuentas de depositarios.",
+        "evidencia": "P95 subió de 1.22s a 3.06s (+150.8%) entre V1.15.0 y V1.15.7"
       }
     ],
-    "causa_raiz": [],
+    "causa_raiz": [
+      {
+        "seccion": "Mis depositarios",
+        "hipotesis": [
+          "Podría deberse a cambios en los eventos de sincronización de estado al deseleccionar cuentas específicas en el DOM.",
+          "Revisar si la llamada asincrónica al backend al actualizar el filtro de depositarios sufrió modificaciones en la serialización.",
+          "Analizar si existen listeners adicionales ejecutándose en el frontend al remover la selección de 'Nación Bursátil'."
+        ]
+      }
+    ],
     "recomendaciones": [
       {
         "prioridad": "P2",
-        "accion": "Analizar los tiempos de procesamiento en los cálculos de valuación de portfolios en la sección Resultado.",
-        "seccion": "Resultado",
-        "evidencia": "El P95 actual es de 29.61s, siendo la sección más lenta del sistema."
+        "accion": "Inspeccionar los logs de red y rendimiento al deseleccionar la cuenta Nación Bursátil para mitigar la regresión detectada.",
+        "seccion": "Mis depositarios",
+        "evidencia": "Salto abrupto de +150.8% en el P95 de la acción en V1.15.7 (3.06s vs 1.22s)."
       },
       {
         "prioridad": "P3",
-        "accion": "Revisar la consulta asociada al segundo ingreso a la carta de rendimiento con método TWR en portfolios FPC.",
-        "seccion": "Rendimiento",
-        "evidencia": "La acción presentó una degradación del 76.8% en su P95 (de 1.08s a 1.91s)."
-      },
-      {
-        "prioridad": "P3",
-        "accion": "Monitorear la estabilidad de los tiempos de carga en el Home para mantener la tendencia positiva.",
-        "seccion": "Home",
-        "evidencia": "El P95 actual es de 24.01s, registrando una mejora del 17.2% respecto al histórico."
+        "accion": "Monitorear la persistencia de las mejoras de renderizado en Agenda y Resultado para asegurar la estabilidad en futuras versiones.",
+        "seccion": "General",
+        "evidencia": "Mejoras globales superiores al 40% vs histórico en ambas secciones."
       }
     ]
   }
