@@ -1,93 +1,87 @@
 {
-  "hash": "b1d8b3bf31b9d1115489c052c07c88354dd06bd6818bfc1c3f5b2da716c036e9",
+  "hash": "30c7b04404ff3e2483737e394bce88b15f30b1bafd6918a25703ff32cf85a48b",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "excelente",
-    "resumen_ejecutivo": "La versión V1.15.7 presenta un estado general excelente con 5 de 8 secciones mostrando mejoras notables respecto al histórico y un P95 global reducido a 9.15s. Destacan reducciones masivas en la sección Agenda (-85.2%) y Mi dinero (-73.2%), sin registrar ninguna sección con degradación superior al 15%.",
+    "estado_general": "bueno",
+    "resumen_ejecutivo": "La versión V1.15.7 muestra un rendimiento general sólido con un UX health score de 92 y mejoras significativas frente al histórico en secciones críticas como Agenda (-84.5%) y Mi dinero (-73.7%). Sin embargo, se detectan puntos de atención puntuales, destacando una regresión en la acción de primer ingreso al portfolio Estrategia desde el Home que duplicó su tiempo.",
     "escalar": {
-      "titulo": "Degradación puntual en el ingreso al portfolio Estrategia desde el Home",
-      "detalle": "La acción 'Primer ingreso al portfolio Estrategia desde el Home' en la sección Home experimentó un salto abrupto reciente del 119.6% entre V1.15.6 y V1.15.7, pasando de 11.38s a 24.99s."
+      "titulo": "Regresión crítica en navegación desde el Home",
+      "detalle": "La acción 'Primer ingreso al portfolio Estrategia desde el Home' sufrió un salto abrupto del 113.5% en la versión V1.15.7, pasando de 11.38s a 24.3s."
     },
     "investigar": {
-      "titulo": "Análisis de regresión en acciones de Rendimiento y Home",
-      "detalle": "A pesar de la mejora global de la versión, la sección Rendimiento muestra 38 acciones degradadas y un caso crítico en Cobertura con un incremento de 136.64% (de 0.53s a 1.25s)."
+      "titulo": "Degradación en acciones específicas de Rendimiento y Agenda",
+      "detalle": "Aunque las secciones mejoraron globalmente, acciones como 'Portfolio Cobertura: Segundo ingreso a la carta de rendimiento Último mes' empeoraron un 130.97% (de 0.53s a 1.22s) y operaciones a descuento en Agenda subieron un 87.07%."
     },
     "optimizar": {
-      "titulo": "Optimización del cálculo de esquemas de valuación en Resultados",
-      "detalle": "La sección Resultado mantiene el P95 más alto del sistema con 47.82s, impulsado por acciones como el cambio de esquema de valuación a VT ARS-USD Oficial (55.03s), representando la mayor oportunidad de impacto."
+      "titulo": "Optimización del cálculo de P&L en la sección Resultado",
+      "detalle": "Resultado mantiene un P95 elevado de 48.12s con acciones críticas como 'Cambio de esquema de valuación del portfolio Estrategia' en 54.49s, siendo la sección con mayor impacto (914.3)."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "Mejora significativa del P95 general de la sección de 56.97s a 8.42s (-85.2%).",
-        "evidencia": "P95 mejoró de 56.97s a 8.42s (-85.2%)"
+        "descripcion": "El P95 de la sección mejoró notablemente de 56.97s a 8.83s (-84.5%) en comparación histórica.",
+        "evidencia": "P95 mejoró de 56.97s a 8.83s (-84.5%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "Reducción notable en el tiempo de carga de la sección Mi dinero.",
-        "evidencia": "P95 mejoró de 41.15s a 11.05s (-73.2%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mis operaciones",
-        "descripcion": "Optimización general en los flujos de operaciones de los usuarios.",
-        "evidencia": "P95 mejoró de 14.57s a 11.40s (-21.7%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mis portfolios",
-        "descripcion": "Mejora en los tiempos de respuesta del listado y detalle de portfolios.",
-        "evidencia": "P95 mejoró de 9.58s a 7.82s (-18.4%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mis depositarios",
-        "descripcion": "Reducción en los tiempos de respuesta de la gestión de depositarios.",
-        "evidencia": "P95 mejoró de 3.49s a 3.07s (-12.0%)"
+        "descripcion": "El P95 se redujo de 41.15s a 10.83s (-73.7%) impulsado por el primer ingreso al menú.",
+        "evidencia": "P95 mejoró de 41.15s a 10.83s (-73.7%)"
       },
       {
         "tipo": "alerta",
         "seccion": "Home",
-        "descripcion": "Salto abrupto de la acción de ingreso al portfolio Estrategia desde el Home en la versión actual.",
-        "evidencia": "P95 empeoró de 11.38s a 24.99s (+119.6%) en V1.15.7"
+        "descripcion": "El primer ingreso al portfolio Estrategia desde el Home duplicó su tiempo de respuesta en V1.15.7.",
+        "evidencia": "P95 de la acción empeoró de 11.38s a 24.3s (+113.5%) en V1.15.7"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Rendimiento",
+        "descripcion": "El P95 general de la sección aumentó un 5.5% (de 4.57s a 4.82s), con 38 acciones degradadas.",
+        "evidencia": "P95 degradó de 4.57s a 4.82s (-5.5%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Agenda",
+        "descripcion": "Comportamiento crónico detectado en consultas de bonos pendientes a 1 mes.",
+        "evidencia": "Aparece en 3 de las últimas 5 versiones con valores significativamente altos (12.22s actual)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Home",
         "hipotesis": [
-          "Podría deberse a un aumento en la complejidad de los datos cargados al renderizar el portfolio Estrategia desde el acceso directo del Home en V1.15.7.",
-          "Revisar si se agregaron llamadas adicionales de red síncronas durante el montaje inicial del componente de portfolio."
+          "Podría deberse a un incremento en el payload de datos iniciales devueltos al renderizar los accesos directos del portfolio Estrategia.",
+          "Revisar si se agregaron llamadas síncronas adicionales al componente de navegación inicial del Home en la versión V1.15.7."
         ]
       },
       {
         "seccion": "Resultado",
         "hipotesis": [
-          "Podría estar relacionado con la complejidad de los cálculos cruzados para los esquemas de valuación (VT ARS-USD Oficial, MEP, CCL).",
-          "Revisar si los tiempos elevados se deben a demoras en la resolución de cotizaciones históricas por parte de los servicios backend asociados."
+          "Los altos tiempos en el cambio de esquema de valuación (54.49s) podrían estar relacionados con la complejidad en el procesamiento de múltiples tipos de cambio (VT ARS-USD Oficial).",
+          "Podría haber una falta de indexación o consultas N+1 al recalcular las bases de costo y valuación de los portfolios."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Investigar el cuello de botella en el renderizado y carga de datos al ingresar al portfolio Estrategia desde el Home.",
+        "accion": "Investigar y mitigar la regresión en el primer ingreso al portfolio Estrategia desde el Home",
         "seccion": "Home",
-        "evidencia": "Salto abrupto de 119.6% en la acción de ingreso al portfolio Estrategia desde el Home en V1.15.7."
+        "evidencia": "Salto abrupto de 11.38s a 24.3s (+113.5%) en la versión V1.15.7"
       },
       {
         "prioridad": "P2",
-        "accion": "Auditar las consultas y lógica de cálculo detrás de los esquemas de valuación del portfolio Estrategia.",
+        "accion": "Auditar las consultas y lógica de valuación de portfolios en la sección Resultado",
         "seccion": "Resultado",
-        "evidencia": "El P95 de la sección se mantiene elevado en 47.82s, con picos de 55.03s en valuaciones específicas."
+        "evidencia": "P95 de la sección se mantiene elevado en 48.12s con un impact score de 914.3"
       },
       {
         "prioridad": "P3",
-        "accion": "Monitorear las 38 acciones con degradación detectadas en la sección Rendimiento para prevenir regresiones futuras.",
-        "seccion": "Rendimiento",
-        "evidencia": "31.1% de las acciones con historial en la sección mostraron empeoramiento en esta versión."
+        "accion": "Revisar el rendimiento de las acciones con comportamiento crónico en consultas de bonos de la Agenda",
+        "seccion": "Agenda",
+        "evidencia": "Acciones recurrentemente lentas en 3 de 5 versiones analizadas"
       }
     ]
   }
