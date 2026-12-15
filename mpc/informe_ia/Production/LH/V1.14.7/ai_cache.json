@@ -1,94 +1,100 @@
 {
-  "hash": "d1b1c6426b48fda8f7a59c2627a6e136ef45cf3a149df66af890dfa3a1ea9ff8",
+  "hash": "019ed3fca7d6bf4e8da9ee8f5cbab65d80078d5639c60d7209ba2bc596659fe6",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 de MPC muestra una evolución general positiva con mejoras notables en Mi dinero (+70.5%) y Mis operaciones (+77.2%). Sin embargo, la sección Rendimiento acumula una tendencia negativa sostenida durante 3 versiones y presenta picos críticos en acciones puntuales. Esto requiere atención para evitar degradaciones mayores en la experiencia de usuario de portfolios.",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra mejoras significativas globales en secciones clave como Mi dinero (-70.8%) y Mis operaciones (-77.6%), alcanzando un UX health score de 92. Sin embargo, la sección Rendimiento acumula 3 versiones de degradación sostenida y registra picos críticos en acciones puntuales que requieren intervención.",
     "escalar": {
-      "titulo": "Degradación crítica en acciones de Rendimiento y Mis depositarios",
-      "detalle": "La acción 'Portfolio RE Mercado: Segundo ingreso a la carta de rendimiento' saltó de 0.92s a 25.55s (+2677%) y 'Deseleccionar la cuenta Schroders' alcanzó 24.94s (+178.8%), afectando la fluidez operativa."
+      "titulo": "Degradaciones severas en acciones de Rendimiento y Mis depositarios",
+      "detalle": "La acción Portfolio RE Mercado: Segundo ingreso a la carta de rendimiento saltó un +2024.4% (de 0.92s a 19.55s) y la acción de Deseleccionar cuenta Schroders en Mis depositarios aumentó un +132.9% llegando a 20.86s."
     },
     "investigar": {
-      "titulo": "Anomalía de rendimiento en cartas de rendimiento de portfolios",
-      "detalle": "Investigar el motivo por el cual los segundos ingresos a cartas de rendimiento con método MWR sufren incrementos desproporcionados de tiempo en V1.14.7 frente a V1.14.0."
+      "titulo": "Salto abrupto reciente en la carta de rendimiento de RE Mercado",
+      "detalle": "El P95 de la acción de rendimiento en V1.14.7 subió a 19.55s desde los 0.92s registrados en V1.14.0, representando una anomalía crítica en la sección."
     },
     "optimizar": {
-      "titulo": "Optimización de tiempos en consulta de costos históricos y Mi dinero",
-      "detalle": "El nuevo flujo de cambio a base de costo histórico en Resultado muestra un P95 elevado de hasta 48.26s en portfolios específicos, representando una oportunidad crítica de mejora."
+      "titulo": "Oportunidad de consolidar la mejora en Mi dinero y Mis operaciones",
+      "detalle": "Mi dinero redujo su P95 histórico de 82.57s a 24.09s y Mis operaciones bajó a 5.51s, demostrando que las optimizaciones de backend/frontend son altamente efectivas y replicables."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "El P95 global mejoró drásticamente pasando de 82.57s a 24.34s (+70.5%).",
-        "evidencia": "P95 mejoró de 82.57s a 24.34s (+70.5%)"
+        "descripcion": "El P95 actual mejoró drásticamente respecto al histórico pasando de 82.57s a 24.09s (+70.8%).",
+        "evidencia": "P95 mejoró de 82.57s a 24.09s (+70.8%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "Reducción significativa del P95 global de 24.58s a 5.61s (+77.2%).",
-        "evidencia": "P95 mejoró de 24.58s a 5.61s (+77.2%)"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Rendimiento",
-        "descripcion": "Salto abrupto y crítico en la acción de segundo ingreso a la carta de rendimiento MWR.",
-        "evidencia": "P95 empeoró de 0.92s a 25.55s (+2677%) en V1.14.7"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Mis depositarios",
-        "descripcion": "Degradación severa en la acción de deselección de cuenta Schroders.",
-        "evidencia": "P95 empeoró de 8.96s a 24.94s (+178.4%) en V1.14.7"
+        "descripcion": "El P95 actual se redujo significativamente frente a la línea base histórica de 24.58s a 5.51s (+77.6%).",
+        "evidencia": "P95 mejoró de 24.58s a 5.51s (+77.6%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "Tendencia sostenida de degradación en el P95 de la sección durante las últimas 3 versiones.",
-        "evidencia": "P95 aumentó consistentemente desde V1.13.4 (2.8s) hasta V1.14.7 (3.41s)"
+        "descripcion": "Se registra una tendencia sostenida de degradación durante 3 versiones consecutivas, con un P95 actual de 3.39s.",
+        "evidencia": "P95 aumentó en 3 versiones consecutivas desde V1.13.4 (2.8s a 3.39s)"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Rendimiento",
+        "descripcion": "Salto abrupto reciente en acción de rendimiento de RE Mercado entre V1.14.0 y V1.14.7.",
+        "evidencia": "P95 empeoró de 0.92s a 19.55s (+2024%) en V1.14.7"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Mis depositarios",
+        "descripcion": "Degradación crítica en la acción de deselección de cuenta Schroders.",
+        "evidencia": "P95 empeoró de 8.96s a 20.86s (+132.9%) en V1.14.7"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis portfolios",
+        "descripcion": "Mejora sostenida en la sección frente a la versión anterior con un P95 de 14.12s frente a 16.11s.",
+        "evidencia": "P95 mejoró de 16.11s a 14.12s (+12.3% vs versión anterior)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad del cálculo de tasas MWR al procesar múltiples flujos de fondos históricos en portfolios específicos.",
-          "Revisar si los cambios recientes en la gestión de estado de las cartas de rendimiento están generando re-renders innecesarios en el cliente.",
-          "Podría existir un cuello de botella en las consultas de backend al recuperar métricas de rendimiento por método MWR para portfolios inmobiliarios (RE)."
+          "Podría deberse a un incremento en la complejidad de los cálculos de MWR/TWR para portfolios específicos como RE Mercado en el cliente.",
+          "Revisar si existen cuellos de botella en las consultas al backend al solicitar series históricas desde principio de mes.",
+          "Podría estar relacionado con la renderización de nuevos componentes de grillas o cartas de rendimiento bajo demanda."
         ]
       },
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría estar relacionado con la sincronización de estados y llamadas asincrónicas al deseleccionar cuentas FCI específicas bajo gran volumen de datos.",
-          "Revisar si hay listeners de eventos duplicados al actualizar el contexto global del portfolio al remover depositarios."
+          "Podría deberse a cambios en la gestión de estados globales al deseleccionar cuentas con alto volumen de FCI asociados.",
+          "Revisar si se disparan múltiples llamadas redundantes al actualizar el filtrado de depositarios en la UI."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar la query o el motor de cálculo para el segundo ingreso a la carta de rendimiento MWR en portfolios RE.",
+        "accion": "Investigar y optimizar la consulta asociada al segundo ingreso de la carta de rendimiento en portfolios RE Mercado para mitigar el salto a 19.55s.",
         "seccion": "Rendimiento",
-        "evidencia": "Salto abrupto de 0.92s a 25.55s (+2677%) detectado en V1.14.7"
+        "evidencia": "Salto abrupto de +2024.4% (de 0.92s a 19.55s) en V1.14.7."
       },
       {
         "prioridad": "P1",
-        "accion": "Investigar el rendimiento del flujo de cambio a base de costo histórico para 'LH INVERSIONES SIN RE'.",
-        "seccion": "Resultado",
-        "evidencia": "Acción nueva con un P95 crítico de 48.26s"
+        "accion": "Auditar el flujo de deselección de cuentas de depositarios (Schroders RE FCI) para evitar bloqueos en el hilo principal del navegador.",
+        "seccion": "Mis depositarios",
+        "evidencia": "Incremento de P95 a 20.86s (+132.9% vs V1.14.0)."
       },
       {
         "prioridad": "P2",
-        "accion": "Revisar la gestión de eventos de UI al deseleccionar cuentas de depositarios como Schroders.",
-        "seccion": "Mis depositarios",
-        "evidencia": "Degradación del P95 de la acción a 24.94s (+178.8% vs histórico)"
+        "accion": "Monitorear la tendencia sostenida de degradación en la sección Rendimiento durante los próximos ciclos de release.",
+        "seccion": "Rendimiento",
+        "evidencia": "Tendencia negativa acumulada en las últimas 3 versiones (V1.13.4 a V1.14.7)."
       },
       {
         "prioridad": "P3",
-        "accion": "Monitorear la tendencia sostenida de la sección Rendimiento para prevenir futuras degradaciones acumulativas en el P95 general.",
-        "seccion": "Rendimiento",
-        "evidencia": "Incremento sostenido del P95 durante 3 versiones consecutivas desde V1.13.4"
+        "accion": "Documentar las prácticas de optimización aplicadas en Mi dinero y Mis operaciones para replicarlas en otras secciones del sistema.",
+        "seccion": "General",
+        "evidencia": "Mejoras superiores al 70% en los tiempos P95 de dichas secciones."
       }
     ]
   }
