@@ -1,83 +1,89 @@
 {
-  "hash": "6b903b4dff46a985c432cb6a51a826f8d69dd8056d122230cd0185e355200b42",
+  "hash": "40de2abc29849947b8096448f908f7047b0d6579fa2aa52f0a9c7f1e5e5c14c3",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.15.7 de MPC muestra una salud general sólida con un UX health score de 92 y mejoras significativas en secciones clave como Agenda y Resultado. Se observa una marcada reducción en los tiempos de respuesta comparado con el histórico y la versión anterior, destacando que ninguna sección supera el umbral crítico de rendimiento absoluto.",
+    "estado_general": "atencion",
+    "resumen_ejecutivo": "La versión V1.15.7 de MPC muestra una mejora generalizada en el rendimiento de secciones críticas como Agenda y Resultado, reduciendo sus tiempos P95 en un 71.7% y 42.6% respectivamente. Sin embargo, la sección de Rendimiento registra una leve degradación del 6.1% frente a su histórico, y se detectan comportamientos crónicos aislados en acciones de Agenda.",
     "escalar": {
-      "titulo": "Atención a acciones con comportamiento crónico en Agenda",
-      "detalle": "La acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia' presenta un comportamiento crónico, afectando el rendimiento en 3 de las últimas 5 versiones medidas."
+      "titulo": "Degradación puntual y comportamiento crónico en acciones de Agenda",
+      "detalle": "La acción de primer ingreso con tipo Bonos, estado Pendiente y filtro de 1 mes presenta un comportamiento crónico, superando en 3 de las últimas 5 versiones su media histórica en un 40% o más, con un P95 actual de 19.92s."
     },
     "investigar": {
-      "titulo": "Degradación puntual en la acción de deselección en Mis depositarios",
-      "detalle": "La acción 'Deseleccionar la cuenta Nación Bursátil (NB (Fondo Obra Social))' registró un salto abrupto del 132.0% en su P95 (de 1.22s en V1.15.0 a 2.83s en V1.15.7)."
+      "titulo": "Incremento de latencia en la sección Rendimiento y Mis depositarios",
+      "detalle": "Rendimiento muestra una degradación del 6.1% en su P95 actual (7.72s) y Mis depositarios registra una degradación inter-versión del 8.7% con acciones como la deselección de cuentas de Nación Bursátil subiendo un 132% respecto a V1.15.0."
     },
     "optimizar": {
-      "titulo": "Oportunidad de acelerar los tiempos en la sección Resultado y Home",
-      "detalle": "A pesar de las mejoras globales, el P95 actual de la sección Resultado se mantiene en 31.03s y Home en 26.73s, siendo las secciones operativas más pesadas para el usuario."
+      "titulo": "Optimización del tiempo de respuesta en Home y Resultado",
+      "detalle": "A pesar de las mejoras inter-versión, Home (26.73s) y Resultado (31.03s) continúan acumulando los mayores impactos absolutos en la plataforma, representando oportunidades clave para optimizar la carga inicial de portfolios."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "El P95 de la sección Agenda mejoró sustancialmente un 68.8% respecto a la versión anterior.",
-        "evidencia": "P95 mejoró de 39.63s a 12.36s en V1.15.7"
+        "descripcion": "El P95 general de Agenda mejoró un 68.8% respecto a la versión anterior (de 39.63s a 12.36s).",
+        "evidencia": "ej: P95 mejoró de 39.63s a 12.36s (+68.8%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "La sección Mis portfolios registró una mejora notable en su tiempo de respuesta comparado con la versión previa.",
-        "evidencia": "P95 mejoró de 26.1s a 19.14s (+26.7%)"
+        "descripcion": "El P95 de Mis portfolios mejoró un 26.7% en comparación con la versión anterior (de 26.1s a 19.14s).",
+        "evidencia": "ej: P95 mejoró de 26.1s to 19.14s (+26.7%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Resultado",
-        "descripcion": "La sección Resultado experimentó una reducción importante en su P95 respecto a la versión anterior.",
-        "evidencia": "P95 mejoró de 56.87s a 31.03s (+45.4%)"
+        "descripcion": "El P95 de Resultado se redujo un 45.4% frente a la versión anterior (de 56.87s a 31.03s).",
+        "evidencia": "ej: P95 mejoró de 56.87s to 31.03s (+45.4%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Rendimiento",
+        "descripcion": "El P95 de la sección Rendimiento aumentó un 6.1% frente a su valor histórico (de 7.28s a 7.72s).",
+        "evidencia": "ej: P95 degradó de 7.28s a 7.72s (-6.1%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Agenda",
-        "descripcion": "Acción con comportamiento crónico detectada en flujos de bonos pendientes.",
-        "evidencia": "Presenta P95 ≥40% sobre su media histórica en 3 de 5 versiones (P95 actual de 19.92s)"
+        "descripcion": "Acción con comportamiento crónico detectada en Agenda en 3 de las últimas 5 versiones medidas.",
+        "evidencia": "ej: P95 actual de 19.92s con 3 de 5 versiones ≥40% sobre la media histórica"
       }
     ],
     "causa_raiz": [
       {
-        "seccion": "Mis depositarios",
+        "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a cambios en la lógica de actualización de estados de cuentas al deseleccionar depositarios en la UI.",
-          "Revisar si existen llamadas síncronas adicionales al backend al modificar la selección de la cuenta Nación Bursátil.",
-          "Podría estar relacionado con la renderización condicional de componentes dependientes del depositario."
+          "Podría deberse a un incremento en el volumen de transacciones procesadas para los métodos MWR y TWR en periodos recientes.",
+          "Revisar si los cálculos de rentabilidad por tipo de portfolio (Fondo de Obra Social, FPC) generan mayor sobrecarga en el cliente.",
+          "Podría existir una mayor contención en consultas de series temporales de rendimiento al cambiar de filtros temporales."
         ]
       },
       {
-        "seccion": "Agenda",
+        "seccion": "Resultado",
         "hipotesis": [
-          "Podría deberse a la complejidad en el filtrado de grandes volúmenes de instrumentos de renta fija con estado pendiente.",
-          "Revisar si los índices en la base de datos para consultas con rangos de fechas de 1 mes requieren optimización.",
-          "Podría haber sobrecarga en la serialización de datos de la agenda al procesar múltiples estados simultáneamente."
+          "Revisar si los esquemas de valuación en múltiples monedas (ARS a USD MEP o TC Oficial) incrementan los tiempos de procesamiento en backend.",
+          "Podría deberse a cambios en la serialización de datos al consultar bases de costo iniciales para portfolios consolidados.",
+          "Podría existir una mayor demanda en el servicio de valuación de activos al alternar entre bases de costo histórico y actual."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Investigar la causa raíz de la degradación en la acción de deselección de cuentas en Mis depositarios.",
-        "seccion": "Mis depositarios",
-        "evidencia": "Salto abrupto del 132.0% en la acción de deselección de la cuenta Nación Bursátil entre V1.15.0 y V1.15.7."
+        "accion": "Investigar y optimizar las consultas subyacentes de la acción de Agenda con comportamiento crónico (Bonos, Pendiente, 1 mes hacia atrás).",
+        "seccion": "Agenda",
+        "evidencia": "Acción con comportamiento crónico presente en 3 de las últimas 5 versiones con P95 actual de 19.92s."
       },
       {
         "prioridad": "P2",
-        "accion": "Optimizar las consultas y el procesamiento de datos para la visualización de bonos pendientes en Agenda.",
-        "seccion": "Agenda",
-        "evidencia": "La acción registra un comportamiento crónico afectando el rendimiento en 3 de las últimas 5 versiones."
+        "accion": "Revisar los tiempos de respuesta en la sección Rendimiento, enfocándose en los filtros de corto plazo (Desde principio de mes / Último mes con MWR).",
+        "seccion": "Rendimiento",
+        "evidencia": "Degradación del 6.1% en el P95 global de la sección comparado con el histórico."
       },
       {
         "prioridad": "P3",
-        "accion": "Monitorear la estabilidad de los tiempos de carga en las secciones Home y Resultado para asegurar la tendencia de mejora.",
-        "seccion": "Home",
-        "evidencia": "Aunque mejoraron, sus P95 se mantienen elevados (26.73s y 31.03s respectivamente) impactando la experiencia general."
+        "accion": "Monitorear la estabilidad en Mis depositarios tras el incremento de latencia en la acción de deselección de cuentas de Nación Bursátil.",
+        "seccion": "Mis depositarios",
+        "evidencia": "Salto abrupto inter-versión del 132.0% (de 1.22s a 2.83s) en la deselección de cuenta NB."
       }
     ]
   }
