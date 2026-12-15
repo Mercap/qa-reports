@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CFI: Testing V1.15.7 vs Producción V1.14.7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#f4f6f6; --surface:#fcfcfb; --fg:#151c1b; --muted:#5a6866; --line:#dde3e2; --grid:#e8ecec;
+  --worse:#c2312f; --worse-soft:#f6dcda; --same:#b3bdbb; --better:#2e7d4f; --better-soft:#dcefe3; --old:#9aa6a4; --prod:#5a6866;
+  --tip-bg:#151c1b; --tip-fg:#f4f6f6;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101615; --surface:#1a1a19; --fg:#f0efec; --muted:#c3c2b7; --line:#2c3433; --grid:#262d2c;
+  --worse:#ef6f62; --worse-soft:#3a1d19; --same:#5b6462; --better:#5cc08a; --better-soft:#16291e; --old:#7d8987; --prod:#c3c2b7; --tip-bg:#f0efec; --tip-fg:#151c1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101615; --surface:#1a1a19; --fg:#f0efec; --muted:#c3c2b7; --line:#2c3433; --grid:#262d2c;
+  --worse:#ef6f62; --worse-soft:#3a1d19; --same:#5b6462; --better:#5cc08a; --better-soft:#16291e; --old:#7d8987; --prod:#c3c2b7; --tip-bg:#f0efec; --tip-fg:#151c1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.45;padding:24px max(16px,4vw) 56px;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;display:grid;gap:16px}
+.eyebrow{font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.04em}
+.verdict{background:var(--better-soft);border:1px solid var(--better);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.verdict .big{font:700 clamp(24px,4.6vw,34px)/1.1 var(--f-head);color:var(--better);display:flex;align-items:center;gap:10px;text-wrap:balance}
+.verdict .big svg{flex:none}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.kp div{display:grid;gap:2px}
+.kp .n{font:600 22px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kp .n small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.kp .l{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+h2{font:600 18px var(--f-head);margin:0;display:flex;align-items:center;gap:6px;text-wrap:balance}
+.q{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 11px/1 var(--f-mono);cursor:help;display:inline-grid;place-items:center;padding:0;flex:none}
+.q:hover,.q:focus-visible{color:var(--fg);border-color:var(--fg);outline:none}
+.split{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px}
+.split div{display:grid;place-items:center;color:#fff;font:600 13px var(--f-mono);min-width:0;cursor:help}
+.split div:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto;min-width:440px}
+.chart text{fill:var(--muted);font:12.5px var(--f-body)}
+.chart .lab{fill:var(--fg)}
+.chart .val{fill:var(--fg);font:600 12px var(--f-mono)}
+.chart .gl{stroke:var(--grid)}
+.chart .zero{stroke:var(--muted)}
+.hit:focus{outline:none}
+.hit:focus .m{stroke:var(--fg);stroke-width:1.5}
+.foot{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.foot a{color:var(--fg)}
+#tip{position:fixed;z-index:20;max-width:300px;background:var(--tip-bg);color:var(--tip-fg);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#tip b{font-family:var(--f-mono)}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font:600 12.5px var(--f-body);color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+td.num{font-family:var(--f-mono);font-size:12.5px}
+td.up{color:var(--worse);font-weight:600}td.down{color:var(--better);font-weight:600}td.flat{color:var(--muted)}
+tr.tot td{font-weight:600;border-top:2px solid var(--line);border-bottom:0}
+td .sec{display:block;font:500 11.5px var(--f-body);color:var(--muted);margin-top:1px}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font:600 11.5px var(--f-body)}
+.chip.mej{background:var(--better-soft);color:var(--better)}.chip.deg{background:var(--worse-soft);color:var(--worse)}.chip.est{background:var(--grid);color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.verdict.bad{background:var(--worse-soft);border-color:var(--worse)}.verdict.bad .big{color:var(--worse)}
+.chip.ale{background:var(--worse);color:#fff}
+</style></head><body>
+<div class="wrap">
+  <span class="eyebrow" id="eyebrow"></span>
+  <section class="verdict" id="verdict" aria-label="Veredicto">
+    <div class="big" id="big"></div>
+    <div class="kp" id="kp"></div>
+  </section>
+
+  <section class="card">
+    <h2>P95 por sección: cuánto cambia en Testing <button class="q" data-tip="Mismo criterio que el reporte diario de métricas: P95 de los tiempos de todas las acciones de la sección, en todas las corridas de la versión. Mejora o degradación = más de 5 % de diferencia; alerta = empeora 15 % o más. Login queda afuera. Solo entran las acciones medidas en los dos ambientes.">?</button></h2>
+    <div class="legend"><span><i class="sw" style="background:var(--better)"></i>Mejora (más de 5 % menos)</span><span><i class="sw" style="background:var(--same)"></i>Estable (±5 %)</span><span><i class="sw" style="background:var(--worse)"></i>Degradación (más de 5 % más)</span></div>
+    <div class="chart" id="c-sec"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tabla de P95 por sección <button class="q" id="q-tabla" data-tip="">?</button></h2>
+    <div class="scroll"><table id="t-sec"><thead><tr><th>Sección</th><th>Acciones</th><th>Corridas Prod / Testing</th><th id="th-p">P95 Producción</th><th id="th-t">P95 Testing</th><th>Variación</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="nota-tabla"></p>
+  </section>
+
+  <section class="card" id="card-mej">
+    <h2>Secciones que mejoraron <button class="q" data-tip="P95 más de 5 % menor en Testing que en Producción. Barra gris: Producción; verde: Testing.">?</button></h2>
+    <div class="legend"><span><i class="sw" style="background:var(--old)"></i>Producción</span><span><i class="sw" style="background:var(--better)"></i>Testing</span></div>
+    <div class="chart" id="c-mej"></div>
+  </section>
+
+  <section class="card" id="card-emp">
+    <h2>Secciones que empeoraron o se mantienen <button class="q" data-tip="Degradación = P95 más de 5 % mayor en Testing (rojo). Estable = dentro de ±5 % (gris oscuro).">?</button></h2>
+    <div class="legend"><span><i class="sw" style="background:var(--old)"></i>Producción</span><span><i class="sw" style="background:var(--worse)"></i>Testing, degradación</span><span><i class="sw" style="background:var(--prod)"></i>Testing, estable</span></div>
+    <div class="chart" id="c-emp"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="h-split"></h2>
+    <div class="split" id="split"></div>
+    <div class="legend"><span><i class="sw" style="background:var(--better)"></i>Mejora</span><span><i class="sw" style="background:var(--same)"></i>Estable</span><span><i class="sw" style="background:var(--worse)"></i>Degradación</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Dónde más difieren <button class="q" data-tip="P95 de cada acción. Las 3 que más bajan (en ms) y las 3 que más empeoran (en %) entre las que tardan más de 1,5 s en Producción. La barra gris es el rango de Producción (corrida más rápida a más lenta).">?</button></h2>
+    <div class="legend"><span><i class="sw" style="background:var(--grid);outline:1px solid var(--line)"></i>Rango de Producción</span><span><i class="sw" style="background:var(--prod)"></i>P95 Producción</span><span><i class="sw" style="background:var(--better)"></i>Testing mejora</span><span><i class="sw" style="background:var(--worse)"></i>Testing empeora</span></div>
+    <div class="chart" id="c-top"></div>
+  </section>
+
+  <section class="card">
+    <h2>Las acciones más lentas, en los dos ambientes <button class="q" id="q-slow" data-tip="">?</button></h2>
+    <div class="legend"><span><i class="sw" style="background:var(--grid);outline:1px solid var(--line)"></i>Rango de Producción</span><span><i class="sw" style="background:var(--prod)"></i>P95 Producción</span><span><i class="sw" style="background:var(--better)"></i>Testing mejora</span><span><i class="sw" style="background:var(--worse)"></i>Testing empeora</span></div>
+    <div class="chart" id="c-slow"></div>
+  </section>
+
+  <div class="foot"><span id="foot-txt"></span><button class="q" id="q-foot" data-tip="">?</button><a id="docx-link" hidden>Descargar .docx (para Redmine)</a></div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const D={"cliente": "CFI", "tv": "V1.15.7", "pv": "V1.14.7", "rv": "V1.14.7", "comments": "", "generado": "15/12/2026 18:47", "sla": 60000, "corridas": {"prod": 18, "prod_desde": "2026-10-22T13:37", "prod_hasta": "2026-12-15T08:24", "test": 5, "test_ts": ["2026-12-14T15:49", "2026-12-14T16:37", "2026-12-14T17:33", "2026-12-14T18:21", "2026-12-15T15:46"], "ref": 3}, "sec": [{"s": "Agenda", "p": 57608, "t": 8170, "p50p": 1054, "p50t": 1050, "n": 56, "ref": 38332, "rp": 15, "rt": 4, "acc": ["Segundo ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia atras", 173694, 16918]}, {"s": "Home", "p": 28298, "t": 26730, "p50p": 18491, "p50t": 17779, "n": 17, "ref": 26116, "rp": 18, "rt": 3, "acc": ["Segundo ingreso al portfolio Fondo de Obra Social desde el Home", 23663, 16145]}, {"s": "Mis depositarios", "p": 3260, "t": 3311, "p50p": 1624, "p50t": 1534, "n": 28, "ref": 3058, "rp": 18, "rt": 4, "acc": ["Seleccionar la cuenta ICBC (ICBC - FONDO DE GARANTÍA)", 4842, 2557]}, {"s": "Mis operaciones", "p": 7525, "t": 5438, "p50p": 3588, "p50t": 4346, "n": 8, "ref": 5905, "rp": 18, "rt": 4, "acc": ["Primer ingreso: Filtro de 1 mes de operaciones", 8396, 4957]}, {"s": "Mis portfolios", "p": 22868, "t": 19138, "p50p": 13388, "p50t": 12410, "n": 16, "ref": 21771, "rp": 18, "rt": 3, "acc": ["Primer ingreso al menú Mis portfolios", 19872, 12105]}, {"s": "Rendimiento", "p": 7131, "t": 7723, "p50p": 1278, "p50t": 1363, "n": 182, "ref": 6498, "rp": 18, "rt": 4, "acc": ["Portfolio Total: Segundo ingreso a la carta de rendimiento Desde el inicio con método MWR", 15612, 24350]}, {"s": "Resultado", "p": 53124, "t": 31027, "p50p": 14594, "p50t": 8274, "n": 36, "ref": null, "rp": 5, "rt": 4, "acc": ["Cambio a base de costo histórico del portfolio Consolidado CFI", 60530, 22524]}], "global": [20616, 19173, 343], "split": {"mej": 236, "est": 54, "deg": 53, "alerta": 38}, "top": [["Agenda", "Segundo ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia atras", 173694, 16918, 57559, 185766, 91889], ["Agenda", "Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia atras", 155121, 19919, 54816, 184306, 92630], ["Agenda", "Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente", 107767, 12001, 30824, 121691, 48296], ["Rendimiento", "Portfolio CFI: Primer ingreso a la carta de rendimiento Desde principio de año con método MWR", 1906, 3803, 1525, 1907, 1962], ["Mis depositarios", "Deseleccionar la cuenta Nación Bursátil (NB (Fondo Obra Social))", 1553, 2828, 737, 1702, 1595], ["Agenda", "Primer ingreso: Tipo de instrumento Operaciones a plazo, estado: Cobrado, Concepto: Vencimiento, fecha: 3 meses hacia atras", 2118, 3375, 1671, 2156, 1760]], "slow": [["Resultado", "Primer ingreso al portfolio CFI base de costo a inicio de periodo", 60939, 37288, 46204, 62012, null], ["Resultado", "Cambio de esquema de valuación del portfolio CFI a ARS - USD MEP", 49885, 33703, 41381, 49959, null], ["Resultado", "Cambio de esquema de valuación del portfolio CFI a ARS - TC Oficial", 52708, 31027, 37428, 53123, null], ["Home", "Segundo ingreso al portfolio Consolidado CFI desde el Home", 30890, 28726, 22207, 31046, 25654], ["Home", "Primer ingreso al portfolio Consolidado CFI desde el Home", 30601, 28185, 23269, 30715, 28139], ["Resultado", "Cambio de esquema de valuación del portfolio CFI a ARS - TC BNA", 53509, 25582, 38463, 55707, null], ["Resultado", "Cambio de esquema de valuación del portfolio Consolidado CFI a ARS - USD MEP", 53097, 25558, 38549, 54179, null], ["Resultado", "Primer ingreso al portfolio Consolidado CFI base de costo a inicio de periodo", 55286, 24142, 38137, 56633, null]], "sla_prod": 6, "sla_test": 0, "solo_testing": 11, "solo_prod_secs": ["Mi dinero"], "docx": "Comparativa_CFI_Testing_V1.15.7_vs_Produccion_V1.14.7.docx"};
+const NS='http://www.w3.org/2000/svg';
+const nf=v=>Math.round(v).toLocaleString('es-AR');
+const ms=v=>nf(v)+' ms';
+const sg=(v,d=1)=>(v/1000).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d})+' s';
+const rel=(a,b)=>(b-a)/a;
+const var_=(a,b)=>{const p=Math.round(100*Math.abs(b-a)/a);return rel(a,b)<=-0.05?`mejora ${p} %`:rel(a,b)>=0.05?`empeora ${p} %`:`estable (${b>=a?'+':'−'}${p} %)`};
+const est=(a,b)=>rel(a,b)<=-0.05?['Mejora','mej']:rel(a,b)>=0.15?['Alerta','ale']:rel(a,b)>=0.05?['Degradación','deg']:['Estable','est'];
+const colOf=(a,b)=>rel(a,b)<=-0.05?'var(--better)':rel(a,b)>=0.05?'var(--worse)':'var(--same)';
+const fd=ts=>ts.slice(8,10)+'/'+ts.slice(5,7);
+const TV='Testing '+D.tv, PV='Producción '+D.pv, RV=D.rv?'Testing '+D.rv:null;
+const refTxt=v=>v==null?'sin medición':ms(v);
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const tip=document.getElementById('tip');
+function show(lines,x,y){tip.replaceChildren();lines.forEach(([s,b])=>{const d=document.createElement('div');if(b){const bb=document.createElement('b');bb.textContent=b;d.append(bb,' ')}d.append(s);tip.appendChild(d)});tip.classList.add('on');const r=tip.getBoundingClientRect();let L=x+12,T=y+14;if(L+r.width>innerWidth-8)L=x-r.width-12;if(T+r.height>innerHeight-8)T=y-r.height-12;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'}
+function hide(){tip.classList.remove('on')}
+function bind(n,lines){n.addEventListener('pointermove',e=>show(lines,e.clientX,e.clientY));n.addEventListener('pointerleave',hide);n.addEventListener('focus',()=>{const r=n.getBoundingClientRect();show(lines,r.left,r.bottom)});n.addEventListener('blur',hide);n.addEventListener('click',()=>{const r=n.getBoundingClientRect();show(lines,r.left,r.bottom)})}
+const SEC=D.sec.slice();
+const sr=s=>rel(s.p,s.t);
+const C=D.corridas;
+
+/* ---- textos ---- */
+document.getElementById('eyebrow').textContent=`MPC · ${D.cliente.toUpperCase()} · TESTING ${D.tv} VS PRODUCCIÓN ${D.pv} · CRITERIO DEL REPORTE DIARIO (P95) · ${D.generado}${D.comments?' · '+D.comments:''}`;
+const mej=SEC.filter(s=>sr(s)<=-0.05),deg=SEC.filter(s=>sr(s)>=0.05).sort((a,b)=>sr(b)-sr(a)),ale=deg.filter(s=>sr(s)>=0.15);
+let big=`${D.tv} en Testing mejora el P95 de ${mej.length} de ${SEC.length} secciones`;
+if(deg.length){big+='; '+deg.map(s=>`${s.s} empeora un ${Math.round(100*sr(s))} %${sr(s)>=0.15?' (alerta)':''}`).join(', ')}else big+=' y ninguna empeora';
+const bigEl=document.getElementById('big');
+const up=mej.length>=deg.length;
+bigEl.innerHTML=`<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="${up?'M12 20V7M6 13l6-6 6 6':'M12 4v13M6 11l6 6 6-6'}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+bigEl.append(big);
+if(ale.length)document.getElementById('verdict').classList.add('bad');
+
+const kp=document.getElementById('kp');
+const kpi=(n,small,label,tipTxt)=>{const d=document.createElement('div');const a=document.createElement('span');a.className='n';a.textContent=n+' ';const sm=document.createElement('small');sm.textContent=small;a.appendChild(sm);const l=document.createElement('span');l.className='l';l.textContent=label+' ';const q=document.createElement('button');q.className='q';q.textContent='?';q.dataset.tip=tipTxt;l.appendChild(q);d.append(a,l);kp.appendChild(d)};
+[...ale,...SEC.filter(s=>!ale.includes(s)).sort((a,b)=>Math.abs(b.t-b.p)-Math.abs(a.t-a.p))].slice(0,3).forEach(s=>{
+ let t=`P95 de ${s.s}: ${ms(s.p)} en ${PV} y ${ms(s.t)} en ${TV} (${s.n} acciones; corridas ${s.rp} / ${s.rt}). La acción que más cambia: ${s.acc[0]}, ${ms(s.acc[1])} → ${ms(s.acc[2])}.`;
+ if(s.ref!=null)t+=` En ${RV} el P95 de la sección era ${ms(s.ref)}: ${Math.abs(rel(s.ref,s.t))<0.05?'casi igual que ahora, así que el cambio parece más del ambiente que de la versión':'la diferencia con Producción no es solo del ambiente'}.`;
+ kpi(`${sg(s.p)} → ${sg(s.t)}`,var_(s.p,s.t),s.s+(sr(s)>=0.15?', en alerta':''),t)});
+kpi(`${sg(D.global[0])} → ${sg(D.global[1])}`,var_(D.global[0],D.global[1]),'P95 global',`P95 de los tiempos de las ${D.global[2]} acciones comparadas, todas juntas. Acciones con P95 sobre el SLA de ${sg(D.sla,0)}: ${D.sla_prod} en Producción y ${D.sla_test} en Testing.`);
+
+document.getElementById('th-p').textContent='P95 '+PV;document.getElementById('th-t').textContent='P95 '+TV;
+document.getElementById('q-tabla').dataset.tip=`P95 en segundos, como en el reporte diario; debajo, entre paréntesis, en ms. ${PV}: ${C.prod} corridas del ${fd(C.prod_desde)} al ${fd(C.prod_hasta)}. ${TV}: ${C.test} corridas. Solo las ${D.global[2]} acciones que existen en los dos ambientes${D.solo_testing?` (Testing mide además ${D.solo_testing} que quedan fuera)`:''}.`;
+document.getElementById('nota-tabla').textContent=C.test<5?`Con ${C.test} ${C.test===1?'corrida':'corridas'} en Testing, el P95 de cada acción queda muy cerca de su peor corrida; el de la sección es más estable porque junta todas sus acciones.`:'';
+const S=D.split,tot=S.mej+S.est+S.deg;
+const hs=document.getElementById('h-split');hs.textContent=`${tot} acciones comparadas por su P95 `;const qs=document.createElement('button');qs.className='q';qs.textContent='?';qs.dataset.tip=`Estado de cada acción con el criterio del reporte diario: P95 de la acción en cada ambiente, mejora o degradación = más de 5 %. De las ${S.deg} que empeoran, ${S.alerta} lo hacen 15 % o más (alerta).`;hs.appendChild(qs);
+document.getElementById('q-slow').dataset.tip=`Las ${D.slow.length} acciones con mayor P95 en los dos ambientes (se ordena por el menor de los dos): siguen siendo las más pesadas aunque bajen. La barra gris es el rango de Producción. SLA del reporte diario: ${sg(D.sla,0)}.`;
+const testFechas=[...new Set(C.test_ts.map(fd))].join(', ');
+document.getElementById('foot-txt').textContent=`${TV}: ${C.test} corridas (${testFechas}) · ${PV}: ${C.prod} corridas (${fd(C.prod_desde)} al ${fd(C.prod_hasta)})${RV?` · Referencia del ambiente: ${RV} (${C.ref} corridas)`:''}`;
+const corrDist=SEC.filter(s=>s.rp!==C.prod||s.rt!==C.test).map(s=>`${s.s} ${s.rp} / ${s.rt}`);
+document.getElementById('q-foot').dataset.tip=`Ambiente y versión son distintos, así que cada diferencia mezcla los dos efectos${RV?`; ${RV} sirve de referencia del ambiente y aparece en los tooltips`:''}. Login queda fuera, como en el reporte diario.${corrDist.length?` Secciones con otra cantidad de corridas (Prod / Testing): ${corrDist.join(', ')}.`:''}${D.solo_prod_secs.length?` Secciones que Testing no midió: ${D.solo_prod_secs.join(', ')}.`:''} Generado por el workflow de performance.`;
+if(D.docx){const a=document.getElementById('docx-link');a.href=encodeURIComponent(D.docx);a.setAttribute('download',D.docx);a.hidden=false}
+document.querySelectorAll('.q').forEach(b=>{b.setAttribute('aria-label',b.dataset.tip);bind(b,[[b.dataset.tip]])});
+
+/* ---- split ---- */
+const sp=document.getElementById('split');
+[['Mejora',S.mej,'--better'],['Estable',S.est,'--same'],['Degradación',S.deg,'--worse']].forEach(([l,v,c])=>{if(!v)return;const d=document.createElement('div');d.style.flex=String(v);d.style.background=`var(${c})`;d.tabIndex=0;d.textContent=v/tot>0.07?`${v} · ${Math.round(100*v/tot)} %`:String(v);d.setAttribute('aria-label',`${l}: ${v} de ${tot}`);bind(d,[[l],[`${v} de ${tot} acciones (${Math.round(100*v/tot)} %)`]]);sp.appendChild(d)});
+
+/* ---- % por sección ---- */
+(function(){const rows=SEC.slice().sort((a,b)=>sr(a)-sr(b));const mn=Math.min(...rows.map(sr)),mx=Math.max(...rows.map(sr));
+ const lo=Math.min(-0.25,Math.floor((mn-0.05)*4)/4),hi=Math.max(0.3,Math.ceil((mx+0.05)*4)/4);
+ const W=720,lab=140,bw=300,rowH=40,y0=8,x=v=>lab+(v-lo)/(hi-lo)*bw,H=y0+rows.length*rowH+24;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Variación del P95 por sección, ${TV} contra ${PV}`});
+ el('rect',{x:x(-0.05),y:y0,width:x(0.05)-x(-0.05),height:H-30-y0+8,fill:'var(--grid)'},svg);
+ const ticks=[];for(let t=Math.ceil(lo*4)/4;t<=hi+1e-9;t+=0.25)ticks.push(Math.round(t*100)/100);
+ ticks.forEach(t=>{if(Math.abs(t-0.15)<0.06&&t!==0)return;el('line',{x1:x(t),x2:x(t),y1:y0,y2:H-22,class:t?'gl':'zero'},svg);const tt=el('text',{x:x(t),y:H-6,'text-anchor':'middle'},svg);tt.textContent=t?`${t>0?'+':'−'}${Math.abs(Math.round(t*100))} %`:'0'});
+ el('line',{x1:x(0.15),x2:x(0.15),y1:y0,y2:H-22,class:'gl','stroke-dasharray':'3 3'},svg);const ta=el('text',{x:x(0.15)+4,y:H-6,'text-anchor':'start'},svg);ta.textContent='+15 % alerta';
+ rows.forEach((s,i)=>{const y=y0+i*rowH,d=sr(s);const t=el('text',{x:lab-10,y:y+23,'text-anchor':'end',class:'lab'},svg);t.textContent=s.s;
+  const g=el('g',{class:'hit',tabindex:0},svg);
+  el('rect',{x:Math.min(x(0),x(d)),y:y+10,width:Math.max(2,Math.abs(x(d)-x(0))),height:18,rx:3,fill:colOf(s.p,s.t),'fill-opacity':.8,class:'m'},g);
+  const vx=Math.max(x(0),x(d),x(0.15))+8;
+  const v=el('text',{x:vx,y:y+23,class:'val'},g);v.textContent=`${sg(s.p)} → ${sg(s.t)}`;
+  const c=el('text',{x:vx+128,y:y+23},g);c.textContent=var_(s.p,s.t);
+  el('rect',{x:lab,y:y+4,width:W-lab,height:30,fill:'transparent'},g);
+  bind(g,[[s.s],[`P95 ${PV} → ${TV}`,`${ms(s.p)} → ${ms(s.t)}`],['variación',var_(s.p,s.t)],['P50',`${ms(s.p50p)} → ${ms(s.p50t)}`],...(RV?[[`P95 ${RV} (referencia)`,refTxt(s.ref)]]:[]),['corridas Prod / Testing',`${s.rp} / ${s.rt}`],['acciones',String(s.n)]])});
+ document.getElementById('c-sec').appendChild(svg)})();
+
+/* ---- tabla ---- */
+(function(){const tb=document.querySelector('#t-sec tbody');const rows=SEC.slice().sort((a,b)=>b.p-a.p);
+ const td=(txt,cls,sub)=>{const c=document.createElement('td');if(txt instanceof Node)c.appendChild(txt);else c.textContent=txt;if(cls)c.className=cls;if(sub){const s=document.createElement('span');s.className='sec';s.textContent=sub;c.appendChild(s)}return c};
+ const add=(name,n,runs,a,b,isTot)=>{const tr=document.createElement('tr');if(isTot)tr.className='tot';const k=rel(a,b)<=-0.05?'down':rel(a,b)>=0.05?'up':'flat';const [e,ec]=est(a,b);const ch=document.createElement('span');ch.className='chip '+ec;ch.textContent=e;
+  tr.append(td(name),td(String(n),'num'),td(runs,'num'),td(sg(a,2),'num',`(${ms(a)})`),td(sg(b,2),'num',`(${ms(b)})`),td(var_(a,b),'num '+k),td(ch));tb.appendChild(tr)};
+ rows.forEach(s=>add(s.s,s.n,`${s.rp} / ${s.rt}`,s.p,s.t,false));
+ add('Global (todas las acciones)',D.global[2],`${C.prod} / ${C.test}`,D.global[0],D.global[1],true)})();
+
+/* ---- barras pareadas ---- */
+function pairs(id,rows){if(!rows.length){document.getElementById(id).closest('.card').hidden=true;return}
+ const W=720,lab=150,bw=380,rowH=54,y0=6,mx=Math.max(...rows.map(s=>Math.max(s.p,s.t))),x=v=>lab+v/mx*bw,H=y0+rows.length*rowH+4;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`P95 por sección, ${PV} y ${TV}`});
+ rows.forEach((s,i)=>{const y=y0+i*rowH,col=colOf(s.p,s.t)==='var(--same)'?'var(--prod)':colOf(s.p,s.t);
+  const t1=el('text',{x:lab-12,y:y+18,'text-anchor':'end',class:'lab'},svg);t1.textContent=s.s;
+  const t2=el('text',{x:lab-12,y:y+34,'text-anchor':'end'},svg);t2.textContent=var_(s.p,s.t);
+  const g=el('g',{class:'hit',tabindex:0},svg);
+  el('rect',{x:lab,y:y+6,width:Math.max(2,x(s.p)-lab),height:16,rx:3,fill:'var(--old)',class:'m'},g);
+  el('rect',{x:lab,y:y+25,width:Math.max(2,x(s.t)-lab),height:16,rx:3,fill:col,class:'m'},g);
+  const v1=el('text',{x:x(s.p)+8,y:y+19,class:'val'},g);v1.textContent=`${sg(s.p,2)} (${ms(s.p)})`;
+  const v2=el('text',{x:x(s.t)+8,y:y+38,class:'val'},g);v2.textContent=`${sg(s.t,2)} (${ms(s.t)})`;
+  el('rect',{x:lab,y:y+2,width:W-lab,height:44,fill:'transparent'},g);
+  bind(g,[[s.s],['P95 '+PV,ms(s.p)],['P95 '+TV,ms(s.t)],['variación',var_(s.p,s.t)],['acciones',String(s.n)]])});
+ document.getElementById(id).appendChild(svg)}
+pairs('c-mej',SEC.filter(s=>sr(s)<=-0.05).sort((a,b)=>sr(a)-sr(b)));
+pairs('c-emp',SEC.filter(s=>sr(s)>-0.05).sort((a,b)=>sr(b)-sr(a)));
+
+/* ---- dumbbell de acciones ---- */
+const nice=m=>{const p=Math.pow(10,Math.floor(Math.log10(m))),f=m/p;const st=(f<=2?0.5:f<=5?1:2)*p;return [Math.ceil(m/st)*st,st]};
+function dumb(id,DATA,aria){if(!DATA.length){document.getElementById(id).closest('.card').hidden=true;return}
+ const [max,step]=nice(Math.max(...DATA.map(r=>Math.max(r[2],r[3],r[5]))));const ticks=[];for(let t=0;t<=max+1e-6;t+=step)ticks.push(t);
+ const W=720,lab=290,bw=290,rowH=58,y0=6,x=v=>lab+v/max*bw,H=y0+DATA.length*rowH+24;
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':aria});
+ ticks.forEach(t=>{el('line',{x1:x(t),x2:x(t),y1:y0,y2:H-22,class:'gl'},svg);const tt=el('text',{x:x(t),y:H-6,'text-anchor':'middle'},svg);tt.textContent=t?nf(t):'0 ms'});
+ DATA.forEach(([s,a,p,t,mn,mx,r],i)=>{const y=y0+i*rowH+20,col=t<p?'var(--better)':'var(--worse)';const t1=el('text',{x:lab-10,y:y-3,'text-anchor':'end',class:'lab'},svg);t1.textContent=a.length>42?a.slice(0,41)+'…':a;const t2=el('text',{x:lab-10,y:y+12,'text-anchor':'end'},svg);t2.textContent=s;
+  const g=el('g',{class:'hit',tabindex:0},svg);
+  el('rect',{x:x(mn),y:y-5,width:Math.max(2,x(mx)-x(mn)),height:10,rx:5,fill:'var(--grid)',stroke:'var(--line)'},g);
+  el('circle',{cx:x(p),cy:y,r:6,fill:'var(--prod)',stroke:'var(--surface)','stroke-width':2,class:'m'},g);
+  el('circle',{cx:x(t),cy:y,r:6,fill:col,stroke:'var(--surface)','stroke-width':2,class:'m'},g);
+  const v=el('text',{x:Math.min(W-90,Math.max(x(mx),x(t),x(p))+10),y:y+4,class:'val'},g);v.textContent=var_(p,t);
+  const dt=el('text',{x:lab+4,y:y+24},g);const d1=el('tspan',{},dt);d1.textContent=`P95 Prod ${ms(p)} (${sg(p)})  →  `;const d2=el('tspan',{fill:col,'font-weight':600},dt);d2.textContent=`Testing ${ms(t)} (${sg(t)})`;
+  el('rect',{x:lab,y:y-14,width:W-lab,height:44,fill:'transparent'},g);
+  bind(g,[[`${s} · ${a}`],['P95 '+PV,ms(p)],['Producción (rango)',`${ms(mn)} – ${ms(mx)}`],['P95 '+TV,ms(t)],...(RV?[[`P95 ${RV} (referencia)`,refTxt(r)]]:[]),['variación',var_(p,t)]])});
+ document.getElementById(id).appendChild(svg)}
+dumb('c-top',D.top,`Acciones con más diferencia de P95 entre ${TV} y ${PV}`);
+dumb('c-slow',D.slow,'Acciones con mayor P95 en los dos ambientes');
+}
+</script>
+</body></html>
