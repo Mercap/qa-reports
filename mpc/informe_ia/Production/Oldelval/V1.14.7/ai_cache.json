@@ -1,69 +1,75 @@
 {
-  "hash": "be5be046114f2576eb0ede0e9b2b5fe9b5ddade59fb41c12373800beef3a8106",
+  "hash": "519a0c7243ba7a7fa072cb70a172c55223e28cc86a5d3964eed3e95640f62f3c",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 de MPC mantiene un UX health score elevado de 92 con mejoras destacadas en Mis portfolios (-14.8% en P95), pero requiere atención por la degradación en Mis depositarios (+7.6%) y el salto abrupto en la acción de deseleccionar la cuenta Banco Macro que trepó a 12.2s (+105.7%).",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra un rendimiento general estable con un health score de 92, destacando mejoras notables en Mis portfolios (-14.8% en P95). Sin embargo, se requiere atención en Mis depositarios debido a una degradación del P95 de la sección a 6.56s y un salto crítico en la acción de deselección de la cuenta Banco Macro.",
     "escalar": {
-      "titulo": "Degradación crítica en acción específica de Mis depositarios",
-      "detalle": "La acción 'Deseleccionar la cuenta Banco Macro (BANCO MACRO)' duplicó su tiempo de respuesta pasando de 5.93s a 12.2s (+105.7%) en V1.14.7."
+      "titulo": "Degradación crítica en acción de Mis depositarios",
+      "detalle": "La acción de deseleccionar la cuenta Banco Macro (BANCO MACRO) duplicó su tiempo de P95 de 5.93s a 11.9s (+100.7%) en la versión V1.14.7."
     },
     "investigar": {
-      "titulo": "Aumento de latencia en la sección Mis depositarios",
-      "detalle": "La sección experimentó una degradación general del P95 a 6.57s (+7.6% vs histórico) impulsada por 8 acciones degradadas, incluyendo selecciones de cuentas masivas."
+      "titulo": "Salto abrupto en la acción de deselección de cuentas",
+      "detalle": "Investigar el origen del incremento en Mis depositarios, donde múltiples acciones de selección y deselección de cuentas de depositarios superaron los 8s de P95."
     },
     "optimizar": {
-      "titulo": "Oportunidad de aceleración en Mis portfolios y Rendimiento",
-      "detalle": "Mis portfolios mejoró su P95 global a 7.58s (-14.8%) destacando el primer ingreso con 6.0s (-32.9%), demostrando que es viable replicar optimizaciones similares en vistas complejas."
+      "titulo": "Optimización de tiempos de carga en Mis portfolios y Mis depositarios",
+      "detalle": "Aprovechar la tendencia positiva en Mis portfolios (P95 mejoró de 8.89s a 7.58s) para replicar eficiencias en Mis depositarios, que concentra el mayor impacto de rendimiento (695.4)."
     },
     "hallazgos": [
       {
+        "tipo": "alerta",
+        "seccion": "Mis depositarios",
+        "descripcion": "Deseleccionar la cuenta Banco Macro duplicó su P95 de 5.93s a 11.9s (+100.7%) en V1.14.7",
+        "evidencia": "P95 actual de 11.9s vs 5.93s histórico (+100.7%)"
+      },
+      {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "El P95 global de la sección mejoró significativamente reduciéndose de 8.89s a 7.58s (-14.8%).",
-        "evidencia": "P95 mejoró de 8.89s a 7.58s (-14.8%)"
+        "descripcion": "Mejora significativa en el P95 global de la sección de portfolios del cliente",
+        "evidencia": "P95 mejoró de 8.89s a 7.58s (+14.8%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Rendimiento",
+        "descripcion": "Múltiples acciones mejoraron su rendimiento en cartas de rendimiento temporal",
+        "evidencia": "20 acciones mejoraron, destacando el segundo ingreso a TWR en Oldelval SA de 0.84s a 0.58s (-30.93%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Mis depositarios",
-        "descripcion": "La sección se degradó un 7.6% en su P95 global, alcanzando los 6.57s frente a los 6.1s históricos.",
-        "evidencia": "P95 degradó de 6.1s a 6.57s (-7.6%)"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Mis depositarios",
-        "descripcion": "Salto abrupto crítico en la acción de deseleccionar cuenta Banco Macro, superando los 12 segundos.",
-        "evidencia": "P95 pasó de 5.93s a 12.2s (+105.7%) en V1.14.7"
+        "descripcion": "Incremento generalizado en acciones de selección de cuentas de depositarios",
+        "evidencia": "Seleccionar Macro Securities llegó a 9.1s y Allaria a 8.09s de P95"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría deberse a un incremento en el volumen de consultas al filtrar o deseleccionar cuentas institucionales pesadas.",
-          "Revisar si existen renderizados innecesarios en el árbol de componentes al actualizar el estado de selección de depositarios.",
-          "Evaluar la eficiencia de las peticiones de red al interactuar con las cuentas de Macro Securities y Banco Macro."
+          "Podría deberse a un aumento en la latencia de las consultas al filtrar o actualizar el estado de cuentas específicas como Banco Macro.",
+          "Revisar si los cambios en el manejo de estado de selección múltiple de depositarios introdujeron sobrecarga en el renderizado del DOM.",
+          "Podría estar relacionado con un incremento en el volumen de datos devueltos al interactuar con las cuentas de depositarios."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar el manejo de estado y renderizado al deseleccionar cuentas en Mis depositarios",
+        "accion": "Auditar y optimizar el flujo de deselección y filtrado de cuentas en la sección Mis depositarios",
         "seccion": "Mis depositarios",
-        "evidencia": "La acción 'Deseleccionar la cuenta Banco Macro' alcanzó un P95 de 12.2s (+105.7%)"
+        "evidencia": "La acción de deseleccionar Banco Macro alcanzó un P95 crítico de 11.9s (+100.7% de salto)."
       },
       {
         "prioridad": "P2",
-        "accion": "Auditar las consultas y lógica de filtrado masivo en la selección de cuentas de depositarios",
-        "seccion": "Mis depositarios",
-        "evidencia": "La sección completa registra un incremento de P95 a 6.57s con 8 acciones degradadas"
+        "accion": "Analizar el impacto en rendimiento de las nuevas acciones incorporadas en Mi dinero y Resultado",
+        "seccion": "Mi dinero",
+        "evidencia": "Nuevas acciones en Mi dinero registran P95 de hasta 10.45s en el segundo ingreso."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar las buenas prácticas aplicadas en la sección Mis portfolios para replicarlas en vistas de depositarios",
+        "accion": "Replicar las optimizaciones aplicadas en Mis portfolios en otras secciones con tiempos elevados",
         "seccion": "Mis portfolios",
-        "evidencia": "Mis portfolios logró reducir su P95 a 7.58s (-14.8%)"
+        "evidencia": "Mis portfolios logró reducir su P95 a 7.58s con una mejora del 14.8%."
       }
     ]
   }
