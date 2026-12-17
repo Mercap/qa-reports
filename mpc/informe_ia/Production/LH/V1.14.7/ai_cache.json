@@ -1,75 +1,81 @@
 {
-  "hash": "344c8f6c9fe7dedebb026c6600638e62f374294d1f15f9049856365f78004c8f",
+  "hash": "9e4d009b4e248781ea5a583f6352448f259dd94f49c4676474f5a1bba891377c",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 muestra mejoras globales significativas en secciones críticas como Mis operaciones (-78.2%) y Mi dinero (-71.1%), elevando el health score a 92. Sin embargo, la sección Rendimiento acumula una tendencia sostenida de degradación durante 3 versiones consecutivas y presenta un salto abrupto crítico en la acción de RE Mercado (+1372.8%).",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra mejoras generales notables en secciones críticas como Mis operaciones y Mi dinero, pero presenta una degradación sostenida en Rendimiento durante 3 versiones consecutivas. El P95 global se mantiene estable en 13.03s, aunque existen saltos puntuales importantes en acciones específicas que requieren revisión.",
     "escalar": {
       "titulo": "Degradación sostenida y salto abrupto en la sección Rendimiento",
-      "detalle": "La acción 'Portfolio RE Mercado: Segundo ingreso a la carta de rendimiento' saltó de 0.92s a 13.55s (+1372.8%) en la versión V1.14.7, impulsando una tendencia sostenida de 3 versiones al alza en la sección."
+      "detalle": "La sección Rendimiento acumula 3 versiones con aumento en su P95 (llegando a 3.4s) y registra picos severos como en el segundo ingreso a la carta de rendimiento de RE Mercado, que saltó a 7.55s (+720.7%)."
     },
     "investigar": {
-      "titulo": "Investigar causa del salto abrupto en cartas de rendimiento de RE Mercado",
-      "detalle": "El P95 de la acción pasó de 0.92s a 13.55s entre V1.14.0 y V1.14.7, lo que afectó negativamente el promedio general de la sección Rendimiento."
+      "titulo": "Anomalías en tiempos de renderizado de cartas de rendimiento por portfolio",
+      "detalle": "Investigar por qué acciones específicas en Rendimiento (como Portfolio RE Mercado) sufrieron un incremento de P95 de 0.92s a 7.55s entre V1.14.0 y V1.14.7."
     },
     "optimizar": {
-      "titulo": "Oportunidad de optimización en tiempos de carga inicial del Home y Mi dinero",
-      "detalle": "A pesar de las mejoras, Mi dinero registra un P95 de 23.84s y Home de 18.14s, siendo los flujos más pesados para la experiencia del usuario principal."
+      "titulo": "Tiempos elevados de carga en el menú Mi dinero y Home",
+      "detalle": "A pesar de las mejoras porcentuales, Mi dinero (P95 de 23.59s) y Home (P95 de 18.1s) continúan registrando los tiempos absolutos más altos de la plataforma, impactando significativamente la experiencia inicial del usuario."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 general mejoró drásticamente de 24.58s a 5.35s (-78.2%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 24.58s a 5.35s (-78.2%)"
+        "descripcion": "El P95 mejoró un 78.9% respecto al histórico, pasando de 24.58s a 5.19s.",
+        "evidencia": "P95 histórico mejoró de 24.58s a 5.19s (-78.9%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "El P95 general se redujo de 82.57s a 23.84s (-71.1%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 82.57s a 23.84s (-71.1%)"
+        "descripcion": "El P95 mejoró un 71.4% en comparación con el valor histórico.",
+        "evidencia": "P95 histórico mejoró de 82.57s a 23.59s (-71.4%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "Se registra una tendencia sostenida de degradación durante 3 versiones consecutivas, alcanzando un P95 actual de 3.41s.",
-        "evidencia": "P95 aumentó de 2.8s a 3.41s en 3 versiones"
+        "descripcion": "Tendencia sostenida de degradación durante 3 versiones consecutivas.",
+        "evidencia": "P95 aumentó de 2.8s en V1.13.4 a 3.4s en V1.14.7"
       },
       {
         "tipo": "alerta",
         "seccion": "Rendimiento",
-        "descripcion": "Salto abrupto crítico en el segundo ingreso a la carta de rendimiento de RE Mercado.",
-        "evidencia": "P95 empeoró de 0.92s a 13.55s (+1372.8%) entre V1.14.0 y V1.14.7"
+        "descripcion": "Salto abrupto en acción de rendimiento para Portfolio RE Mercado.",
+        "evidencia": "P95 aumentó de 0.92s a 7.55s (+720.7%) entre V1.14.0 y V1.14.7"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis portfolios",
+        "descripcion": "Mejora en la comparativa contra la versión anterior V1.14.0.",
+        "evidencia": "P95 mejoró de 16.11s a 14.12s (+12.3%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad del cálculo de MWR para el portfolio RE Mercado en la versión V1.14.7.",
-          "Revisar si existen problemas de serialización o payload excesivo en la API de cartas de rendimiento para este portfolio específico.",
-          "Podría haber contención en consultas concurrentes al calcular métricas históricas de rendimiento sin caché adecuada."
+          "Podría deberse a un incremento en la complejidad del cálculo de MWR/TWR para carteras específicas como RE Mercado en la versión V1.14.7.",
+          "Revisar si los cambios recientes en el esquema de valuación o base de costo en nuevas acciones de Resultados impactan en las consultas de rendimiento histórico.",
+          "Podría existir un cuello de botella en la serialización de datos al consultar múltiples periodos de tiempo en paralelo."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar la consulta o cálculo del MWR para el portfolio RE Mercado para mitigar el salto abrupto de 0.92s a 13.55s.",
+        "accion": "Auditar la consulta de cálculo de MWR/TWR para la acción del portfolio RE Mercado que registró un salto abrupto del 720%.",
         "seccion": "Rendimiento",
-        "evidencia": "Salto abrupto de +1372.8% en la acción de RE Mercado en la versión V1.14.7"
+        "evidencia": "Salto de 0.92s a 7.55s en V1.14.7"
       },
       {
         "prioridad": "P2",
-        "accion": "Analizar los query plans de backend asociados a la tendencia sostenida de 3 versiones en la sección Rendimiento.",
+        "accion": "Analizar las 3 versiones consecutivas de degradación en la sección Rendimiento para contener la tendencia negativa general.",
         "seccion": "Rendimiento",
-        "evidencia": "Tendencia sostenida al alza durante 3 versiones consecutivas (P95 de 2.8s a 3.41s)"
+        "evidencia": "Aumento sostenido del P95 de sección de 2.8s a 3.4s desde V1.13.4"
       },
       {
         "prioridad": "P3",
-        "accion": "Extender las estrategias de caché implementadas con éxito en Mis operaciones y Mi dinero hacia las vistas del Home.",
+        "accion": "Optimizar los tiempos de carga iniciales en la sección Mi dinero y Home para reducir los valores de P95 absolutos por encima de los 18s.",
         "seccion": "Home",
-        "evidencia": "Home mantiene un P95 elevado de 18.14s a pesar de las mejoras globales"
+        "evidencia": "P95 actual de Home en 18.1s y Mi dinero en 23.59s"
       }
     ]
   }
