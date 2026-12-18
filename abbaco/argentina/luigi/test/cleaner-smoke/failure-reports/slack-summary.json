@@ -2,7 +2,7 @@
   {
     "spec": "",
     "test": "",
-    "mensaje_slack": "Hola {mencion}👋 Soy *SherlockBot* y estuve investigando este run. Encontré 3 problemas:",
+    "mensaje_slack": "Hola {mencion}👋 Soy *SherlockBot* y estuve investigando este run. Encontré un problema:",
     "tipo_error": "saludo",
     "screenshot": null,
     "mention": [
@@ -11,46 +11,16 @@
     "estado": "saludo"
   },
   {
-    "spec": "smoke_screener",
-    "test": "Screener ARG > Verifica que se encuentre el bono YMC1O en el resultado de la búsqueda",
-    "mensaje_slack": "🆕 El *Screener* tiró un error *Internal JSON-RPC error* al buscar el bono *YMC1O*. No cargó ningún resultado y el test falló porque no encontró la tabla.",
+    "spec": "smoke_portafolio",
+    "test": "Mi portafolio > Recorrer las pestañas Proyección y Agenda de pagos del portafolio",
+    "mensaje_slack": "🆕 En *Mi portafolio*, la pestaña *Proyección* no cargó los datos y mostró un aviso de error. El servicio de proyecciones respondió con un *503*, parece un problema de backend o del servicio caído en Luigi.",
     "tipo_error": "ui-elemento",
-    "screenshot": "smoke_screener/slack-screenshot-1.png",
-    "evidencia": "smoke_screener/slack-screenshot-1.png",
+    "screenshot": "smoke_portafolio/slack-screenshot-1.png",
+    "evidencia": "smoke_portafolio/slack-screenshot-1.png",
     "mention": null,
     "contexto": "Primera vez que pasa · parece que hay que ajustar el test",
     "estado": "nueva",
     "escalado": false,
-    "cause_id": "luigi/argentina|no-encontrado:.card-body@Screener"
-  },
-  {
-    "spec": "smoke_sensibilidad",
-    "test": "Sensibilidad > Agregar una especie al análisis de sensibilidad",
-    "mensaje_slack": "🆕 No se pudo agregar *AL30* al módulo de *Sensibilidad*. La app dice que no tiene los datos necesarios y deja el botón deshabilitado. Habría que ver si es un problema del bono o un cambio en el módulo.",
-    "tipo_error": "otro",
-    "screenshot": "smoke_sensibilidad/slack-screenshot-1.png",
-    "evidencia": "smoke_sensibilidad/slack-screenshot-1.png",
-    "mention": null,
-    "contexto": "Primera vez que pasa · todavía no sabemos si es de la app o del test: revisar el AI Failure Report",
-    "estado": "nueva",
-    "escalado": false,
-    "cause_id": "luigi/argentina|sin-identificar@Sensibilidad"
-  },
-  {
-    "spec": "smoke_portafolio",
-    "test": "Mi portafolio > Verificar que el bono AL30 tenga precio y se encuentre valorizado",
-    "mensaje_slack": "🔁 Otra vez lo mismo: en *Mi portafolio* el bono *AL30* aparece sin precio (con un guion).",
-    "tipo_error": "datos",
-    "screenshot": null,
-    "evidencia": "smoke_portafolio/slack-screenshot-1.png",
-    "mention": null,
-    "contexto": "Es la 2.ª vez desde el 18/12",
-    "link": {
-      "url": "https://mercap.slack.com/archives/CC0BL2CFK/p1797609404405279",
-      "text": "ver primer reporte"
-    },
-    "estado": "sigue",
-    "escalado": false,
-    "cause_id": "luigi/argentina|sin-precio"
+    "cause_id": "luigi/argentina|no-encontrado:tbody > :nth-child(N) > :nth-child(N) > div@Mi portafolio"
   }
 ]
