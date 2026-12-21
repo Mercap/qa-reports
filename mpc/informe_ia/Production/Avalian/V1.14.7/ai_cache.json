@@ -1,107 +1,114 @@
 {
-  "hash": "c769004680859fe60b6066958dc26071417cd3b83d9b3ab8c778b7df2bd054f6",
+  "hash": "abb4ece628dd79ac768da72024bf5a5638c6e77e1b476ef559b17ce1ef0accbc",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 presenta un estado de atención con un UX Health Score de 71, impulsado por fuertes degradaciones en secciones críticas como Agenda (P95 de 53.82s, -59.9% vs histórico) y Resultado (P95 de 55.91s, -25.6% vs histórico). A pesar de estas alertas, se observan recuperaciones notables en Mi dinero (P95 de 13.5s, +93.3%) y Mis operaciones (+85.6%).",
+    "resumen_ejecutivo": "La versión V1.14.7 presenta un rendimiento global mixto con un P95 global de 10.29s, mostrando mejoras sustanciales en 'Mi dinero' (-93.4% vs histórico) pero alertas críticas en 'Agenda' (P95 de 54.3s) y 'Resultado' (P95 de 55.3s). Se detectó un sesgo de dropout en 'Mis operaciones' con una tasa del 33.3%, lo que indica que algunas mejoras aparentes se deben a la exclusión de flujos lentos.",
     "escalar": {
-      "titulo": "Degradación crítica en Agenda y persistencia de lentitud en Mi dinero",
-      "detalle": "La sección Agenda registra un P95 de 53.82s con acciones específicas superando los 192s en bonos pendientes. Además, 'Primer ingreso al menú Mi dinero' acumula 4 de 5 versiones sobre el umbral de alerta."
+      "titulo": "Degradación crítica en Agenda y persistencia en Mi dinero",
+      "detalle": "La sección Agenda registró un P95 de 54.3s con saltos de hasta 192.05s en acciones de Bonos pendientes. Además, 'Primer ingreso al menú Mi dinero' acumula 4 de 5 versiones superando los umbrales de alerta."
     },
     "investigar": {
-      "titulo": "Salto abrupto de P95 en Agenda y sesgo de dropout en Mis operaciones",
-      "detalle": "Agenda sufrió un salto del 71.2% respecto a V1.14.0 (de 31.44s a 53.82s). En Mis operaciones se discontinuó el 33.3% de las acciones medidas (4 de 12), con un P95 máximo de 46.35s en las acciones removidas."
+      "titulo": "Salto abrupto reciente en acciones específicas de Agenda",
+      "detalle": "La acción 'Segundo ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia atras' escaló de 67.94s a 192.05s (+182.7%) en la transición de V1.14.0 a V1.14.7."
     },
     "optimizar": {
-      "titulo": "Optimización de consultas de instrumentos en Agenda",
-      "detalle": "Las acciones filtradas por tipo de instrumento Bonos y estado Pendiente alcanzan P95 de hasta 192.45s, representando la mayor oportunidad de mejora en la experiencia de usuario de la plataforma."
+      "titulo": "Potencial de mejora en consultas de Agenda y Resultado",
+      "detalle": "Optimizar las consultas de instrumentos financieros en estado Pendiente y rangos de fechas amplios podría reducir significativamente el P95 de Agenda (54.3s) y Resultado (55.3s)."
     },
     "hallazgos": [
       {
         "tipo": "alerta",
+        "seccion": "Mis operaciones",
+        "descripcion": "Mejora aparente — se discontinuaron 4/12 acciones medidas en V1.14.0 (P95 máx removidas: 46.35s)",
+        "evidencia": "dropout_rate_pct: 33.3%, n_dropped: 4, version_anterior: V1.14.0"
+      },
+      {
+        "tipo": "alerta",
         "seccion": "Agenda",
-        "descripcion": "Degradación severa del P95 de la sección a 53.82s (-59.9% vs histórico) con saltos abruptos recientes.",
-        "evidencia": "P95 actual de 53.82s vs 33.67s histórico; salto de 71.2% desde V1.14.0."
+        "descripcion": "Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes hacia atras pasó a 184.93s (+186.8%)",
+        "evidencia": "P95 actual de 54.3s en la sección, con saltos de acción recientes en V1.14.7"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Mi dinero",
+        "descripcion": "Primer ingreso al menú Mi dinero se mantiene persistentemente lento en 4 de 5 versiones",
+        "evidencia": "4 de 5 versiones sobre el umbral, P95 actual 16.02s y máximo histórico de 218.87s"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Agenda",
+        "descripcion": "Tendencia crítica en Agenda con P95 actual de 54.3s y salto abrupto del 72.7% vs versión anterior",
+        "evidencia": "P95 mejoró de 31.44s a 54.3s (-72.7% en comparativa anterior)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mi dinero",
+        "descripcion": "Mejora significativa en el P95 global de la sección Mi dinero",
+        "evidencia": "P95 mejoró de 126.63s a 13.35s (+89.5% vs versión anterior)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis operaciones",
+        "descripcion": "Recuperación en el rendimiento de Mis operaciones",
+        "evidencia": "P95 mejoró de 7.31s a 6.05s (+17.2% vs versión anterior)"
       },
       {
         "tipo": "alerta",
         "seccion": "Resultado",
-        "descripcion": "Incremento sostenido del P95 de la sección durante 4 versiones consecutivas.",
-        "evidencia": "P95 actual de 55.91s frente a 44.52s histórico (-25.6%); tendencia iniciada en V1.12.4."
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Mis operaciones",
-        "descripcion": "Mejora aparente en la sección debido al sesgo de dropout por baja de acciones lentas.",
-        "evidencia": "Se discontinuaron 4 de 12 acciones medidas en V1.14.0 (dropout rate de 33.3%) con un P95 máximo de 46.35s."
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Mi dinero",
-        "descripcion": "Comportamiento crónico y persistentemente lento en el primer ingreso al menú.",
-        "evidencia": "La acción 'Primer ingreso al menú Mi dinero' superó el umbral en 4 de las últimas 5 versiones medidas."
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mi dinero",
-        "descripcion": "Recuperación estructural significativa en el rendimiento global de la sección.",
-        "evidencia": "P95 mejoró a 13.5s desde un histórico de 201.2s (+93.3%)."
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mis operaciones",
-        "descripcion": "Mejora notable en los tiempos de respuesta de la sección.",
-        "evidencia": "P95 actual de 6.07s frente a 42.04s histórico (+85.6%)."
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mis portfolios",
-        "descripcion": "Reducción moderada de los tiempos de P95 en la sección.",
-        "evidencia": "P95 mejoró de 10.3s a 9.29s (+9.8%)."
+        "descripcion": "Tendencia sostenida a la baja y degradación continua durante 4 versiones",
+        "evidencia": "P95 actual de 55.3s, degradando un 24.2% frente al histórico"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Agenda",
         "hipotesis": [
-          "Podría deberse a un incremento en el volumen de operaciones de bonos pendientes que satura la consulta de backend en V1.14.7.",
-          "Revisar si los filtros de fecha de 1 mes hacia atrás generan joins ineficientes en la base de datos transaccional.",
-          "Podría existir una falta de indexación en los estados de instrumentos de renta fija."
+          "Podría deberse a un incremento en el volumen de operaciones con instrumentos de Bonos en estado Pendiente que saturan el payload de la API.",
+          "Revisar si los filtros de fechas (1 mes hacia atrás) carecen de índices adecuados en el backend o generan consultas N+1.",
+          "Evaluar si la renderización de tablas grandes con múltiples estados pendientes bloquea el hilo principal del DOM en Cypress."
         ]
       },
       {
         "seccion": "Resultado",
         "hipotesis": [
-          "Podría estar relacionado con el cálculo en tiempo real de las bases de costo histórico para portfolios complejos como Estrategia.",
-          "Revisar si la serialización de grandes volúmenes de datos financieros en el cliente bloquea el renderizado de la UI.",
-          "Podría requerirse la implementación de paginación o virtualización en los componentes de P&L."
+          "Podría estar relacionado con el cálculo en tiempo real de bases de costo histórico para portfolios complejos.",
+          "Revisar si hay cambios en los endpoints de agregación de P&L realizado y no realizado.",
+          "Evaluar si la falta de caché en los cálculos de rendimiento acumulado genera sobrecarga en la base de datos."
+        ]
+      },
+      {
+        "seccion": "Mis depositarios",
+        "hipotesis": [
+          "Podría deberse a demoras en la sincronización de cuentas y saldos con sistemas externos.",
+          "Revisar si las acciones de deselección masiva de cuentas disparan múltiples eventos de red innecesarios."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar las consultas de backend para filtrado de bonos con estado 'Pendiente' en la sección Agenda.",
+        "accion": "Optimizar las consultas de filtrado por tipo de instrumento (Bonos) y estado Pendiente en la sección Agenda",
         "seccion": "Agenda",
-        "evidencia": "Acciones específicas registran P95 críticos de hasta 192.45s."
+        "evidencia": "P95 de Agenda en 54.3s y acciones individuales superando los 184s a 192s"
       },
       {
         "prioridad": "P1",
-        "accion": "Auditar el rendimiento del 'Primer ingreso al menú Mi dinero' para mitigar su comportamiento persistentemente lento.",
+        "accion": "Refactorizar el flujo de 'Primer ingreso al menú Mi dinero' para resolver su comportamiento crónico y lento",
         "seccion": "Mi dinero",
-        "evidencia": "La acción se encuentra sobre el umbral de alerta en 4 de las últimas 5 versiones."
+        "evidencia": "Acción persistentemente lenta en 4 de 5 versiones medidas (n_over: 4, n_total: 5)"
       },
       {
         "prioridad": "P2",
-        "accion": "Revisar los tiempos de cálculo de bases de costo histórico en la sección Resultado para frenar la tendencia sostenida de degradación.",
+        "accion": "Auditar los cálculos de base de costo y P&L en la sección Resultado para mitigar la tendencia sostenida de degradación",
         "seccion": "Resultado",
-        "evidencia": "Tendencia negativa durante 4 versiones consecutivas y P95 actual de 55.91s."
+        "evidencia": "Tendencia sostenida durante 4 versiones con un P95 actual de 55.3s"
       },
       {
         "prioridad": "P3",
-        "accion": "Validar la consistencia de la suite de pruebas en Mis operaciones para evitar sesgos por acciones discontinuadas.",
-        "seccion": "Mis operaciones",
-        "evidencia": "Se detectó un dropout rate de 33.3% en las acciones evaluadas."
+        "accion": "Revisar el criterio de exclusión de acciones en Mis operaciones para evitar sesgos de dropout en las métricas",
+        "seccion": "Mis depositarios",
+        "evidencia": "Tasa de dropout del 33.3% con acciones removidas cuyo P95 máximo alcanzaba 46.35s"
       }
     ]
   }
