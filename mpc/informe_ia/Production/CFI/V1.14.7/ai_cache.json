@@ -1,83 +1,88 @@
 {
-  "hash": "1f4abd8fa11b3ef027b00ea92e60c246fa25c2a2af2c9db94d43e0a224b12dd8",
+  "hash": "466a444dc67b5f8308cd08e05982f115f825f3bbc718f490b189241f00713a3f",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 presenta un estado de atención con un score de UX Health de 76, registrando 3 secciones con degradación y un fuerte impacto en la sección Agenda. A pesar de mejoras en Mis operaciones y algunas acciones puntuales de Rendimiento, persiste una alta latencia en consultas filtradas complejas.",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra un P95 global de 21.53s, con señales mixtas de rendimiento. Se destaca una severa degradación en la sección Agenda (P95 de 57.61s, +417.3% vs histórico) y una tendencia sostenida a la baja en Rendimiento (4 versiones degradando).",
     "escalar": {
       "titulo": "Degradación crítica en Agenda y acciones persistentemente lentas",
-      "detalle": "La sección Agenda muestra un P95 actual de 57.61s (degradación de -417.3% vs histórico), con acciones como 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' superando el umbral en 4 de 5 versiones y alcanzando 107.77s."
+      "detalle": "La sección Agenda alcanzó un P95 de 57.61s (+417.3% vs histórico) y la acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' acumula 4 de 5 versiones superando el umbral con un P95 actual de 107.77s."
     },
     "investigar": {
-      "titulo": "Investigar incremento de latencia en Rendimiento (tendencia sostenida)",
-      "detalle": "Rendimiento acumula 4 versiones consecutivas de degradación sostenida, pasando de un P95 de 5.38s en la versión V1.2.5 a 7.48s en la actual V1.14.7."
+      "titulo": "Investigar incremento de latencia en la sección Rendimiento",
+      "detalle": "La sección Rendimiento acumula 4 versiones consecutivas de degradación sostenida, elevando su P95 actual a 7.48s desde una base de 5.38s en V1.12.5."
     },
     "optimizar": {
-      "titulo": "Optimización de consultas en Agenda para instrumentos de bonos pendientes",
-      "detalle": "La mayor oportunidad de mejora radica en optimizar el filtrado y renderizado de bonos pendientes en Agenda, cuyos tiempos de P95 superan los 150s (ej. 173.69s en segundo ingreso)."
+      "titulo": "Optimizar tiempos de carga en filtros complejos de Agenda",
+      "detalle": "Las consultas de bonos pendientes y con rangos de fechas extensos generan picos de P95 de hasta 173.69s, representando el mayor cuello de botella de la plataforma."
     },
     "hallazgos": [
       {
         "tipo": "alerta",
         "seccion": "Agenda",
-        "descripcion": "La acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' se mantiene persistentemente lenta, con 4 de 5 versiones sobre el umbral y un P95 actual de 107.77s.",
-        "evidencia": "P95 actual de 107.77s; 4 de 5 versiones sobre el umbral"
+        "descripcion": "La sección Agenda registra un P95 de 57.61s, degradándose un 417.3% frente a su valor histórico de 11.14s.",
+        "evidencia": "P95 actual de 57.61s vs 11.14s histórico (-417.3%)"
+      },
+      {
+        "tipo": "alerta",
+        "seccion": "Agenda",
+        "descripcion": "Acción persistentemente lenta en consultas de bonos pendientes.",
+        "evidencia": "Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente estuvo 4 de 5 versiones sobre el umbral (P95 actual: 107.77s)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "Tendencia sostenida de degradación durante 4 versiones consecutivas, elevando el P95 seccional a 7.48s (+24.8% vs histórico).",
-        "evidencia": "P95 aumentó de 5.38s (V1.12.5) a 7.48s (V1.14.7)"
+        "descripcion": "Tendencia sostenida de degradación durante 4 versiones consecutivas.",
+        "evidencia": "P95 aumentó de 5.38s en V1.12.5 a 7.48s en V1.14.7"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "Mejora significativa en el P95 general de la sección, alcanzando 7.67s frente a los 51.21s históricos (+85.0% de mejora).",
-        "evidencia": "P95 mejoró de 51.21s a 7.67s (+85.0%)"
+        "descripcion": "Mejora significativa en el P95 de la sección frente al histórico.",
+        "evidencia": "P95 mejoró de 51.21s a 7.63s (+85.1%)"
       },
       {
-        "tipo": "degradacion",
+        "tipo": "mejora",
         "seccion": "Mis depositarios",
-        "descripcion": "La acción 'Seleccionar la cuenta Pellegrini (FFI)' experimentó una fuerte degradación del P95 comparado con la versión anterior.",
-        "evidencia": "P95 empeoró de 2.65s a 4.95s (+86.85%)"
+        "descripcion": "Mejora puntual en la comparativa contra la versión anterior.",
+        "evidencia": "P95 mejoró de 3.78s a 3.56s (+5.8%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Agenda",
         "hipotesis": [
-          "Podría deberse a un crecimiento en el volumen de operaciones pendientes no archivadas que saturan la consulta inicial de bonos.",
-          "Revisar si el filtrado por rangos de fecha amplios (1 mes hacia atrás) se ejecuta en el cliente en lugar de estar optimizado en la consulta SQL o API.",
-          "Podría existir un cuello de botella en la serialización de grandes volúmenes de datos JSON devueltos por el endpoint de operaciones programadas."
+          "Podría deberse a un incremento en el volumen de operaciones pendientes procesadas por las queries de backend.",
+          "Revisar si los filtros por rango de fechas (1 mes hacia atrás) generan un escaneo completo de tablas sin indexación adecuada.",
+          "Podría existir un cuello de botella en la serialización de grandes volúmenes de datos financieros en el cliente."
         ]
       },
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría estar relacionado con un aumento en la complejidad de los cálculos matemáticos para métodos MWR y TWR en carteras consolidadas.",
-          "Revisar si se introdujeron nuevas métricas o vistas que recalculan la performance histórica en cada renderizado de la carta de rendimiento.",
-          "Podría haber un uso excesivo de re-renderizados en componentes gráficos de React al cambiar de periodicidad."
+          "Podría estar relacionado con el cálculo en caliente de métricas complejas (TWR/MWR) al navegar entre carteras.",
+          "Revisar si se introdujeron nuevos componentes gráficos que sobrecarguen el renderizado del DOM en iteraciones recientes."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Refactorizar las consultas de backend y paginación para la visualización de bonos pendientes en Agenda.",
+        "accion": "Optimizar las consultas y la indexación para la acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente'",
         "seccion": "Agenda",
-        "evidencia": "Acción persistentemente lenta presente en 4 de 5 versiones y P95 actual de 107.77s."
+        "evidencia": "La acción acumula 4 de 5 versiones sobre el umbral con un P95 actual de 107.77s."
       },
       {
         "prioridad": "P2",
-        "accion": "Auditar los componentes de la sección Rendimiento para mitigar la tendencia de degradación sostenida de 4 versiones.",
-        "seccion": "Rendimiento",
-        "evidencia": "P95 seccional degradado a 7.48s con una tendencia negativa constante desde la versión V1.12.5."
+        "accion": "Auditar el rendimiento de las consultas y paginación en la sección Agenda para mitigar la degradación del P95 a 57.61s",
+        "seccion": "Agenda",
+        "evidencia": "Degradación del 417.3% frente al histórico."
       },
       {
         "prioridad": "P3",
-        "accion": "Optimizar el tiempo de respuesta al seleccionar cuentas específicas como Pellegrini (FFI).",
-        "seccion": "Mis depositarios",
-        "evidencia": "Degradación puntual del P95 de la acción a 4.95s (+86.85% vs V1.14.0)."
+        "accion": "Analizar la tendencia sostenida de aumento de tiempos en la sección Rendimiento durante las últimas 4 versiones",
+        "seccion": "Rendimiento",
+        "evidencia": "El P95 aumentó progresivamente de 5.38s a 7.48s."
       }
     ]
   }
