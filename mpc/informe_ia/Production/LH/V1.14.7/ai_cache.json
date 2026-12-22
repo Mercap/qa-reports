@@ -1,88 +1,87 @@
 {
-  "hash": "2cc66c154742d70254410aebf26b187bde41c4d01f3971f00f98c51565ece70f",
+  "hash": "1c5a56cbc5448c983183746cf5bb216435b407a4e75d460b28628d87d86d3a8a",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 de MPC muestra una mejora generalizada con 5 de 7 secciones reduciendo su P95 histórico, destacando avances notables en Mi dinero (23.09s vs 82.57s, -72%) y Mis operaciones (5.23s vs 24.58s, -78.8%). Sin embargo, la sección Rendimiento acumula una tendencia sostenida de degradación durante 3 versiones consecutivas (3.38s vs 3.11s históricos), y se detectan latencias elevadas puntuales como el ingreso al menú Agenda en instrumentos Bonos (60.94s).",
+    "estado_general": "bueno",
+    "resumen_ejecutivo": "La versión V1.14.7 de MPC muestra una mejora generalizada con 5 de 7 secciones reduciendo su P95 histórico, destacando los avances en 'Mi dinero' (-72.5%) y 'Mis operaciones' (-79.1%). El score de salud UX se ubica en 92 y ninguna sección supera el umbral crítico de SLA de 60s.",
     "escalar": {
-      "titulo": "Atender latencia crítica en Agenda y tendencia alcista en Rendimiento",
-      "detalle": "La acción de primer ingreso en Agenda (instrumento Bonos, estado Pendiente) registra un P95 de 60.94s, y la sección Rendimiento presenta una degradación sostenida en 3 versiones consecutivas con 57 acciones degradadas."
+      "titulo": "No hay incidentes críticos ni degradaciones urgentes en V1.14.7",
+      "detalle": "El sistema no presenta secciones con SLA crítico ni degradaciones globales >15% frente al histórico, permitiendo enfocar los esfuerzos en optimización evolutiva."
     },
     "investigar": {
-      "titulo": "Investigar degradación en 57 acciones de la sección Rendimiento",
-      "detalle": "La sección Rendimiento muestra un incremento del P95 a 3.38s (-8.9% vs histórico) con 23.6% de sus acciones degradadas y un salto abrupto previo en el portfolio RE Mercado (+221.5% entre V1.13.4 y V1.14.0)."
+      "titulo": "Tendencia sostenida al alza en la sección Rendimiento",
+      "detalle": "La sección Rendimiento registra un aumento sostenido durante 3 versiones consecutivas, pasando de un P95 inicial de 2.8s en V1.13.4 a 3.37s en V1.14.7."
     },
     "optimizar": {
-      "titulo": "Optimizar tiempos de carga inicial en Home y Mi dinero",
-      "detalle": "A pesar de las mejoras interversion, Mi dinero (23.09s) y Home (18.00s) continúan presentando valores elevados en sus P95 actuales que impactan directamente en la experiencia de usuario de portfolios críticos."
+      "titulo": "Reducir latencias elevadas en flujos de Primer Ingreso y Resultado",
+      "detalle": "Acciones como 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' en Agenda registran 59.01s y nuevas acciones en Resultado alcanzan 47.18s, afectando la experiencia inicial."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "El P95 actual mejoró significativamente un 72.0% respecto al histórico.",
-        "evidencia": "P95 mejoró de 82.57s a 23.09s (-72.0%)"
+        "descripcion": "El P95 mejoró significativamente de 82.57s a 22.68s.",
+        "evidencia": "P95 mejoró de 82.57s a 22.68s (+72.5%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 actual se redujo de forma notable en comparación con la línea base histórica.",
-        "evidencia": "P95 mejoró de 24.58s a 5.23s (-78.8%)"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Rendimiento",
-        "descripcion": "Se registra una tendencia sostenida de degradación en el P95 durante 3 versiones consecutivas.",
-        "evidencia": "P95 aumentó a 3.38s frente a un histórico de 3.11s (-8.9%) con 3 versiones de incremento continuo desde V1.13.4"
+        "descripcion": "El P95 mejoró notablemente de 24.58s a 5.14s.",
+        "evidencia": "P95 mejoró de 24.58s a 5.14s (+79.1%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Mejora en la comparativa contra la versión anterior V1.14.0.",
-        "evidencia": "P95 mejoró de 16.11s a 14.05s (+12.8% de mejora)"
+        "descripcion": "El P95 mejoró frente a la versión anterior de 16.11s a 14.02s.",
+        "evidencia": "P95 mejoró de 16.11s a 14.02s (+12.9%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis depositarios",
+        "descripcion": "El P95 mejoró frente a la versión anterior de 8.89s a 8.35s.",
+        "evidencia": "P95 mejoró de 8.89s a 8.35s (+6.1%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "El P95 mejoró frente a la versión anterior de 19.6s a 17.91s.",
+        "evidencia": "P95 mejoró de 19.6s a 17.91s (+8.7%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Rendimiento",
+        "descripcion": "Se registra una tendencia sostenida al alza durante 3 versiones consecutivas y degradación del P95 histórico.",
+        "evidencia": "P95 aumentó de 3.11s a 3.37s (-8.6%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un incremento en el volumen de cálculos TWR y MWR para los portfolios con múltiples sub-cuentas.",
-          "Revisar si los cambios en el esquema de valuación y bases de costo histórico agregados en esta versión incrementan el tiempo de procesamiento en el cliente.",
-          "Podría existir contención en las consultas de series temporales de rendimiento al procesar múltiples metodologías simultáneamente."
-        ]
-      },
-      {
-        "seccion": "Agenda",
-        "hipotesis": [
-          "El filtrado de instrumentos específicos como Bonos en estado Pendiente podría requerir la optimización de consultas pesadas sobre el backend.",
-          "Revisar si el volumen de registros pendientes a mostrar en el primer ingreso genera cuellos de botella en la renderización de la tabla."
+          "Podría deberse a un incremento en el volumen de cálculos de métricas MWR y TWR para carteras complejas.",
+          "Revisar si los cambios en esquemas de valuación e incorporación de nuevas acciones de resultado impactan en los tiempos de renderizado de los gráficos de retorno.",
+          "Podría estar relacionado con la mayor cantidad de series de datos procesadas simultáneamente en las cartas de rendimiento."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar las consultas de backend y renderizado para el primer ingreso en Agenda con instrumentos Bonos pendientes.",
+        "accion": "Investigar los tiempos elevados en 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' en Agenda (59.01s)",
         "seccion": "Agenda",
-        "evidencia": "P95 actual elevado de 60.94s en la acción de instrumentos Bonos estado Pendiente."
-      },
-      {
-        "prioridad": "P1",
-        "accion": "Analizar el impacto de los cálculos de rendimiento (TWR/MWR) que afectan a 57 acciones degradadas en la sección Rendimiento.",
-        "seccion": "Rendimiento",
-        "evidencia": "Tendencia sostenida de 3 versiones con aumento de P95 a 3.38s y 23.6% de acciones degradadas."
+        "evidencia": "P95 actual de 59.01s en la acción con mayor latencia de la sección"
       },
       {
         "prioridad": "P2",
-        "accion": "Revisar los tiempos de carga inicial en la sección Mi dinero para mantener la estabilidad lograda frente a su histórico.",
-        "seccion": "Mi dinero",
-        "evidencia": "P95 actual de 23.09s a pesar de la mejora frente al histórico de 82.57s."
+        "accion": "Auditar el rendimiento de las nuevas acciones añadidas en la sección Resultado, particularmente 'Cambio a base de costo histórico del portfolio LH INVERSIONES SIN RE'",
+        "seccion": "Resultado",
+        "evidencia": "P95 elevado de 47.18s en la nueva acción"
       },
       {
         "prioridad": "P3",
-        "accion": "Monitorear el comportamiento de las nuevas acciones de 'Cambio a base de costo histórico' introducidas en la sección Resultado.",
-        "seccion": "Resultado",
-        "evidencia": "Nuevas acciones incorporadas con variabilidad en P95, destacando el portfolio LH INVERSIONES SIN RE con 47.38s."
+        "accion": "Monitorear la tendencia sostenida de la sección Rendimiento para evitar futuras degradaciones acumuladas",
+        "seccion": "Rendimiento",
+        "evidencia": "Incremento sostenido en las últimas 3 versiones (P95 actual de 3.37s)"
       }
     ]
   }
