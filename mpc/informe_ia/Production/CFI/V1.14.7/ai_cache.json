@@ -1,88 +1,82 @@
 {
-  "hash": "466a444dc67b5f8308cd08e05982f115f825f3bbc718f490b189241f00713a3f",
+  "hash": "4c0f6bf4157f4e11a1eb132234347a52ca5a2ccd5731309ac611b554862e08f7",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 muestra un P95 global de 21.53s, con señales mixtas de rendimiento. Se destaca una severa degradación en la sección Agenda (P95 de 57.61s, +417.3% vs histórico) y una tendencia sostenida a la baja en Rendimiento (4 versiones degradando).",
+    "resumen_ejecutivo": "La versión V1.14.7 presenta señales mixtas con un score de salud de 76 y 3 secciones con degradación. La sección Agenda concentra problemas severos con un P95 de 57.61s y acciones persistentemente lentas superiores a los 100 segundos. En contraste, Mis operaciones muestra una mejora notable del 85.2% en su P95.",
     "escalar": {
-      "titulo": "Degradación crítica en Agenda y acciones persistentemente lentas",
-      "detalle": "La sección Agenda alcanzó un P95 de 57.61s (+417.3% vs histórico) y la acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente' acumula 4 de 5 versiones superando el umbral con un P95 actual de 107.77s."
+      "titulo": "Degradación crítica y lentitud persistente en la sección Agenda",
+      "detalle": "Agenda registra un P95 de 57.61s (-417.3% vs histórico) y contiene acciones críticas como el primer ingreso con bonos pendientes que acumula 4 de 5 versiones superando los umbrales con 107.77s."
     },
     "investigar": {
-      "titulo": "Investigar incremento de latencia en la sección Rendimiento",
-      "detalle": "La sección Rendimiento acumula 4 versiones consecutivas de degradación sostenida, elevando su P95 actual a 7.48s desde una base de 5.38s en V1.12.5."
+      "titulo": "Tendencia sostenida a la baja en la sección Rendimiento",
+      "detalle": "Rendimiento acumula 4 versiones consecutivas de degradación estructural, pasando de un P95 de 5.38s en V1.12.5 a 7.54s en la versión actual V1.14.7."
     },
     "optimizar": {
-      "titulo": "Optimizar tiempos de carga en filtros complejos de Agenda",
-      "detalle": "Las consultas de bonos pendientes y con rangos de fechas extensos generan picos de P95 de hasta 173.69s, representando el mayor cuello de botella de la plataforma."
+      "titulo": "Oportunidad de replicar mejoras de rendimiento en Mis operaciones",
+      "detalle": "La sección Mis operaciones redujo su P95 a 7.6s (mejora de 85.2%), impulsada por filtros de 1 mes que bajaron de 29.45s a 8.82s."
     },
     "hallazgos": [
       {
         "tipo": "alerta",
         "seccion": "Agenda",
-        "descripcion": "La sección Agenda registra un P95 de 57.61s, degradándose un 417.3% frente a su valor histórico de 11.14s.",
-        "evidencia": "P95 actual de 57.61s vs 11.14s histórico (-417.3%)"
-      },
-      {
-        "tipo": "alerta",
-        "seccion": "Agenda",
-        "descripcion": "Acción persistentemente lenta en consultas de bonos pendientes.",
-        "evidencia": "Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente estuvo 4 de 5 versiones sobre el umbral (P95 actual: 107.77s)"
+        "descripcion": "Acción persistentemente lenta: Primer ingreso con Bonos y estado Pendiente supera umbrales en 4 de 5 versiones.",
+        "evidencia": "P95 actual de 107.77s con un máximo histórico de 179.12s (4 de 5 versiones sobre el umbral)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
         "descripcion": "Tendencia sostenida de degradación durante 4 versiones consecutivas.",
-        "evidencia": "P95 aumentó de 5.38s en V1.12.5 a 7.48s en V1.14.7"
+        "evidencia": "P95 aumentó de 5.38s en V1.12.5 a 7.54s en V1.14.7 (-26.0% vs histórico)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "Mejora significativa en el P95 de la sección frente al histórico.",
-        "evidencia": "P95 mejoró de 51.21s a 7.63s (+85.1%)"
+        "descripcion": "Mejora significativa en el P95 global de la sección frente a la línea base histórica.",
+        "evidencia": "P95 mejoró de 51.21s a 7.6s (+85.2%)"
       },
       {
-        "tipo": "mejora",
-        "seccion": "Mis depositarios",
-        "descripcion": "Mejora puntual en la comparativa contra la versión anterior.",
-        "evidencia": "P95 mejoró de 3.78s a 3.56s (+5.8%)"
+        "tipo": "degradacion",
+        "seccion": "Agenda",
+        "descripcion": "Degradación general de la sección Agenda en comparación con la versión anterior.",
+        "evidencia": "P95 actual de 57.61s frente a 44.78s de la versión anterior (-28.6%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Agenda",
         "hipotesis": [
-          "Podría deberse a un incremento en el volumen de operaciones pendientes procesadas por las queries de backend.",
-          "Revisar si los filtros por rango de fechas (1 mes hacia atrás) generan un escaneo completo de tablas sin indexación adecuada.",
-          "Podría existir un cuello de botella en la serialización de grandes volúmenes de datos financieros en el cliente."
+          "Podría deberse a una mayor acumulación de operaciones pendientes de bonos que incrementa el volumen de datos devueltos por el backend.",
+          "Revisar si los tiempos de consulta para instrumentos en estado pendiente carecen de índices adecuados en la base de datos.",
+          "Evaluar si la paginación o el filtrado por rangos de fecha amplios (1 mes hacia atrás) saturan el renderizado en el DOM."
         ]
       },
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría estar relacionado con el cálculo en caliente de métricas complejas (TWR/MWR) al navegar entre carteras.",
-          "Revisar si se introdujeron nuevos componentes gráficos que sobrecarguen el renderizado del DOM en iteraciones recientes."
+          "Podría estar relacionado con el incremento en el cálculo de métricas complejas (TWR/MWR) a medida que se acumula historia de portfolios.",
+          "Revisar si existen llamadas redundantes al servidor al alternar entre diferentes métodos de retorno financiero."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar las consultas y la indexación para la acción 'Primer ingreso: Tipo de instrumento Bonos, estado: Pendiente'",
+        "accion": "Optimizar las consultas y el procesamiento de bonos en estado pendiente dentro de la sección Agenda.",
         "seccion": "Agenda",
-        "evidencia": "La acción acumula 4 de 5 versiones sobre el umbral con un P95 actual de 107.77s."
+        "evidencia": "Acción persistentemente lenta presente en 4 de 5 versiones con un P95 actual de 107.77s."
       },
       {
         "prioridad": "P2",
-        "accion": "Auditar el rendimiento de las consultas y paginación en la sección Agenda para mitigar la degradación del P95 a 57.61s",
-        "seccion": "Agenda",
-        "evidencia": "Degradación del 417.3% frente al histórico."
+        "accion": "Analizar los tiempos de respuesta en el cálculo de gráficos de retorno para frenar la tendencia sostenida.",
+        "seccion": "Rendimiento",
+        "evidencia": "Degradación sostenida durante 4 versiones consecutivas con P95 actual en 7.54s."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar la tendencia sostenida de aumento de tiempos en la sección Rendimiento durante las últimas 4 versiones",
-        "seccion": "Rendimiento",
-        "evidencia": "El P95 aumentó progresivamente de 5.38s a 7.48s."
+        "accion": "Documentar y estandarizar las prácticas de optimización aplicadas en Mis operaciones para otros módulos.",
+        "seccion": "Mis operaciones",
+        "evidencia": "Mejora de 85.2% en el P95 de la sección."
       }
     ]
   }
