@@ -1,99 +1,95 @@
 {
-  "hash": "3280628b6066575ad7fed5a92b7a8143a5aefe231ca046528c0e45b5e6ca22c4",
+  "hash": "6c058824da627c02750a955b18814598e93f4d42a25175a562c905b99dddaaeb",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión v1.47.1 presenta un estado de atención debido a que la sección Calculadora supera fuertemente el umbral absoluto con un P95 de 79.63s, sumado a 5 secciones con degradación vs histórico. No obstante, se observan mejoras estructurales importantes en Arbitraje (-16.9%) y en múltiples acciones individuales de Analizar y Curvas.",
+    "resumen_ejecutivo": "La versión v1.47.1 presenta un estado de atención debido a la sección Calculadora, que supera el umbral de rendimiento con un P95 de 84.02s. Asimismo, se registran 5 secciones con degradación frente al histórico y tendencias sostenidas en Graficador, Mis portafolios y Screener.",
     "escalar": {
-      "titulo": "Calculadora y acción Simular inversiones AL30 superan umbrales críticos",
-      "detalle": "La sección Calculadora registra un P95 de 79.63s y la acción Simular inversiones de la especie AL30 se mantiene persistentemente lenta en 5 de 5 versiones medidas (82.83s actual)."
+      "titulo": "Atención urgente a la acción crítica persistente en Calculadora",
+      "detalle": "La acción 'Simular inversiones de la especie AL30' acumula 5 de 5 versiones sobre el umbral de SLA, alcanzando un P95 actual de 85.6s (máximo histórico de 92.06s)."
     },
     "investigar": {
-      "titulo": "Tendencias sostenidas de degradación en Mis portafolios y Screener",
-      "detalle": "Mis portafolios (12.21s) y Screener (13.35s) acumulan 4 versiones consecutivas con aumentos sostenidos en su P95 desde v1.46.6."
+      "titulo": "Tendencias sostenidas y degradación en múltiples secciones",
+      "detalle": "Graficador, Mis portafolios y Screener acumulan 4 versiones consecutivas con aumentos en sus tiempos de P95, destacando Graficador con una degradación del 20.5% frente a su histórico (12.0s)."
     },
     "optimizar": {
-      "titulo": "Reducir latencia en la Calculadora de inversiones",
-      "detalle": "Optimizar el flujo de simulación de especies para mitigar el impacto score de 398.1 en la sección Calculadora, que concentra la mayor lentitud del sistema."
+      "titulo": "Optimización del flujo de simulación y cálculo de bonos",
+      "detalle": "La sección Calculadora concentra el mayor impacto en el sistema con un impact score de 420.1 y un P95 actual de 84.02s, siendo la principal oportunidad de mejora en la experiencia de usuario."
     },
     "hallazgos": [
       {
         "tipo": "alerta",
         "seccion": "Calculadora",
-        "descripcion": "La acción Simular inversiones de la especie AL30 superó el umbral en 5 de 5 versiones medidas.",
-        "evidencia": "P95 actual de 82.83s con un máximo histórico de 92.06s"
+        "descripcion": "Acción persistentemente lenta superando el umbral absoluto en 5 de 5 versiones medidas.",
+        "evidencia": "Simular inversiones de la especie AL30 tiene un P95 actual de 85.6s (máx 92.06s)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Graficador",
+        "descripcion": "Degradación sostenida durante 4 versiones consecutivas y caída frente al histórico.",
+        "evidencia": "P95 actual de 12.0s frente a 9.96s histórico (-20.5%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Mis portafolios",
-        "descripcion": "Tendencia sostenida de degradación durante 4 versiones consecutivas.",
-        "evidencia": "P95 aumentó de 7.9s en v1.46.6 a 12.21s en v1.47.1 (+14.4% vs histórico)"
+        "descripcion": "Tendencia sostenida de degradación en las últimas 4 versiones.",
+        "evidencia": "P95 aumentó de 7.9s (v1.46.6) a 12.11s en la versión actual (-13.4% vs histórico)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Screener",
-        "descripcion": "Tendencia sostenida de degradación durante 4 versiones consecutivas.",
-        "evidencia": "P95 aumentó de 3.92s en v1.46.6 a 13.35s en v1.47.1 (-5.2% vs histórico)"
+        "descripcion": "Incremento sostenido del tiempo P95 durante 4 versiones consecutivas.",
+        "evidencia": "P95 actual de 13.63s frente a un inicio de tendencia en 3.92s en v1.46.6"
       },
       {
         "tipo": "mejora",
         "seccion": "Arbitraje",
-        "descripcion": "Mejora significativa del P95 de la sección frente al histórico.",
-        "evidencia": "P95 mejoró de 13.89s a 11.55s (+16.9%)"
+        "descripcion": "Mejora en el rendimiento general de la sección frente al histórico.",
+        "evidencia": "P95 mejoró de 13.89s a 12.24s (+11.9%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Analizar",
-        "descripcion": "Recuperación fuerte en acciones individuales como Condiciones de Emisión.",
-        "evidencia": "Mejor acción mejoró de 9.09s a 1.04s (-88.5%) en v1.47.1"
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Curvas",
-        "descripcion": "Degradación del P95 de la sección respecto al histórico y a la versión anterior.",
-        "evidencia": "P95 actual de 21.64s frente a 20.57s histórico (-5.2%)"
+        "descripcion": "Recuperación fuerte en acciones específicas de condiciones de emisión.",
+        "evidencia": "Ingreso a la pestaña Condiciones de Emisión de BDC28 mejoró un 74.8% (de 4.88s a 1.23s)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Calculadora",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de los cálculos financieros y corridas de simulaciones para la especie AL30 en el cliente.",
-          "Revisar si los tiempos de respuesta de APIs externas de cotizaciones o curvas de bonos están afectando el renderizado de la calculadora."
+          "Podría deberse a un incremento en la complejidad de los cálculos financieros ejecutados en el cliente para la especie AL30.",
+          "Revisar si existen llamadas sincrónicas excesivas a servicios de pricing al simular carteras complejas.",
+          "Analizar posibles cuellos de botella en el renderizado de componentes pesados en la interfaz de simulación."
         ]
       },
       {
-        "seccion": "Mis portafolios",
+        "seccion": "Graficador",
         "hipotesis": [
-          "Podría estar relacionado con la serialización de volúmenes crecientes de datos de posiciones de clientes en el DOM.",
-          "Revisar si las consultas de agregación de carteras y proyección de flujos de fondos requieren optimización de índices o paginación."
+          "Podría estar relacionado con la optimización en la serialización de series temporales grandes enviadas al gráfico.",
+          "Revisar si la carga de librerías de ploteo ha sufrido modificaciones en las últimas 4 versiones.",
+          "Evaluar la implementación de políticas de caché para evitar recomputar gráficos ya renderizados."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar el motor de cálculo y renderizado de la acción Simular inversiones de la especie AL30 en la Calculadora.",
+        "accion": "Optimizar el motor de cálculo y la renderización en la Calculadora para la simulación de AL30",
         "seccion": "Calculadora",
-        "evidencia": "La acción acumula 5 de 5 versiones sobre el umbral con un P95 actual de 82.83s."
+        "evidencia": "Simular inversiones de la especie AL30 acumula 5 de 5 versiones sobre el umbral con un P95 de 85.6s"
       },
       {
         "prioridad": "P2",
-        "accion": "Investigar el cuello de botella en las consultas y renderizado de la sección Mis portafolios tras 4 versiones de degradación sostenida.",
-        "seccion": "Mis portafolios",
-        "evidencia": "Tendencia sostenida con P95 actual de 12.21s y degradación del 14.4% vs histórico."
-      },
-      {
-        "prioridad": "P2",
-        "accion": "Revisar los tiempos de carga en el flujo del Screener debido a la tendencia negativa acumulada en 4 versiones.",
-        "seccion": "Screener",
-        "evidencia": "P95 actual de 13.35s con incremento sostenido desde v1.46.6."
+        "accion": "Auditar el rendimiento de renderizado en las secciones con tendencias sostenidas (Graficador, Mis portafolios y Screener)",
+        "seccion": "Graficador",
+        "evidencia": "Acumulan 4 versiones consecutivas de degradación en el P95"
       },
       {
         "prioridad": "P3",
-        "accion": "Auditar los cambios recientes en la sección Curvas para mitigar la regresión observada frente a la versión anterior.",
-        "seccion": "Curvas",
-        "evidencia": "Degradación del 16.1% en la comparativa de versión anterior (P95 de 21.64s)."
+        "accion": "Documentar y replicar las buenas prácticas de optimización aplicadas en Analizar (Condiciones de Emisión) hacia otras secciones",
+        "seccion": "Analizar",
+        "evidencia": "Acciones específicas en esta sección lograron mejoras superiores al 70% (ej. BDC28 pasó de 4.88s a 1.23s)"
       }
     ]
   }
