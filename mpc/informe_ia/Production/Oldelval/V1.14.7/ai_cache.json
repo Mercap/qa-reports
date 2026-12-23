@@ -1,69 +1,87 @@
 {
-  "hash": "cdfe12b0582cd7e4f7f1a7484065e410b7926f3228449d971862ae62ee8bb487",
+  "hash": "7b386d20de7e04981f94c45d396441b12ca4a101a257e4dc36eccd77e3d5b42c",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.14.7 de MPC muestra un rendimiento mixto con un UX Health Score de 92 y 2 secciones con mejoras notables como Mis portfolios (-15.2% en P95). Sin embargo, Mis depositarios experimenta una degradación del 6.0% con acciones críticas que superan los 10 segundos, requiriendo atención en interacciones específicas.",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra un rendimiento general estable con un UX health score de 92 y mejoras destacadas en Mis portfolios y Mis operaciones. Sin embargo, se observa una degradación en la sección Mis depositarios (P95 de 6.47s) impulsada por acciones específicas como la deselección de cuentas bancarias. Además, el Home continúa presentando tiempos elevados con un P95 de 9.79s.",
     "escalar": {
-      "titulo": "Degradación crítica en acción de Mis depositarios",
-      "detalle": "La acción de deseleccionar la cuenta Banco Macro en Mis depositarios aumentó a 10.4s de P95, lo que representa una degradación del 75.5% respecto al histórico."
+      "titulo": "Degradación crítica en la acción de deseleccionar cuentas en Mis depositarios",
+      "detalle": "La acción de deseleccionar la cuenta Banco Macro aumentó su P95 un 70.4% pasando de 5.93s a 10.1s en la versión V1.14.7."
     },
     "investigar": {
-      "titulo": "Incremento de latencia en filtrado de Agenda y Mis operaciones",
-      "detalle": "La acción de tipo de instrumento Bonos pendientes en Agenda aumentó un 68.3% (1.96s) y el filtro de 1 mes con depositario Adcap en Mis operaciones subió un 49.3% (1.47s)."
+      "titulo": "Anomalía de rendimiento en filtros de Agenda",
+      "detalle": "La acción de primer ingreso con tipo de instrumento Bonos y estado Pendiente experimentó una degradación del 66.5%, subiendo de 1.17s a 1.94s."
     },
     "optimizar": {
-      "titulo": "Oportunidad de mejora en tiempos de carga inicial de Home y Mis depositarios",
-      "detalle": "Home mantiene un P95 de 9.84s y Mis depositarios de 6.47s, siendo las secciones más pesadas de la plataforma que afectan la experiencia inicial."
+      "titulo": "Oportunidad de mejora en tiempos de carga del Home",
+      "detalle": "El Home mantiene un P95 elevado de 9.79s, con ingresos a portfolios específicos como Total Compañía alcanzando los 12.34s."
     },
     "hallazgos": [
       {
+        "tipo": "degradacion",
+        "seccion": "Mis depositarios",
+        "descripcion": "La acción de deseleccionar la cuenta Banco Macro se degradó significativamente un 70.4%.",
+        "evidencia": "P95 empeoró de 5.93s a 10.1s (+70.4%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Agenda",
+        "descripcion": "Degradación en el filtrado de instrumentos de tipo Bonos en estado Pendiente.",
+        "evidencia": "P95 empeoró de 1.17s a 1.94s (+66.5%)"
+      },
+      {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "El P95 general de Mis portfolios mejoró un 15.2% pasando de 8.89s a 7.54s.",
-        "evidencia": "P95 mejoró de 8.89s a 7.54s (-15.2%)"
+        "descripcion": "Mejora general en la sección Mis portfolios en comparación con la versión anterior.",
+        "evidencia": "P95 mejoró de 8.89s a 7.56s (+15.0%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 general de Mis operaciones mejoró un 5.0% pasando de 5.59s a 5.3s.",
-        "evidencia": "P95 mejoró de 5.59s a 5.3s (-5.0%)"
+        "descripcion": "Optimización notable en el primer ingreso al filtro de 1 mes de operaciones.",
+        "evidencia": "P95 mejoró de 9.62s a 5.82s (+39.6%)"
       },
       {
-        "tipo": "degradacion",
-        "seccion": "Mis depositarios",
-        "descripcion": "El P95 general de Mis depositarios empeoró un 6.0% pasando de 6.1s a 6.47s.",
-        "evidencia": "P95 aumentó de 6.1s a 6.47s (-6.0%)"
+        "tipo": "mejora",
+        "seccion": "Rendimiento",
+        "descripcion": "Múltiples acciones mejoraron en la carta de rendimiento con método MWR y TWR.",
+        "evidencia": "Acciones como el segundo ingreso a Última semana SDE mejoraron de 0.83s a 0.57s (+31.3%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de las consultas al filtrar cuentas bancarias específicas como Banco Macro.",
-          "Revisar si la renderización de componentes al deseleccionar depositarios genera re-renders innecesarios en el DOM.",
-          "Podría estar relacionado con la sincronización de estados asíncronos al modificar los filtros de depositarios."
+          "Podría deberse a un incremento en la complejidad de las consultas al filtrar o deseleccionar cuentas con múltiples depositarios asociados en la base de datos.",
+          "Revisar si los eventos de cambio de estado en la UI de Mis depositarios disparan múltiples renderizados innecesarios en el cliente.",
+          "Analizar si la sincronización del estado de cuentas con APIs externas de backend genera demoras al deseleccionar Banco Macro."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar el manejo de estado y consultas al deseleccionar cuentas en la sección Mis depositarios",
+        "accion": "Investigar y optimizar el manejo de estado y llamadas de red al deseleccionar cuentas bancarias en Mis depositarios.",
         "seccion": "Mis depositarios",
-        "evidencia": "La acción de deseleccionar Banco Macro llegó a 10.4s de P95 (+75.5% vs histórico)"
+        "evidencia": "La acción de deseleccionar Banco Macro alcanzó un P95 de 10.1s con una degradación del 70.4%."
       },
       {
         "prioridad": "P2",
-        "accion": "Revisar la performance de los filtros por tipo de instrumento y estados en la sección Agenda",
+        "accion": "Revisar la indexación o la lógica de filtrado para instrumentos de tipo Bonos y estados pendientes en la Agenda.",
         "seccion": "Agenda",
-        "evidencia": "La acción de instrumentos Bonos pendientes aumentó un 68.3% alcanzando 1.96s"
+        "evidencia": "Degradación del 66.5% en el P95 de la acción de filtrado de Bonos pendientes (1.94s)."
+      },
+      {
+        "prioridad": "P2",
+        "accion": "Optimizar los tiempos de carga inicial y transiciones en el Home para reducir el P95 de la sección por debajo de 9s.",
+        "seccion": "Home",
+        "evidencia": "El P95 actual del Home es de 9.79s, con acciones específicas superando los 12s."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar la carga de portfolios destacados en Home para reducir su P95 por debajo de los 10 segundos",
-        "seccion": "Home",
-        "evidencia": "El P95 actual de Home es de 9.84s con acciones individuales superando los 12s"
+        "accion": "Documentar y replicar las buenas prácticas aplicadas en Rendimiento y Mis operaciones para mantener la tendencia positiva en otras secciones.",
+        "seccion": "General",
+        "evidencia": "Secciones como Mis operaciones y Rendimiento registraron mejoras superiores al 25% en múltiples acciones."
       }
     ]
   }
