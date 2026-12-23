@@ -1,0 +1,94 @@
+{
+  "hash": "8eff119668ff221b33b73ba4b05fbd0f20352f38981a1db5ca2e4b9db180712d",
+  "ai_model": "gemini-2.5-flash",
+  "conclusions": {
+    "estado_general": "bueno",
+    "resumen_ejecutivo": "La versión V1.15.7 de MPC muestra una excelente evolución global con un UX health score de 100 y 7 de 8 secciones mejorando significativamente respecto a la versión anterior (V1.14.7). Destacan recuperaciones notables como Agenda, que mejoró su P95 de 57.61s a 6.76s (+88.3%), aunque la sección Resultado mantiene un P95 absoluto elevado de 36.34s que requiere monitoreo.",
+    "escalar": {
+      "titulo": "Monitoreo de tiempos elevados en la sección Resultado",
+      "detalle": "Aunque la sección Resultado mejoró un 29.1% respecto a la versión anterior, su P95 actual se mantiene en 36.34s, con acciones específicas como el primer ingreso al portfolio CFI base de costo llegando a 43.1s."
+    },
+    "investigar": {
+      "titulo": "Análisis de estabilidad en la sección Rendimiento",
+      "detalle": "Rendimiento es la única sección que no acompañó la tendencia general de mejora, registrando una leve variación de -3.6% vs histórico (P95 de 7.3s) y 4 acciones con degradaciones puntuales mayores al 14%."
+    },
+    "optimizar": {
+      "titulo": "Optimización de tiempos de cálculo en esquemas de valuación",
+      "detalle": "Las acciones de cambio de esquema de valuación y P&L en la sección Resultado (ej. TC Oficial y USD MEP) concentran los mayores tiempos absolutos del sistema, superando los 34s y afectando la experiencia en portfolios complejos."
+    },
+    "hallazgos": [
+      {
+        "tipo": "mejora",
+        "seccion": "Agenda",
+        "descripcion": "El P95 de la sección Agenda mejoró drásticamente de 57.61s a 6.76s (+88.3%) en comparación con la versión anterior.",
+        "evidencia": "P95 anterior: 57.61s → P95 actual: 6.76s (+88.3%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mi dinero",
+        "descripcion": "El P95 de la sección Mi dinero mejoró de 13.91s a 7.54s (+45.8%) frente a la línea base histórica.",
+        "evidencia": "P95 histórico: 13.91s → P95 actual: 7.54s (+45.8%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis depositarios",
+        "descripcion": "La sección Mis depositarios registró una mejora del 34.4% respecto a la versión anterior, reduciendo su P95 de 3.6s a 2.36s.",
+        "evidencia": "P95 anterior: 3.6s → P95 actual: 2.36s (+34.4%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis operaciones",
+        "descripcion": "La sección Mis operaciones mejoró un 36.4% en su P95 frente a la versión inmediata anterior.",
+        "evidencia": "P95 anterior: 7.6s → P95 actual: 4.83s (+36.4%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis portfolios",
+        "descripcion": "La sección Mis portfolios redujo su P95 de 22.87s a 18.75s (+18.0%) en la comparativa con V1.14.7.",
+        "evidencia": "P95 anterior: 22.87s → P95 actual: 18.75s (+18.0%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Resultado",
+        "descripcion": "La sección Resultado mostró una sólida recuperación, mejorando su P95 de 51.28s a 36.34s (+29.1%) respecto al histórico.",
+        "evidencia": "P95 histórico: 51.28s → P95 actual: 36.34s (+29.1%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "La sección Home presentó una mejora sostenida en sus acciones, reduciendo el P95 global de la vista a 22.67s.",
+        "evidencia": "P95 anterior: 28.82s → P95 actual: 22.67s (+21.4%)"
+      }
+    ],
+    "causa_raiz": [
+      {
+        "seccion": "Resultado",
+        "hipotesis": [
+          "Podría deberse a la complejidad en el procesamiento de múltiples esquemas de valuación (ARS, TC Oficial, USD MEP) para portfolios institucionales grandes como CFI.",
+          "Revisar si la carga de datos históricos de base de costo al inicio del periodo genera cuellos de botella en la consulta de P&L no realizado.",
+          "Podría beneficiarse de una optimización en la agregación de resultados calculados del lado del servidor o estrategias de caché para consultas repetidas."
+        ]
+      }
+    ],
+    "recomendaciones": [
+      {
+        "prioridad": "P1",
+        "accion": "Auditar y optimizar las consultas de valuación y base de costo en la sección Resultado para reducir el P95 por debajo de los 30 segundos.",
+        "seccion": "Resultado",
+        "evidencia": "P95 actual de 36.34s y acciones individuales superando los 43s."
+      },
+      {
+        "prioridad": "P2",
+        "accion": "Analizar los factores que limitaron la mejora en la sección Rendimiento y revisar las 4 acciones que presentaron degradaciones puntuales mayores al 14%.",
+        "seccion": "Rendimiento",
+        "evidencia": "Variación de -3.6% vs histórico y P95 estable en 7.3s con casos puntuales degradados hasta un 52.4%."
+      },
+      {
+        "prioridad": "P3",
+        "accion": "Documentar las prácticas de optimización aplicadas en la sección Agenda que permitieron una mejora récord del 88.3% para replicarlas en otras vistas complejas.",
+        "seccion": "Agenda",
+        "evidencia": "Mejora del P95 de 57.61s a 6.76s entre versiones."
+      }
+    ]
+  }
+}
