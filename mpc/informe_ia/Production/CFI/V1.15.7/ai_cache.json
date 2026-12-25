@@ -1,100 +1,82 @@
 {
-  "hash": "5f0c07eeadd1757dd9471d79f8173d6b41e0212dbae88f3ab0fcbcddf62f4e1c",
+  "hash": "9a0eca45776e763e5a9c03b3b77408dccb8f15c3978e151a05912fd133b54a4c",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "excelente",
-    "resumen_ejecutivo": "La versión V1.15.7 presenta un rendimiento óptimo con un UX health score de 100 y 7 de 8 secciones mostrando mejoras significativas frente a su histórico. Destacan reducciones drásticas en Agenda (-83.1% P95) y Mis depositarios (-37.8% P95), sin registrarse secciones con degradaciones críticas ni alertas de SLA.",
+    "estado_general": "bueno",
+    "resumen_ejecutivo": "La versión V1.15.7 de MPC muestra una mejora generalizada en todas sus secciones en comparación con la línea base histórica, destacando reducciones notables en Agenda (-85.2%) y Mis depositarios (-37.1%). El score de salud de UX se mantiene en 100 y no se registran secciones con degradaciones significativas ni en SLA crítico.",
     "escalar": {
-      "titulo": "No hay incidentes críticos ni degradaciones de SLA en esta versión",
-      "detalle": "El sistema se encuentra operando dentro de los parámetros esperados de performance. No se detectan alertas críticas que requieran escalamiento urgente."
+      "titulo": "No se requieren escalamientos urgentes en la versión actual",
+      "detalle": "El sistema no presenta secciones con degradaciones mayores al 15% ni superan los umbrales absolutos de SLA crítico en V1.15.7."
     },
     "investigar": {
-      "titulo": "Degradación puntual en acciones específicas de Rendimiento",
-      "detalle": "Aunque la sección se mantiene estable, el segundo ingreso a la carta de rendimiento con método MWR en el portfolio CFI aumentó su P95 a 3.92s (+75.32% vs V1.14.7)."
+      "titulo": "Comportamiento crónico en acciones específicas de Agenda",
+      "detalle": "Existen acciones como 'Segundo ingreso: Tipo de instrumento Bonos, estado: Pendiente' que presentan un P95 de 11.74s y un patrón recurrente donde su P95 fue ≥40% superior a su propia media histórica en 3 de las últimas 5 versiones."
     },
     "optimizar": {
-      "titulo": "Reducir latencia en la sección Resultado y Home",
-      "detalle": "Resultado registra un P95 de 38.24s (impact score 1376.6) y Home alcanza 23.4s, siendo las áreas con mayor potencial de mejora en la experiencia de usuario a pesar de haber mejorado respecto al histórico."
+      "titulo": "Optimización del tiempo de respuesta en la sección Resultado",
+      "detalle": "A pesar de haber mejorado un 29% frente al histórico, Resultado registra el mayor impacto absoluto con un P95 actual de 36.4s y un impact_score de 1310.4 debido al volumen y complejidad de sus 36 acciones."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "El P95 mejoró de 48.38s a 8.17s (-83.1%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 48.38s a 8.17s (-83.1%)"
+        "descripcion": "El P95 de la sección Agenda mejoró significativamente respecto a la versión anterior.",
+        "evidencia": "P95 mejoró de 57.61s a 7.16s (+87.6%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis depositarios",
-        "descripcion": "El P95 mejoró de 3.67s a 2.28s (-37.8%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 3.67s a 2.28s (-37.8%)"
+        "descripcion": "Reducción importante en los tiempos de respuesta de la sección.",
+        "evidencia": "P95 mejoró de 3.6s a 2.31s (+36.0%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 mejoró de 7.58s a 5.01s (-34.0%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 7.58s a 5.01s (-34.0%)"
+        "descripcion": "Optimización en la carga y filtrado de operaciones.",
+        "evidencia": "P95 mejoró de 7.6s a 5.05s (+33.5%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Resultado",
-        "descripcion": "El P95 mejoró de 51.28s a 38.24s (-25.4%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 51.28s a 38.24s (-25.4%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Home",
-        "descripcion": "El P95 mejoró de 29.12s a 23.4s (-19.6%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 29.12s a 23.4s (-19.6%)"
+        "descripcion": "Disminución notable en el tiempo de procesamiento de P&L y valuaciones.",
+        "evidencia": "P95 mejoró de 51.28s a 36.4s (+29.0%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "El P95 mejoró de 23.18s a 18.84s (-18.7%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 23.18s a 18.84s (-18.7%)"
+        "descripcion": "Mejora en la visualización y listado de portfolios.",
+        "evidencia": "P95 mejoró de 22.87s a 19.19s (+16.1%)"
       },
       {
+        "degradacion": "degradacion",
         "tipo": "degradacion",
-        "seccion": "Rendimiento",
-        "descripcion": "Comportamiento crónico detectado en acciones de Agenda y ligeras subas puntuales en Rendimiento.",
-        "evidencia": "Acción con P95 ≥40% sobre su media histórica en 3 de 5 versiones"
+        "seccion": "Agenda",
+        "descripcion": "Acciones con comportamiento crónico elevado respecto a su media histórica.",
+        "evidencia": "3 de 5 versiones con P95 ≥40% sobre su media histórica (P95 actual: 11.74s)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Resultado",
         "hipotesis": [
-          "Podría deberse a una mayor complejidad en los cálculos de P&L y valuación de portfolios bajo distintos esquemas de tipo de cambio.",
-          "Revisar si el volumen de transacciones históricas afecta la carga inicial del portfolio CFI.",
-          "Analizar la optimización de consultas SQL relacionadas con la base de costo a inicio de periodo."
-        ]
-      },
-      {
-        "seccion": "Home",
-        "hipotesis": [
-          "Podría estar vinculado a la agregación de datos de múltiples portfolios destacados al cargar la vista principal.",
-          "Revisar los tiempos de respuesta de los servicios backend que alimentan los accesos directos de la Home."
+          "Podría deberse al volumen de cálculos complejos en el motor de P&L realizado y no realizado.",
+          "Revisar si los cambios de esquema de valuación (ARS - TC Oficial/BNA) generan consultas pesadas en base de datos.",
+          "Analizar posibles cuellos de botella en la serialización de grandes estructuras de datos financieras al renderizar."
         ]
       }
     ],
     "recomendaciones": [
       {
-        "prioridad": "P1",
-        "accion": "Monitorear y optimizar las consultas de cálculo de valuación y P&L en la sección Resultado para reducir su P95 actual de 38.24s.",
-        "seccion": "Resultado",
-        "evidencia": "P95 actual de 38.24s y un impact score de 1376.6"
-      },
-      {
         "prioridad": "P2",
-        "accion": "Investigar la degradación puntual en acciones específicas de la carta de rendimiento con método MWR en el portfolio CFI.",
-        "seccion": "Rendimiento",
-        "evidencia": "Incremento del 75.32% en la acción de segundo ingreso (de 2.24s a 3.92s)"
+        "accion": "Investigar el comportamiento crónico en los filtros de bonos pendientes en Agenda para estabilizar su variabilidad.",
+        "seccion": "Agenda",
+        "evidencia": "Registra 3 de 5 versiones con un P95 ≥40% superior a su propia media histórica."
       },
       {
         "prioridad": "P3",
-        "accion": "Revisar la carga de portfolios destacados y accesos directos para consolidar la mejora de rendimiento en la vista Home.",
-        "seccion": "Home",
-        "evidencia": "P95 actual de 23.4s a pesar de la mejora del 19.6% frente al histórico"
+        "accion": "Optimizar las consultas y el renderizado en la sección Resultado para reducir su P95 absoluto de 36.4s.",
+        "seccion": "Resultado",
+        "evidencia": "Es la sección con mayor impact_score (1310.4) y el P95 más alto de la plataforma."
       }
     ]
   }
