@@ -1,75 +1,68 @@
 {
-  "hash": "e3273f4fee81dee9eaaaec52888a7df8f3b0d9a760c74de1b0723fcb81cbaf44",
+  "hash": "291977cbb8191504fbc3dc4a14334e443dc22aa9d542b0f79fcf30228d51890c",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.14.7 muestra un sólido rendimiento general con un UX health score de 92 y mejoras significativas en secciones clave como Mi dinero (-73.2%) y Mis operaciones (-79.4%). Sin embargo, la sección Rendimiento acumula una tendencia sostenida de degradación durante 3 versiones consecutivas, requiriendo seguimiento preventivo.",
+    "resumen_ejecutivo": "La versión V1.14.7 de MPC muestra una mejora generalizada con 5 de 7 secciones reduciendo su tiempo P95 respecto al histórico. Se destaca la optimización en Mi dinero (-74.6%) y Mis operaciones (-79.8%), mientras que Rendimiento presenta una leve degradación sostenida del 7.7%.",
     "escalar": {
-      "titulo": "No hay incidentes críticos ni degradaciones severas que requieran escalamiento urgente.",
-      "detalle": "El sistema se mantiene dentro de los parámetros de SLA establecidos sin secciones en estado crítico ni saltos abruptos recientes en acciones."
+      "titulo": "No hay incidentes críticos en la versión actual",
+      "detalle": "El sistema no registra secciones en SLA crítico (P95 > 120s) ni alertas de degradación mayor al 15% en las métricas agregadas de sección."
     },
     "investigar": {
-      "titulo": "Degradación sostenida en la sección Rendimiento durante 3 versiones",
-      "detalle": "El P95 de la sección Rendimiento aumentó de 2.8s en V1.13.4 a 3.36s en la versión actual V1.14.7, acompañado por un 24.4% de acciones degradadas."
+      "titulo": "Tendencia sostenida al alza en la sección Rendimiento",
+      "detalle": "La sección Rendimiento acumula 3 versiones consecutivas de aumento en su P95, pasando de 2.8s en V1.13.4 a 3.34s en V1.14.7."
     },
     "optimizar": {
-      "titulo": "Optimización del tiempo de carga en la sección Home y Mi dinero",
-      "detalle": "A pesar de las mejoras, Home (17.72s) y Mi dinero (22.12s) siguen registrando los tiempos de P95 más altos de la plataforma y representan la mayor oportunidad de mejora en la experiencia de usuario."
+      "titulo": "Optimizar tiempos de carga inicial en Home y Mi dinero",
+      "detalle": "Aunque mejoraron sustancialmente, Home (17.66s) y Mi dinero (21.01s) continúan siendo las secciones con mayor tiempo de respuesta absoluto para el usuario."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mi dinero",
-        "descripcion": "El P95 mejoró notablemente de 82.57s a 22.12s (-73.2%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 82.57s a 22.12s (-73.2%)"
+        "descripcion": "El P95 mejoró significativamente en la versión actual.",
+        "evidencia": "P95 mejoró de 82.57s a 21.01s (+74.6%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 mejoró de manera destacada de 24.58s a 5.07s (-79.4%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 24.58s a 5.07s (-79.4%)"
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Rendimiento",
-        "descripcion": "El P95 aumentó un 8.3% frente al histórico, marcando 3 versiones consecutivas con tendencia al alza.",
-        "evidencia": "P95 empeoró de 3.11s a 3.36s (-8.3%)"
+        "descripcion": "Reducción notable en el tiempo de procesamiento de operaciones.",
+        "evidencia": "P95 mejoró de 24.58s a 4.98s (+79.8%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Mejora sostenida en la comparativa contra la versión anterior con un incremento del 12.9% en velocidad.",
-        "evidencia": "P95 mejoró de 16.11s a 14.02s (+12.9% vs versión anterior)"
+        "descripcion": "Mejora sostenida frente a la versión anterior y el histórico.",
+        "evidencia": "P95 mejoró de 16.11s a 13.86s (+14.0% vs versión anterior)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Rendimiento",
+        "descripcion": "Tendencia sostenida de incremento en el P95 durante las últimas 3 versiones.",
+        "evidencia": "P95 aumentó de 3.11s histórico a 3.34s (-7.7%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un mayor volumen de cálculos de retorno histórico (TWR y MWR) ejecutados en el cliente al procesar múltiples portfolios simultáneamente.",
-          "Revisar si la incorporación de nuevas métricas o bases de costo histórico en versiones recientes incrementó el procesamiento en las cartas de rendimiento.",
-          "Podría estar relacionado con la serialización y renderizado de gráficos complejos de performance en las vistas de los portfolios."
+          "Podría deberse a un mayor volumen de cálculos de retorno histórico (MWR/TWR) ejecutados en cliente al procesar nuevas estructuras de portfolios.",
+          "Revisar si la incorporación de nuevas acciones de costo histórico en la versión impacta en la renderización de los gráficos de performance."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P2",
-        "accion": "Auditar el pipeline de renderizado y cálculo de métricas en la sección Rendimiento para mitigar la tendencia sostenida de degradación.",
+        "accion": "Auditar la carga de datos en la sección Rendimiento para mitigar la tendencia al alza en el P95.",
         "seccion": "Rendimiento",
-        "evidencia": "3 versiones consecutivas de degradación en el P95 (de 2.8s a 3.36s) y 59 acciones degradadas."
+        "evidencia": "Tendencia sostenida durante 3 versiones consecutivas con un P95 actual de 3.34s."
       },
       {
         "prioridad": "P3",
-        "accion": "Analizar estrategias de carga diferida (lazy loading) o paginación en la sección Mi dinero para optimizar aún más su P95 actual de 22.12s.",
+        "accion": "Evaluar estrategias de caché o paginación en la vista de Mi dinero para reducir el P95 actual de 21.01s.",
         "seccion": "Mi dinero",
-        "evidencia": "P95 actual de 22.12s, siendo una de las secciones más lentas de la plataforma."
-      },
-      {
-        "prioridad": "P3",
-        "accion": "Revisar el tiempo de respuesta en el primer ingreso al Home (17.72s) para mejorar la percepción inicial de velocidad del usuario.",
-        "seccion": "Home",
-        "evidencia": "P95 de 17.72s y un impacto score elevado en la navegación inicial."
+        "evidencia": "Continúa siendo una de las secciones con mayor tiempo absoluto de respuesta a pesar de su mejora interanual."
       }
     ]
   }
