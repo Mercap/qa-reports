@@ -1,82 +1,84 @@
 {
-  "hash": "9a0eca45776e763e5a9c03b3b77408dccb8f15c3978e151a05912fd133b54a4c",
+  "hash": "d81bb13451b336b6eee4ae4543accfa0928f40e78565a688241bfa6a457a07ec",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.15.7 de MPC muestra una mejora generalizada en todas sus secciones en comparación con la línea base histórica, destacando reducciones notables en Agenda (-85.2%) y Mis depositarios (-37.1%). El score de salud de UX se mantiene en 100 y no se registran secciones con degradaciones significativas ni en SLA crítico.",
+    "estado_general": "excelente",
+    "resumen_ejecutivo": "La versión V1.15.7 presenta un estado general excelente con un health score de 100 y 7 de 8 secciones mostrando mejoras significativas frente a la línea base histórica. Destaca especialmente la sección Agenda con una mejora del 85.1% en su P95 y ninguna sección superando los umbrales críticos de SLA.",
     "escalar": {
-      "titulo": "No se requieren escalamientos urgentes en la versión actual",
-      "detalle": "El sistema no presenta secciones con degradaciones mayores al 15% ni superan los umbrales absolutos de SLA crítico en V1.15.7."
+      "titulo": "No hay incidentes críticos ni degradaciones que requieran escalamiento urgente",
+      "detalle": "El sistema se encuentra operando dentro de parámetros óptimos, sin secciones en SLA crítico ni degradaciones estructurales significativas en esta versión."
     },
     "investigar": {
-      "titulo": "Comportamiento crónico en acciones específicas de Agenda",
-      "detalle": "Existen acciones como 'Segundo ingreso: Tipo de instrumento Bonos, estado: Pendiente' que presentan un P95 de 11.74s y un patrón recurrente donde su P95 fue ≥40% superior a su propia media histórica en 3 de las últimas 5 versiones."
+      "titulo": "Degradación puntual en cartas de rendimiento de Rendimiento",
+      "detalle": "Investigar el comportamiento de acciones como el segundo ingreso a la carta de rendimiento desde principio de año con método MWR, que aumentó un 66.96% respecto a V1.14.7."
     },
     "optimizar": {
-      "titulo": "Optimización del tiempo de respuesta en la sección Resultado",
-      "detalle": "A pesar de haber mejorado un 29% frente al histórico, Resultado registra el mayor impacto absoluto con un P95 actual de 36.4s y un impact_score de 1310.4 debido al volumen y complejidad de sus 36 acciones."
+      "titulo": "Optimización de cálculos pesados en sección Resultado",
+      "detalle": "A pesar de una mejora general del 31.1%, la sección Resultado mantiene los tiempos P95 más altos del sistema (35.32s), específicamente en el ingreso a base de costo a inicio de periodo (43.95s)."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "El P95 de la sección Agenda mejoró significativamente respecto a la versión anterior.",
-        "evidencia": "P95 mejoró de 57.61s a 7.16s (+87.6%)"
+        "descripcion": "Mejora sustancial en tiempos de respuesta de Agenda tras optimizaciones generales",
+        "evidencia": "P95 mejoró de 57.61s a 7.23s (+87.5% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis depositarios",
-        "descripcion": "Reducción importante en los tiempos de respuesta de la sección.",
-        "evidencia": "P95 mejoró de 3.6s a 2.31s (+36.0%)"
+        "descripcion": "Reducción drástica en tiempos al seleccionar cuentas específicas",
+        "evidencia": "P95 mejoró de 3.60s a 2.29s (+36.4% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "Optimización en la carga y filtrado de operaciones.",
-        "evidencia": "P95 mejoró de 7.6s a 5.05s (+33.5%)"
+        "descripcion": "Optimización en el filtrado de operaciones recientes",
+        "evidencia": "P95 mejoró de 7.60s a 5.02s (+33.9% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Resultado",
-        "descripcion": "Disminución notable en el tiempo de procesamiento de P&L y valuaciones.",
-        "evidencia": "P95 mejoró de 51.28s a 36.4s (+29.0%)"
+        "descripcion": "Reducción significativa en los tiempos de cálculo de P&L y valuaciones",
+        "evidencia": "P95 mejoró de 51.28s a 35.32s (+31.1% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Mejora en la visualización y listado de portfolios.",
-        "evidencia": "P95 mejoró de 22.87s a 19.19s (+16.1%)"
+        "descripcion": "Mejora en la carga general de listados de portfolios",
+        "evidencia": "P95 mejoró de 22.87s a 19.21s (+16.0% vs versión anterior)"
       },
       {
-        "degradacion": "degradacion",
-        "tipo": "degradacion",
-        "seccion": "Agenda",
-        "descripcion": "Acciones con comportamiento crónico elevado respecto a su media histórica.",
-        "evidencia": "3 de 5 versiones con P95 ≥40% sobre su media histórica (P95 actual: 11.74s)"
-      }
-    ],
-    "causa_raiz": [
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "Optimización en la vista principal de accesos directos",
+        "evidencia": "P95 mejoró de 28.82s a 24.07s (+16.5% vs versión anterior)"
+      },
       {
-        "seccion": "Resultado",
-        "hipotesis": [
-          "Podría deberse al volumen de cálculos complejos en el motor de P&L realizado y no realizado.",
-          "Revisar si los cambios de esquema de valuación (ARS - TC Oficial/BNA) generan consultas pesadas en base de datos.",
-          "Analizar posibles cuellos de botella en la serialización de grandes estructuras de datos financieras al renderizar."
-        ]
+        "tipo": "degradacion",
+        "seccion": "Rendimiento",
+        "descripcion": "Incremento de latencia en acciones específicas de cartas de rendimiento",
+        "evidencia": "Acción MWR desde principio de año empeoró de 2.24s a 3.73s (+66.9%)"
       }
     ],
+    "causa_raiz": [],
     "recomendaciones": [
       {
         "prioridad": "P2",
-        "accion": "Investigar el comportamiento crónico en los filtros de bonos pendientes en Agenda para estabilizar su variabilidad.",
-        "seccion": "Agenda",
-        "evidencia": "Registra 3 de 5 versiones con un P95 ≥40% superior a su propia media histórica."
+        "accion": "Analizar las consultas y procesamiento de datos en las acciones de cálculo de rendimiento acumulado anual (MWR) para mitigar la regresión detectada.",
+        "seccion": "Rendimiento",
+        "evidencia": "Degradación puntual de hasta 66.96% en el segundo ingreso a la carta de rendimiento con método MWR."
       },
       {
         "prioridad": "P3",
-        "accion": "Optimizar las consultas y el renderizado en la sección Resultado para reducir su P95 absoluto de 36.4s.",
+        "accion": "Continuar optimizando los esquemas de valuación y bases de costo en la sección Resultado para reducir el P95 por debajo de los 30 segundos.",
         "seccion": "Resultado",
-        "evidencia": "Es la sección con mayor impact_score (1310.4) y el P95 más alto de la plataforma."
+        "evidencia": "P95 actual de 35.32s, siendo la sección más pesada de la plataforma."
+      },
+      {
+        "prioridad": "P3",
+        "accion": "Revisar los tiempos de carga en la vista Home para acercarlos al estándar óptimo de las demás secciones.",
+        "seccion": "Home",
+        "evidencia": "P95 actual en 24.07s, manteniéndose como la segunda sección con mayor tiempo de respuesta."
       }
     ]
   }
