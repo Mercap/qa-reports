@@ -1,95 +1,95 @@
 {
-  "hash": "f31880124da3a8382e86deefc675fc4379dcabdf973079eab26dee162659be79",
+  "hash": "027746f4b14cd39995883811fb40a660da65bb88bd67737cd812019303e02df2",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión v1.47.1 presenta un UX Health Score bajo de 34, con 7 de 9 secciones degradadas frente a su histórico. Destacan la sección Calculadora con un P95 de 87.99s y Curvas con un P95 de 29.99s (-45.8% de degradación), evidenciando problemas de rendimiento críticos que requieren intervención.",
+    "resumen_ejecutivo": "La versión v1.47.1 presenta un estado de atención con un UX Health Score de 42 y 6 de 9 secciones degradadas respecto al histórico. Destaca críticamente la sección Calculadora con un P95 de 87.67s sobre el umbral y la acción Simular inversiones de la especie AL30 superando el SLA en 5 de 5 versiones (P95 actual de 95.09s).",
     "escalar": {
-      "titulo": "Atender acción persistentemente lenta en Calculadora",
-      "detalle": "La acción 'Simular inversiones de la especie AL30' superó el umbral de SLA en las 5 de 5 últimas versiones medidas, alcanzando un P95 actual de 95.22s."
+      "titulo": "Atención urgente a la Calculadora y acción Simular inversiones AL30",
+      "detalle": "La acción Simular inversiones de la especie AL30 lleva 5 de 5 versiones superando el umbral con un P95 actual de 95.09s, requiriendo optimización backend prioritaria."
     },
     "investigar": {
-      "titulo": "Investigar degradación sostenida en Curvas",
-      "detalle": "La sección Curvas experimentó una degradación del -45.8% vs histórico (P95 de 29.99s), con acciones como Brasil alcanzando 41.12s (+73.58% vs versión anterior)."
+      "titulo": "Investigar degradación en Curvas y tendencias sostenidas de 4 versiones",
+      "detalle": "La sección Curvas degradó un -46.3% vs histórico (P95 de 30.1s) y Calculadora, Graficador, Mis portafolios y Screener acumulan 4 versiones consecutivas de aumento en su P95."
     },
     "optimizar": {
-      "titulo": "Optimizar el tiempo de respuesta en Calculadora",
-      "detalle": "La sección Calculadora registra un P95 de 87.99s con un ratio P95/P50 de 20.04, lo que indica una alta dispersión y latencia severa en simulaciones de bonos."
+      "titulo": "Optimizar el rendimiento de la sección Calculadora",
+      "detalle": "Calculadora posee el mayor impacto en la plataforma con un P95 de 87.67s y un impact score de 438.4, afectando severamente la experiencia del inversor."
     },
     "hallazgos": [
       {
         "tipo": "alerta",
         "seccion": "Calculadora",
-        "descripcion": "La acción Simular inversiones de la especie AL30 ha estado 5 de 5 versiones sobre el umbral.",
-        "evidencia": "P95 actual de 95.22s (5 de 5 versiones sobre umbral)"
+        "descripcion": "La acción Simular inversiones de la especie AL30 lleva 5 de 5 versiones sobre el umbral.",
+        "evidencia": "P95 actual de 95.09s (5 de 5 versiones sobre umbral)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Curvas",
-        "descripcion": "Degradación fuerte vs histórico en la sección Curvas.",
-        "evidencia": "P95 histórico de 20.57s a P95 actual de 29.99s (-45.8%)"
+        "descripcion": "Degradación fuerte del P95 de la sección Curvas respecto al histórico.",
+        "evidencia": "P95 empeoró de 20.57s a 30.1s (-46.3%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Graficador",
-        "descripcion": "Degradación de performance vs histórico en Graficador.",
-        "evidencia": "P95 histórico de 9.96s a P95 actual de 11.81s (-18.6%)"
+        "descripcion": "Degradación del P95 de la sección Graficador respecto al histórico.",
+        "evidencia": "P95 empeoró de 9.96s a 12.04s (-20.9%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Analizar",
-        "descripcion": "Incremento del P95 en Analizar en comparación con el histórico.",
-        "evidencia": "P95 histórico de 14.69s a P95 actual de 16.53s (-12.5%)"
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Mis portafolios",
-        "descripcion": "Aumento del tiempo P95 en Mis portafolios.",
-        "evidencia": "P95 histórico de 10.68s a P95 actual de 11.61s (-8.8%)"
+        "descripcion": "Degradación del P95 de la sección Analizar respecto al histórico.",
+        "evidencia": "P95 empeoró de 14.69s a 16.51s (-12.4%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Analizar",
-        "descripcion": "Mejora puntual significativa en condiciones de emisión.",
-        "evidencia": "P95 mejoró de 4.63s a 0.86s (+81.4%) en la especie AL30"
+        "descripcion": "Mejora destacada en la sub-acción de condiciones de emisión.",
+        "evidencia": "P95 mejoró de 4.63s a 0.86s (+81.4%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Comparar",
+        "evidencia": "P95 mejoró de 2.08s a 0.91s (+56.1%)",
+        "descripcion": "Mejora en la acción Ir a Condiciones de Emisión."
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Calculadora",
         "hipotesis": [
-          "Podría deberse a un aumento en la complejidad del motor de cálculo financiero al simular flujos de fondos de la especie AL30.",
-          "Revisar si existen bloqueos en el hilo principal del navegador durante la ejecución de simulaciones múltiples.",
-          "Evaluar si las peticiones al backend para calcular P&L y valuaciones de bonos están sufriendo demoras en base de datos."
+          "Podría deberse a un incremento en la complejidad de los cálculos financieros y corridas de simulación ejecutadas en el cliente para la especie AL30.",
+          "Revisar si los tiempos de respuesta de las APIs de pricing y valuación de bonos han aumentado en el backend.",
+          "Analizar si existen cuellos de botella en la renderización de tablas y escenarios múltiples dentro de la interfaz de simulación."
         ]
       },
       {
         "seccion": "Curvas",
         "hipotesis": [
-          "Podría deberse a una mayor cantidad de puntos de datos o nodos en las curvas soberanas de bonos globales (ej. Brasil, Colombia).",
-          "Revisar si la renderización de gráficos complejos con alta densidad de series temporales está impactando el rendimiento del DOM.",
-          "Analizar si hay cuellos de botella en la serialización de respuestas JSON pesadas provenientes de cotizaciones internacionales."
+          "Podría deberse a un mayor volumen de datos históricos de bonos soberanos internacionales (Brasil, México, Chile) procesados al renderizar las curvas.",
+          "Revisar si los endpoints que alimentan el ingreso a las curvas de bonos globales en USD sufren demoras de red o serialización.",
+          "Evaluar la eficiencia del componente gráfico utilizado para trazar las curvas de rendimiento en múltiples jurisdicciones."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Optimizar el endpoint y la lógica de cálculo de la simulación de inversiones para la especie AL30 en la Calculadora",
+        "accion": "Optimizar el motor de cálculo y la API de simulación para la especie AL30 en la Calculadora",
         "seccion": "Calculadora",
-        "evidencia": "La acción superó el umbral en 5 de 5 versiones con un P95 de 95.22s"
+        "evidencia": "La acción Simular inversiones de la especie AL30 registró un P95 de 95.09s y se encuentra persistentemente lenta en 5 de 5 versiones."
       },
       {
         "prioridad": "P2",
-        "accion": "Perfilar la renderización de curvas de bonos globales y optimizar la carga de datos para reducir el P95 general de la sección",
+        "accion": "Auditar las consultas y la transferencia de datos en los ingresos a las curvas de bonos internacionales",
         "seccion": "Curvas",
-        "evidencia": "La sección presenta un P95 de 29.99s con una degradación del -45.8% vs histórico"
+        "evidencia": "Curvas degradó un -46.3% globalmente (P95 de 30.1s) con saltos importantes en curvas de Brasil (39.67s) y México (56.88s)."
       },
       {
         "prioridad": "P3",
-        "accion": "Revisar la gestión de estado y re-renderizados innecesarios en la sección Graficador",
+        "accion": "Revisar la gestión de estado y re-renderizados en las secciones con tendencias sostenidas de degradación",
         "seccion": "Graficador",
-        "evidencia": "Degradación del P95 del -18.6% alcanzando 11.81s"
+        "evidencia": "Graficador, Screener, Mis portafolios y Calculadora acumulan 4 versiones consecutivas de degradación estructural."
       }
     ]
   }
