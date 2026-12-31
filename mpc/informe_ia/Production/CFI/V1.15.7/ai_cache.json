@@ -1,94 +1,84 @@
 {
-  "hash": "3e3228b90832e5086399a17fdc9cbe0461ae8c2a1deed2a1dd487cbe164a207f",
+  "hash": "0627f7e3644293c8096c9e212621e14a839c2f068688f9a68d0df7e9c5ce1123",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.15.7 muestra una mejora generalizada con 6 de 8 secciones reduciendo sus tiempos P95 respecto al histórico y una salud de UX perfecta en términos de SLA. Sin embargo, secciones críticas como Resultado (P95 de 35.89s) y Home (P95 de 24.46s) continúan operando con tiempos elevados que requieren optimización. Además, se registra un comportamiento crónico en acciones específicas de la Agenda.",
+    "estado_general": "excelente",
+    "resumen_ejecutivo": "La versión V1.15.7 de MPC muestra una mejora generalizada y sólida en la performance, con 6 de 8 secciones mejorando sus tiempos P95 respecto al histórico y un UX Health Score de 100. Destacan recuperaciones significativas en Agenda (-85.1%) y Resultado (-30.8%), sin registrar secciones con degradaciones críticas ni alertas de SLA absoluto.",
     "escalar": {
-      "titulo": "Atención en tiempos de carga elevados en Resultado y Home",
-      "detalle": "Aunque no hay degradaciones masivas vs histórico, las secciones Resultado (35.89s) y Home (24.46s) superan ampliamente los tiempos ideales de respuesta para portfolios financieros."
+      "titulo": "Sin incidencias críticas de rendimiento en la versión actual",
+      "detalle": "No se registran secciones en SLA crítico (P95 > 120s) ni degradaciones mayores al 15% frente al histórico. La operación transcurre dentro de parámetros estables."
     },
     "investigar": {
-      "titulo": "Comportamiento crónico en consultas pendientes de Agenda",
-      "detalle": "La acción 'Segundo ingreso: Tipo de instrumento Bonos, estado: Pendiente, fecha: 1 mes haci' presenta un comportamiento crónico, superando el 40% de su media histórica en 3 de las últimas 5 versiones."
+      "titulo": "Variabilidad en acciones específicas de Rendimiento",
+      "detalle": "A pesar de la estabilidad general de la sección Rendimiento, la acción 'Portfolio CFI: Segundo ingreso a la carta de rendimiento Desde principio de año' registró una degradación del 58.81% (subiendo de 2.24s a 3.55s) respecto a la versión anterior."
     },
     "optimizar": {
-      "titulo": "Optimización de esquemas de valuación en sección Resultado",
-      "detalle": "La sección Resultado concentra los tiempos más altos de la plataforma, destacando 'Primer ingreso al portfolio CFI base de costo a inicio de periodo' con un P95 de 49.59s."
+      "titulo": "Reducción de tiempos en la sección Resultado",
+      "detalle": "Aunque Resultado mejoró un 30.8% frente a su histórico, mantiene el P95 más alto del sistema con 35.47s en acciones complejas como el cálculo de base de costo."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "Mejora significativa del P95 en la sección Agenda de 57.61s a 6.93s comparado con la versión anterior.",
-        "evidencia": "P95 mejoró de 57.61s a 6.93s (+88.0%)"
+        "descripcion": "Mejora significativa en el P95 general de la sección impulsada por optimizaciones en consultas de bonos pendientes.",
+        "evidencia": "P95 mejoró de 57.61s a 7.21s (+87.5% vs versión anterior)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Resultado",
+        "descripcion": "Notable reducción en los tiempos de cálculo de P&L y esquemas de valuación.",
+        "evidencia": "P95 mejoró de 51.28s a 35.47s (+30.8% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis depositarios",
-        "descripcion": "Reducción notable en los tiempos de la sección Mis depositarios frente a la versión anterior.",
-        "evidencia": "P95 mejoró de 3.6s a 2.36s (+34.4%)"
+        "descripcion": "Optimización general en la selección de cuentas y depositarios de clientes.",
+        "evidencia": "P95 mejoró de 3.60s a 2.36s (+34.6% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "Optimización en la sección Mis operaciones respecto al ciclo anterior.",
-        "evidencia": "P95 mejoró de 7.6s a 5.14s (+32.4%)"
+        "descripcion": "Mejora en los tiempos de respuesta para el filtrado de operaciones.",
+        "evidencia": "P95 mejoró de 7.60s a 5.36s (+29.4% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Mejora sostenida en el listado y detalle de portfolios del cliente.",
-        "evidencia": "P95 mejoró de 22.87s a 19.34s (+15.4%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Resultado",
-        "descripcion": "Reducción importante en los tiempos de cálculo de P&L realizado y no realizado.",
-        "evidencia": "P95 mejoró de 51.28s a 35.89s (+30.0%)"
+        "descripcion": "Reducción en los tiempos de carga del listado y detalle de portfolios.",
+        "evidencia": "P95 mejoró de 22.87s a 19.91s (+12.9% vs versión anterior)"
       },
       {
         "tipo": "mejora",
         "seccion": "Home",
-        "descripcion": "Optimización en la vista principal con portfolios destacados.",
-        "evidencia": "P95 mejoró de 28.82s a 24.46s (+15.1%)"
-      }
-    ],
-    "causa_raiz": [
-      {
-        "seccion": "Resultado",
-        "hipotesis": [
-          "Podría deberse a la complejidad en el procesamiento de múltiples esquemas de valuación (ARS - TC Oficial, BNA, USD MEP) al consultar bases de costo iniciales.",
-          "Revisar si el volumen de transacciones históricas del portfolio CFI genera cuellos de botella en las consultas de P&L no realizado.",
-          "Podría estar influenciado por latencias en servicios externos de cotización de monedas durante la ejecución de las pruebas E2E."
-        ]
+        "descripcion": "Optimización en la visualización de portfolios destacados.",
+        "evidencia": "P95 mejoró de 28.82s a 24.47s (+15.1% vs versión anterior)"
       },
       {
-        "seccion": "Home",
-        "hipotesis": [
-          "Podría deberse a la agregación simultánea de datos de múltiples portfolios destacados al cargar la vista principal.",
-          "Revisar la optimización de las consultas iniciales de renderizado para accesos directos de clientes con alta cantidad de activos."
-        ]
+        "degradacion": "degradacion",
+        "seccion": "Rendimiento",
+        "descripcion": "Incremento de tiempo en el segundo ingreso a cartas de rendimiento de largo plazo.",
+        "evidencia": "Acción degradó un 58.81% (de 2.24s a 3.55s) en V1.15.7"
       }
     ],
+    "causa_raiz": [],
     "recomendaciones": [
       {
-        "prioridad": "P1",
-        "accion": "Optimizar las consultas de base de costo y esquemas de valuación en la sección Resultado para reducir el P95 actual de 35.89s.",
-        "seccion": "Resultado",
-        "evidencia": "Acciones como 'Primer ingreso al portfolio CFI base de costo a inicio de periodo' registran un P95 de 49.59s."
-      },
-      {
         "prioridad": "P2",
-        "accion": "Revisar el rendimiento de la carga de portfolios destacados en el Home para mitigar el tiempo de 24.46s.",
-        "seccion": "Home",
-        "evidencia": "El P95 actual de la sección Home se mantiene elevado en 24.46s a pesar de una leve mejora."
+        "accion": "Monitorear el comportamiento de las consultas de rendimiento anual en portfolios complejos para evitar futuras regresiones.",
+        "seccion": "Rendimiento",
+        "evidencia": "La acción 'Portfolio CFI: Segundo ingreso a la carta de rendimiento Desde principio de año' aumentó su P95 a 3.55s (+58.81%)."
       },
       {
         "prioridad": "P3",
-        "accion": "Investigar el comportamiento crónico en las consultas de instrumentos pendientes en la Agenda.",
+        "accion": "Analizar la persistencia de caché en los cálculos de valuación de la sección Resultado para acelerar aún más el P95 actual de 35.47s.",
+        "seccion": "Resultado",
+        "evidencia": "Es la sección con mayor impacto en el sistema (impact_score de 1276.9)."
+      },
+      {
+        "prioridad": "P3",
+        "accion": "Documentar las prácticas de optimización aplicadas en la sección Agenda para replicarlas en módulos de alta carga.",
         "seccion": "Agenda",
-        "evidencia": "Acciones específicas de Bonos pendientes muestran variaciones recurrentes superiores al 40% de su media histórica en 3 de 5 versiones."
+        "evidencia": "La sección registró una mejora del 87.5% respecto a la versión anterior."
       }
     ]
   }
