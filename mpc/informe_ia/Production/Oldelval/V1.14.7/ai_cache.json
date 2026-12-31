@@ -1,63 +1,68 @@
 {
-  "hash": "c7cf390574c8abe552453b4da548c11b68c69df12bf8e2f4b99c2cc52b8aec3b",
+  "hash": "944b62cfb2f4490b5ee2e2497387846240ee323e45551bf91ab8a178ef8b7bd8",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.14.7 de MPC presenta un estado general bueno con un UX health score de 92 y sin secciones en SLA crítico ni sobre el umbral absoluto de rendimiento. Se destacan mejoras significativas en 'Mis portfolios' (-15.5%) y una leve degradación en 'Mis depositarios' (+5.4%).",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra un estado general saludable con un UX Health Score de 92 y secciones clave como Mis portfolios y Mis operaciones registrando mejoras notables del 16.1% y 6.8% respectivamente. Si bien se detecta una leve degradación en Mis depositarios (-5.3%), ninguna sección supera el umbral crítico de rendimiento de 60s.",
     "escalar": {
-      "titulo": "Degradación puntual en Mis depositarios",
-      "detalle": "La sección 'Mis depositarios' registró una degradación del 5.4% con un P95 actual de 6.43s, impulsada por acciones como deseleccionar cuentas que alcanzaron los 8.61s."
+      "titulo": "Atender degradación puntual en Mis depositarios",
+      "detalle": "La sección Mis depositarios presenta una degradación del -5.3% vs histórico, impulsada por acciones como 'Deseleccionar la cuenta Banco Macro' que aumentó a un P95 de 8.31s (+40.1%)."
     },
     "investigar": {
-      "titulo": "Variaciones en acciones específicas de Home y Mis depositarios",
-      "detalle": "La acción 'Deseleccionar la cuenta Banco Macro' aumentó un 45.2% (de 5.93s a 8.61s) y el 'Segundo ingreso al menú Home' se incrementó un 34.0%."
+      "titulo": "Analizar incremento de latencia en acciones específicas del Home",
+      "detalle": "El segundo ingreso al menú Home aumentó un 33.5% (de 3.4s a 4.53s) y el segundo ingreso al portfolio Total Compañia registró un P95 de 12.23s."
     },
     "optimizar": {
-      "titulo": "Oportunidad de mejora en Mis portfolios y Mis operaciones",
-      "detalle": "Se observan reducciones notables de tiempo como el filtro de 1 mes en Mis operaciones que mejoró un 50.4% (de 9.62s a 4.78s), tendencia que se puede replicar en otros flujos."
+      "titulo": "Acelerar los tiempos de carga inicial en la sección Home y Mis portfolios",
+      "detalle": "El Home mantiene un P95 global de 9.56s y Mis portfolios de 7.46s, representando las mayores oportunidades de optimización para la experiencia inicial del usuario."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "El P95 mejoró de 8.89s a 7.51s (+15.5%) respecto al histórico.",
-        "evidencia": "P95 mejoró de 8.89s a 7.51s (+15.5%)"
-      },
-      {
-        "tipo": "degradacion",
-        "seccion": "Mis depositarios",
-        "descripcion": "El P95 se incrementó de 6.1s a 6.43s (-5.4%) respecto a la línea base.",
-        "evidencia": "P95 degradó de 6.1s a 6.43s (-5.4%)"
+        "descripcion": "El P95 general de la sección mejoró un 16.1% respecto al histórico.",
+        "evidencia": "P95 mejoró de 8.89s a 7.46s (+16.1%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 mejoró de 5.59s a 5.2s (+6.8%) con una destacada reducción en filtros temporales.",
+        "descripcion": "El P95 general de la sección mejoró un 6.8% respecto al histórico.",
         "evidencia": "P95 mejoró de 5.59s a 5.2s (+6.8%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Mis depositarios",
+        "descripcion": "Se registró una degradación en el P95 general de la sección.",
+        "evidencia": "P95 empeoró de 6.1s a 6.43s (-5.3%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría deberse a un incremento en la latencia de las consultas al backend al filtrar o deseleccionar cuentas bancarias específicas.",
-          "Revisar si existen renderizados innecesarios en el componente de selección de depositarios.",
-          "Evaluar el impacto de la sincronización de estados al modificar los filtros de cuentas activas."
+          "Podría deberse a un incremento en el tiempo de procesamiento al deseleccionar cuentas con alta concurrencia de datos.",
+          "Revisar si los cambios en la versión afectaron las consultas de filtrado por depositario en el backend."
         ]
       }
     ],
     "recomendaciones": [
       {
-        "prioridad": "P2",
-        "accion": "Optimizar el tiempo de respuesta al deseleccionar cuentas bancarias en la sección Mis depositarios",
+        "prioridad": "P1",
+        "accion": "Investigar el cuello de botella en la acción 'Deseleccionar la cuenta Banco Macro' dentro de Mis depositarios",
         "seccion": "Mis depositarios",
-        "evidencia": "La acción de deseleccionar Banco Macro alcanzó un P95 de 8.61s con una degradación del 45.2%."
+        "evidencia": "Degradación del 40.1% alcanzando un P95 de 8.31s"
+      },
+      {
+        "prioridad": "P2",
+        "accion": "Optimizar el tiempo de respuesta del segundo ingreso al menú Home",
+        "seccion": "Home",
+        "evidencia": "Degradación del 33.5% con un P95 actual de 4.53s"
       },
       {
         "prioridad": "P3",
-        "accion": "Revisar la carga y renderizado en el segundo ingreso al menú Home",
-        "seccion": "Home",
-        "evidencia": "El segundo ingreso al menú Home registró una degradación del 34.0% llegando a 4.55s."
+        "accion": "Monitorear el rendimiento de los nuevos flujos incorporados en Mi dinero y Resultado",
+        "seccion": "General",
+        "evidencia": "Nuevas acciones añadidas con P95 iniciales de hasta 10.4s"
       }
     ]
   }
