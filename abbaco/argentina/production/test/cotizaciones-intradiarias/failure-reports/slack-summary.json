@@ -2,27 +2,25 @@
   {
     "spec": "",
     "test": "",
-    "mensaje_slack": "Hola {mencion}👋 Soy *SherlockBot*. En este run no hay nada nuevo: es un fallo que ya veníamos viendo.",
+    "mensaje_slack": "Hola {mencion}👋 Soy *SherlockBot* y estuve investigando este run. Encontré un problema:",
     "tipo_error": "saludo",
     "screenshot": null,
-    "mention": null,
+    "mention": [
+      "qa"
+    ],
     "estado": "saludo"
   },
   {
     "spec": "cotizaciones-intradiarias_02_check-intraday-quotes-abbaco",
-    "test": "Validación de las cotizaciones ByMA en Analizar de Abbaco Argentina > Validar en Abbaco que el bono AL30 tenga vela y volumen hasta la fecha de su último precio de cierre",
-    "mensaje_slack": "🔁 Otra vez lo mismo: en *Analizar* el gráfico no tiene la vela de la última fecha: no está actualizado.",
-    "tipo_error": "datos",
-    "screenshot": null,
+    "test": "Validar cotizaciones intradiarias en Sensibilidad > Validar la cotización intradiaria del bono MR43O sea la correcta",
+    "mensaje_slack": "🆕 Al intentar agregar el bono *MR43O* en *Sensibilidad*, la app muestra un error indicando que no tiene los datos necesarios para el análisis. Por este motivo, el test no puede encontrar la tabla de cotizaciones. Parece un problema de datos del bono.",
+    "tipo_error": "ui-elemento",
+    "screenshot": "cotizaciones-intradiarias_02_check-intraday-quotes-abbaco/slack-screenshot-1.png",
     "evidencia": "cotizaciones-intradiarias_02_check-intraday-quotes-abbaco/slack-screenshot-1.png",
     "mention": null,
-    "contexto": "Es la 6.ª vez desde el 29/12",
-    "link": {
-      "url": "https://mercap.slack.com/archives/CC0BL2CFK/p1798546032352129",
-      "text": "ver primer reporte"
-    },
-    "estado": "sigue",
+    "contexto": "Primera vez que pasa · parece que hay que ajustar el test",
+    "estado": "nueva",
     "escalado": false,
-    "cause_id": "production/argentina|vela-desactualizada"
+    "cause_id": "production/argentina|no-encontrado:Última cotización@Sensibilidad"
   }
 ]
