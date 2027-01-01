@@ -1,81 +1,87 @@
 {
-  "hash": "8832def3b393d4f9ada950b51515d0fba003d4ed9c121e4a8e4d3d19bd46dd60",
+  "hash": "43339b35f58dd29c6cf61a913986b4fd4f8672114266df8984c54e82da2cc171",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
     "estado_general": "atencion",
-    "resumen_ejecutivo": "La versión V1.15.7 muestra una sólida recuperación general con 7 de 8 secciones mejorando su P95 respecto al histórico y un UX Health Score de 92. Sin embargo, la sección Rendimiento presenta una degradación del -17.0% frente a su línea base y una tendencia sostenida de 6 versiones al alza, requiriendo atención.",
+    "resumen_ejecutivo": "La versión V1.15.7 muestra una mejora generalizada en la mayoría de las secciones, destacando reducciones notables en Agenda y Resultado frente a la versión anterior. Sin embargo, Rendimiento presenta una degradación del 22% frente al histórico y acumula 6 versiones con tendencia sostenida al alza.",
     "escalar": {
-      "titulo": "Atender tendencia sostenida y degradación en la sección Rendimiento",
-      "detalle": "La sección Rendimiento registra un P95 de 4.62s (-17.0% vs histórico de 3.95s) y acumula 6 versiones consecutivas de degradación desde V1.11.8."
+      "titulo": "Degradación sostenida en la sección Rendimiento",
+      "detalle": "La sección Rendimiento registra un P95 de 4.82s, degradándose un 22% frente a su valor histórico de 3.95s y acumulando 6 versiones consecutivas de aumento en sus tiempos de respuesta."
     },
     "investigar": {
-      "titulo": "Analizar la degradación en acciones específicas de Rendimiento",
-      "detalle": "Acciones como el cambio de método de rentabilidad a TWR alcanzaron un P95 de 8.49s (-19.1%) y el primer ingreso a rendimiento desde principio de año aumentó un 41.99% respecto a V1.14.7."
+      "titulo": "Incremento de tiempos en el cambio de método de rentabilidad",
+      "detalle": "La acción Cambio de método de rentabilidad a TWR en la sección Rendimiento alcanzó un P95 de 8.41s, empeorando un 18.1% respecto a su línea base histórica."
     },
     "optimizar": {
-      "titulo": "Optimizar los tiempos de carga en la sección Resultado",
-      "detalle": "A pesar de una mejora del 26.1% frente al histórico, Resultado mantiene el P95 más alto del sistema con 37.21s, impactando fuertemente el score global."
+      "titulo": "Optimización del cálculo de P&L en sección Resultado",
+      "detalle": "Aunque Resultado mejoró un 26.5% respecto a su histórico, mantiene el P95 más alto del sistema con 36.99s (impact score 702.8), representando la mayor oportunidad de mejora en la UX."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Agenda",
-        "descripcion": "El P95 mejoró significativamente de 38.54s a 4.96s (+87.1% vs histórico y +91.8% vs V1.14.7).",
-        "evidencia": "P95 mejoró de 60.45s a 4.96s (-91.8% vs versión anterior)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Resultado",
-        "descripcion": "El P95 mejoró de 50.32s a 37.21s (+26.1% vs histórico y +30.3% vs versión anterior).",
-        "evidencia": "P95 mejoró de 53.4s a 37.21s (+30.3% vs versión anterior)"
+        "descripcion": "El P95 mejoró significativamente de 60.45s a 4.93s en la comparativa con la versión anterior.",
+        "evidencia": "P95 mejoró de 60.45s a 4.93s (+91.8%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis operaciones",
-        "descripcion": "El P95 mejoró de 6.43s a 4.01s (+37.7% vs histórico).",
-        "evidencia": "P95 mejoró de 5.96s a 4.01s (+32.8% vs versión anterior)"
+        "descripcion": "El P95 mejoró en la comparativa frente a la versión inmediata anterior.",
+        "evidencia": "P95 mejoró de 5.96s a 4.03s (+32.4%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Resultado",
+        "descripcion": "Se registró una importante reducción en el tiempo de respuesta en comparación con la versión anterior.",
+        "evidencia": "P95 mejoró de 53.40s a 36.99s (+30.7%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis depositarios",
-        "descripcion": "El P95 mejoró de 3.86s a 3.17s (+18.1% vs histórico).",
-        "evidencia": "P95 mejoró de 3.92s a 3.17s (+19.2% vs versión anterior)"
+        "descripcion": "Mejora sostenida en la performance de la sección respecto a la versión anterior.",
+        "evidencia": "P95 mejoró de 3.92s a 3.37s (+14.0%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "Reducción del tiempo P95 en la comparativa contra la versión previa.",
+        "evidencia": "P95 mejoró de 12.86s a 10.43s (+18.8%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "El P95 desmejoró un 17.0% respecto al histórico y muestra una tendencia sostenida de 6 versiones.",
-        "evidencia": "P95 actual de 4.62s vs 3.95s histórico (-17.0%)"
+        "descripcion": "Degradación del P95 respecto al histórico y tendencia al alza sostenida.",
+        "evidencia": "P95 empeoró de 3.95s a 4.82s (-22.0%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de los cálculos al alternar entre métodos de rentabilidad como TWR y MWR.",
-          "Revisar si los cambios recientes en las consultas de agregación de carteras desde principio de año generan mayor latencia.",
-          "Podría estar influenciado por overhead en la renderización de los gráficos de rendimiento histórico en el cliente."
+          "Podría deberse a un aumento en la complejidad de los cálculos al alternar entre métodos de rentabilidad como TWR.",
+          "Revisar si existen nuevas consultas secundarias al servidor al renderizar las cartas de rendimiento desde principio de año.",
+          "Podría estar influenciado por la acumulación de datos históricos en portfolios específicos como Estrategia."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Auditar y optimizar los cálculos de rentabilidad bajo el método TWR y los filtros temporales anuales en la sección Rendimiento.",
+        "accion": "Investigar la causa raíz de la degradación sostenida en la sección Rendimiento y el incremento en el cambio de método a TWR.",
         "seccion": "Rendimiento",
-        "evidencia": "Degradación del 17.0% vs histórico y 6 versiones consecutivas con tendencia al alza."
+        "evidencia": "Degradación del 22.0% vs histórico y 6 versiones consecutivas con tendencia al alza (P95 actual de 4.82s)."
       },
       {
         "prioridad": "P2",
-        "accion": "Analizar las consultas y esquemas de valuación en la sección Resultado para reducir el P95 actual de 37.21s.",
+        "accion": "Analizar la optimización de consultas en la sección Resultado para acelerar el renderizado de esquemas de valuación.",
         "seccion": "Resultado",
-        "evidencia": "Es la sección con mayor P95 del sistema (37.21s) a pesar de su mejora interversion."
+        "evidencia": "Continúa siendo la sección más lenta del sistema con un P95 de 36.99s y un impact score de 702.8."
       },
       {
         "prioridad": "P3",
-        "accion": "Documentar las optimizaciones aplicadas en la sección Agenda que permitieron reducir el P95 a 4.96s para replicarlo en otras secciones.",
+        "accion": "Monitorear el comportamiento de la caché en flujos de navegación repetidos para asegurar la estabilidad de las mejoras obtenidas en Agenda.",
         "seccion": "Agenda",
-        "evidencia": "Mejora destacada del 91.8% respecto a la versión anterior."
+        "evidencia": "Gran mejora general en la versión actual (P95 de 4.93s) que requiere consolidación a largo plazo."
       }
     ]
   }
