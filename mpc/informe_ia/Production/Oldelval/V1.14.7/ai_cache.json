@@ -1,68 +1,81 @@
 {
-  "hash": "944b62cfb2f4490b5ee2e2497387846240ee323e45551bf91ab8a178ef8b7bd8",
+  "hash": "fa05bec8737773421f0671a4dfb716b29ea70041ad9d64ac8f77e2103178c8fa",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.14.7 muestra un estado general saludable con un UX Health Score de 92 y secciones clave como Mis portfolios y Mis operaciones registrando mejoras notables del 16.1% y 6.8% respectivamente. Si bien se detecta una leve degradación en Mis depositarios (-5.3%), ninguna sección supera el umbral crítico de rendimiento de 60s.",
+    "estado_general": "atencion",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra un rendimiento general estable con un UX health score de 92, destacando mejoras significativas en Mis portfolios (P95 mejoró un 16.6% a 7.41s) y Mis operaciones. Sin embargo, Mis depositarios presenta una leve degradación del P95 a 6.42s con un alto impacto acumulado (impact_score de 680.5), y se detectaron degradaciones puntuales en acciones específicas como el filtrado en Agenda y la selección de cuentas.",
     "escalar": {
-      "titulo": "Atender degradación puntual en Mis depositarios",
-      "detalle": "La sección Mis depositarios presenta una degradación del -5.3% vs histórico, impulsada por acciones como 'Deseleccionar la cuenta Banco Macro' que aumentó a un P95 de 8.31s (+40.1%)."
+      "titulo": "Atender degradación en Mis depositarios y acciones específicas",
+      "detalle": "La sección Mis depositarios se degradó un 5.2% alcanzando un P95 de 6.42s, impulsada por acciones como deseleccionar la cuenta Banco Macro que aumentó un 35.1% (a 8.01s)."
     },
     "investigar": {
-      "titulo": "Analizar incremento de latencia en acciones específicas del Home",
-      "detalle": "El segundo ingreso al menú Home aumentó un 33.5% (de 3.4s a 4.53s) y el segundo ingreso al portfolio Total Compañia registró un P95 de 12.23s."
+      "titulo": "Investigar aumento de latencia en acciones puntuales de Agenda y Home",
+      "detalle": "La acción de primer ingreso con tipo de instrumento Bonos y estado Pendiente en Agenda empeoró un 54.0% (de 1.17s a 1.8s), y el segundo ingreso al menú Home subió un 32.9% (a 4.51s)."
     },
     "optimizar": {
-      "titulo": "Acelerar los tiempos de carga inicial en la sección Home y Mis portfolios",
-      "detalle": "El Home mantiene un P95 global de 9.56s y Mis portfolios de 7.46s, representando las mayores oportunidades de optimización para la experiencia inicial del usuario."
+      "titulo": "Optimizar los tiempos de carga en la sección Home",
+      "detalle": "Home mantiene un P95 elevado de 9.55s (con el segundo ingreso al portfolio Total Compañia alcanzando 12.21s), siendo la sección crítica con mayor latencia absoluta en el flujo principal."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "El P95 general de la sección mejoró un 16.1% respecto al histórico.",
-        "evidencia": "P95 mejoró de 8.89s a 7.46s (+16.1%)"
-      },
-      {
-        "tipo": "mejora",
-        "seccion": "Mis operaciones",
-        "descripcion": "El P95 general de la sección mejoró un 6.8% respecto al histórico.",
-        "evidencia": "P95 mejoró de 5.59s a 5.2s (+6.8%)"
+        "descripcion": "El P95 general de la sección mejoró notablemente respecto a la versión anterior.",
+        "evidencia": "P95 mejoró de 8.89s a 7.41s (+16.6%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Mis depositarios",
-        "descripcion": "Se registró una degradación en el P95 general de la sección.",
-        "evidencia": "P95 empeoró de 6.1s a 6.43s (-5.3%)"
+        "descripcion": "La sección muestra una degradación general en su P95 respecto a la línea base histórica.",
+        "evidencia": "P95 se degradó de 6.1s a 6.42s (-5.2%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Mis operaciones",
+        "descripcion": "Se registró una fuerte mejora en el filtrado de 1 mes de operaciones.",
+        "evidencia": "P95 mejoró de 9.62s a 4.36s (+54.7%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Agenda",
+        "descripcion": "Degradación puntual severa en el filtrado de instrumentos de tipo Bonos en estado Pendiente.",
+        "evidencia": "P95 empeoró de 1.17s a 1.8s (-54.0%)"
+      },
+      {
+        "tipo": "degradacion",
+        "seccion": "Mis depositarios",
+        "descripcion": "La acción de deseleccionar la cuenta Banco Macro presenta un incremento considerable de latencia.",
+        "evidencia": "P95 empeoró de 5.93s a 8.01s (-35.1%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Mis depositarios",
         "hipotesis": [
-          "Podría deberse a un incremento en el tiempo de procesamiento al deseleccionar cuentas con alta concurrencia de datos.",
-          "Revisar si los cambios en la versión afectaron las consultas de filtrado por depositario en el backend."
+          "Podría deberse a un aumento en el volumen de datos o consultas al desvincular cuentas con transacciones complejas en la base de datos.",
+          "Revisar si los eventos de UI al deseleccionar 'Banco Macro' están disparando llamadas redundantes de red.",
+          "Analizar si existen listeners adicionales en el componente de gestión de depositarios que ralenticen el renderizado."
         ]
       }
     ],
     "recomendaciones": [
       {
         "prioridad": "P1",
-        "accion": "Investigar el cuello de botella en la acción 'Deseleccionar la cuenta Banco Macro' dentro de Mis depositarios",
+        "accion": "Auditar y optimizar las consultas y el renderizado al deseleccionar cuentas en la sección Mis depositarios",
         "seccion": "Mis depositarios",
-        "evidencia": "Degradación del 40.1% alcanzando un P95 de 8.31s"
+        "evidencia": "La acción de deseleccionar la cuenta Banco Macro degradó un 35.1% alcanzando un P95 de 8.01s."
       },
       {
         "prioridad": "P2",
-        "accion": "Optimizar el tiempo de respuesta del segundo ingreso al menú Home",
-        "seccion": "Home",
-        "evidencia": "Degradación del 33.5% con un P95 actual de 4.53s"
+        "accion": "Revisar la lógica de filtrado para instrumentos de tipo Bonos y estado Pendiente",
+        "seccion": "Agenda",
+        "evidencia": "La acción correspondiente experimentó una degradación del 54.0% (P95 de 1.8s)."
       },
       {
         "prioridad": "P3",
-        "accion": "Monitorear el rendimiento de los nuevos flujos incorporados en Mi dinero y Resultado",
-        "seccion": "General",
-        "evidencia": "Nuevas acciones añadidas con P95 iniciales de hasta 10.4s"
+        "accion": "Investigar el cuello de botella en los ingresos a portfolios desde el Home para reducir el P95 por debajo de los 10s",
+        "seccion": "Home",
+        "evidencia": "El segundo ingreso al portfolio Total Compañia registra un P95 elevado de 12.21s."
       }
     ]
   }
