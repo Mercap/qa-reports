@@ -1,69 +1,81 @@
 {
-  "hash": "bd7fee1974e9180938b7dda867497d46ad13afe28dcb4a33969b55eb05e2f9be",
+  "hash": "9945d17cd2c654a1ff283587150394c4d48eca8f5bb0e3b4438c2201fafc7364",
   "ai_model": "gemini-2.5-flash",
   "conclusions": {
-    "estado_general": "bueno",
-    "resumen_ejecutivo": "La versión V1.14.7 de MPC muestra una mejora generalizada con 5 de 7 secciones reduciendo su P95 histórico, destacando los avances en Mis operaciones (-79.9%) y Mi dinero (-76.8%). El score de salud de UX se ubica en 92 puntos, sin secciones superando el umbral de rendimiento de 60 segundos.",
+    "estado_general": "atencion",
+    "resumen_ejecutivo": "La versión V1.14.7 muestra mejoras globales significativas con 5 de 7 secciones reduciendo su P95 frente al histórico, destacando Mi dinero (-77.4%) y Mis operaciones (-79.8%). Sin embargo, la sección Rendimiento presenta una degradación del 6.8% y una alta tasa de acciones degradadas (24.4%), lo que requiere atención.",
     "escalar": {
-      "titulo": "Sin incidencias críticas en la versión V1.14.7",
-      "detalle": "No se registran secciones en SLA crítico, saltos abruptos recientes ni acciones persistentemente lentas que requieran intervención urgente."
+      "titulo": "Atención a la degradación en la sección Rendimiento",
+      "detalle": "La sección Rendimiento aumentó su P95 a 3.32s (-6.8% vs histórico) con 59 acciones degradadas, destacando incrementos severos en consultas específicas de portfolios como LH ART."
     },
     "investigar": {
-      "titulo": "Degradación en sección Rendimiento y saltos históricos",
-      "detalle": "La sección Rendimiento aumentó su P95 un 7.1% respecto al histórico (3.33s vs 3.11s), con 59 acciones degradadas. Se recomienda revisar el impacto de las nuevas consultas de cálculo en cartas de rendimiento."
+      "titulo": "Investigar incremento de latencia en consultas de rendimiento por portfolio",
+      "detalle": "Acciones como el primer ingreso a la carta de rendimiento de LH ART desde principio de mes sufrieron un salto de 137.7% (de 0.68s a 1.62s) entre V1.14.0 y V1.14.7."
     },
     "optimizar": {
-      "titulo": "Optimización de tiempos de carga inicial en Mi dinero y Home",
-      "detalle": "Aunque mejoraron significativamente, Mi dinero (19.19s) y Home (17.61s) mantienen los P95 absolutos más altos de la plataforma y representan la mayor oportunidad de mejora para la experiencia de usuario."
+      "titulo": "Optimización en tiempos de carga inicial de Mi dinero y Home",
+      "detalle": "A pesar de las mejoras, Mi dinero (18.68s) y Home (17.61s) mantienen P95 elevados que impactan la experiencia de usuario inicial en la plataforma."
     },
     "hallazgos": [
       {
         "tipo": "mejora",
-        "seccion": "Mis operaciones",
-        "descripcion": "El P95 de la sección mejoró sustancialmente respecto al histórico.",
-        "evidencia": "P95 mejoró de 24.58s a 4.95s (+79.9%)"
+        "seccion": "Mi dinero",
+        "descripcion": "El P95 mejoró notablemente pasando de 82.57s a 18.68s (+77.4%).",
+        "evidencia": "P95 mejoró de 82.57s a 18.68s (+77.4%)"
       },
       {
         "tipo": "mejora",
-        "seccion": "Mi dinero",
-        "descripcion": "El P95 de la sección experimentó una reducción drástica en comparación con la línea base.",
-        "evidencia": "P95 mejoró de 82.57s a 19.19s (+76.8%)"
+        "seccion": "Mis operaciones",
+        "descripcion": "El P95 mejoró sustancialmente pasando de 24.58s a 4.97s (+79.8%).",
+        "evidencia": "P95 mejoró de 24.58s a 4.97s (+79.8%)"
       },
       {
         "tipo": "degradacion",
         "seccion": "Rendimiento",
-        "descripcion": "La sección registró una leve degradación en su P95 global frente al histórico.",
-        "evidencia": "P95 empeoró de 3.11s a 3.33s (-7.1%)"
+        "descripcion": "El P95 empeoró de 3.11s a 3.32s (-6.8%) con 59 acciones mostrando comportamientos degradados.",
+        "evidencia": "P95 degradó de 3.11s a 3.32s (-6.8%)"
+      },
+      {
+        "tipo": "mejora",
+        "seccion": "Home",
+        "descripcion": "Reducción del P95 respecto al histórico de 19.16s a 17.61s (+8.1%).",
+        "evidencia": "P95 mejoró de 19.16s a 17.61s (+8.1%)"
       },
       {
         "tipo": "mejora",
         "seccion": "Mis portfolios",
-        "descripcion": "Reducción sostenida del tiempo de respuesta en la sección.",
-        "evidencia": "P95 mejoró de 15.04s a 13.99s (+7.0%) y vs versión anterior mejoró un 13.2%"
+        "descripcion": "Mejora en el P95 de la sección pasando de 15.04s a 13.98s (+7.1%).",
+        "evidencia": "P95 mejoró de 15.04s a 13.98s (+7.1%)"
       }
     ],
     "causa_raiz": [
       {
         "seccion": "Rendimiento",
         "hipotesis": [
-          "Podría deberse a un incremento en la complejidad de los cálculos de retorno TWR y MWR para determinados portfolios en las nuevas vistas.",
-          "Revisar si la serialización de datos en las cartas de rendimiento de los portfolios genera sobrecarga en el renderizado del cliente.",
-          "Podría estar influenciado por consultas adicionales al backend al alternar entre diferentes métodos de cálculo temporal."
+          "Podría deberse a un incremento en la complejidad de los cálculos de TWR y MWR para los distintos portfolios en las vistas de períodos específicos.",
+          "Revisar si los cambios recientes en esquemas de valuación o bases de costo impactaron en la serialización de datos de rendimiento.",
+          "Podría existir un cuellorazón en la resolución de consultas de series temporales para portfolios como LH ART y LH Fronting."
         ]
       }
     ],
     "recomendaciones": [
       {
-        "prioridad": "P2",
-        "accion": "Analizar las consultas y renderizado en las cartas de rendimiento con mayor degradación para optimizar el tiempo de respuesta.",
+        "prioridad": "P1",
+        "accion": "Auditar los tiempos de respuesta en las vistas de rendimiento por portfolio, enfocándose en las 59 acciones degradadas detectadas en la sección.",
         "seccion": "Rendimiento",
-        "evidencia": "59 acciones de la sección mostraron degradación de performance respecto a la versión anterior."
+        "evidencia": "59 acciones de la sección Rendimiento sufrieron degradaciones superiores al 20% en V1.14.7."
+      },
+      {
+        "prioridad": "P2",
+        "accion": "Analizar la persistencia de latencias altas en los primeros ingresos al menú Home (17.61s) y Mi dinero (18.68s).",
+        "seccion": "Home",
+        "evidencia": "P95 actual de Home se mantiene en 17.61s y Mi dinero en 18.68s a pesar de las mejoras relativas."
       },
       {
         "prioridad": "P3",
-        "accion": "Investigar estrategias de pre-carga o cacheo para los componentes de Home y Mi dinero para reducir sus tiempos de P95 por debajo de los 15 segundos.",
-        "seccion": "General",
-        "evidencia": "Home (17.61s) y Mi dinero (19.19s) continúan siendo las secciones más lentas de la plataforma en términos absolutos."
+        "accion": "Monitorear el impacto de las nuevas acciones de 'Resultado' introducidas en V1.14.7, especialmente aquellas con P95 elevado como el portfolio LH INVERSIONES SIN RE (46.01s).",
+        "seccion": "Resultado",
+        "evidencia": "Nuevas acciones añadidas registran picos de hasta 46.01s en su P95 inicial."
       }
     ]
   }
